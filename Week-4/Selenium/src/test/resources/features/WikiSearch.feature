@@ -7,4 +7,4 @@ Feature: Wikipedia supports reading articles in multiple languages
   Examples:
     |language|title|
     |English |Wikipedia, the free encyclopedia|
-    |Deutsch |Wikipedia – Die freie Enzyklopädie |
+    |Deutsch |Wikipedia – Die freie Enzyklopädie|
