@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Cucumber" time="3.67" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-11-30T17:02:57.143026300Z">
+<testcase classname="Wikipedia supports reading articles in multiple languages" name="Wikipedia users can read articles in their language of choice - #1.1" time="1.091">
+<system-out><![CDATA[
+Given The user is on the Wikipedia home page................................passed
+When The user clicks the "English" link.....................................passed
+Then The user should be sent to the "Wikipedia, the free encyclopedia" page..passed
+]]></system-out>
+</testcase>
+<testcase classname="Wikipedia supports reading articles in multiple languages" name="Wikipedia users can read articles in their language of choice - #1.2" time="0.777">
+<system-out><![CDATA[
+Given The user is on the Wikipedia home page................................passed
+When The user clicks the "Deutsch" link.....................................passed
+Then The user should be sent to the "Wikipedia – Die freie Enzyklopädie" page..passed
+]]></system-out>
+</testcase>
+</testsuite>
