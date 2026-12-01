@@ -1,6 +1,7 @@
 package com.revature.pom;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -24,6 +25,9 @@ public class WikiHome {
 
     @FindBy(id = "js-link-box-es")
     private WebElement spanishLink;
+
+    @FindBy(id = "searchInput")
+    private WebElement searchInput;
 
     /**
      * findElement will throw an ElementNotFoundException if an element cannot be found with the given locator strategy.
@@ -82,5 +86,9 @@ public class WikiHome {
             *not* method which acts a bit like the *!* operators for Java.
          */
         wait.until(ExpectedConditions.not(ExpectedConditions.titleIs(wikiHome.getTitle())));
+    }
+
+    public void searchForPuppy() {
+        searchInput.sendKeys("puppy" + Keys.ENTER);
     }
 }
