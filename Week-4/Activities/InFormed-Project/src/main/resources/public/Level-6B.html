@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<title>Level 6B</title>
+	</head>
+
+	<body>
+
+		<button onclick="approve()">Approve Gate 1</button>
+
+	</body>
+	<script>
+        const bc = new BroadcastChannel('comm-channel');
+
+        function approve(){
+            bc.postMessage("GATE 1");
+        }
+
+	</script>
+</html>
