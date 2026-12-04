@@ -1,7 +1,7 @@
-package com.revature;
+package com.revature.inFormed;
 
-import com.revature.pom.*;
-import com.revature.utils.DriverManager;
+import com.revature.inFormed.pom.*;
+import com.revature.inFormed.utils.DriverManager;
 import org.openqa.selenium.WebDriver;
 
 import java.io.ByteArrayOutputStream;
@@ -9,7 +9,7 @@ import java.io.PrintStream;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class Main {
+public class InFormed {
     public static void main(String[] args) {
         WebDriver driver = DriverManager.getDriver();
 

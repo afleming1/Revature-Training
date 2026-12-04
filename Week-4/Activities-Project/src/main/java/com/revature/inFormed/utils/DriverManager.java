@@ -1,4 +1,4 @@
-package com.revature.utils;
+package com.revature.inFormed.utils;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;

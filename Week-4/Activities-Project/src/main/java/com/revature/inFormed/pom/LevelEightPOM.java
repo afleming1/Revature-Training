@@ -1,7 +1,7 @@
-package com.revature.pom;
+package com.revature.inFormed.pom;
 
-import com.revature.utils.Alerts;
-import com.revature.utils.ResourceLoader;
+import com.revature.inFormed.utils.Alerts;
+import com.revature.inFormed.utils.ResourceLoader;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -11,8 +11,8 @@ import java.io.File;
 import java.net.URL;
 
 public class LevelEightPOM extends BasePOM {
-    private static final String URL = ResourceLoader.getResource("public/Level-8.html").toString();
-    private static final URL TextFileUrl = ResourceLoader.getResource("public/Text.txt");
+    private static final String URL = ResourceLoader.getResource("public/inFormed/Level-8.html").toString();
+    private static final URL TextFileUrl = ResourceLoader.getResource("public/inFormed/Text.txt");
 
     @FindBy(css = "input[type='file']")
     public WebElement fileInput;

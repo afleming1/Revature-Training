@@ -1,15 +1,14 @@
-package com.revature.pom;
+package com.revature.inFormed.pom;
 
-import com.revature.utils.Alerts;
-import com.revature.utils.ResourceLoader;
-import org.openqa.selenium.By;
+import com.revature.inFormed.utils.Alerts;
+import com.revature.inFormed.utils.ResourceLoader;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 public class LevelSevenPOM extends BasePOM {
-    private static final String URL = ResourceLoader.getResource("public/Level-7.html").toString();
+    private static final String URL = ResourceLoader.getResource("public/inFormed/Level-7.html").toString();
 
     private Dimension originalSize;
 

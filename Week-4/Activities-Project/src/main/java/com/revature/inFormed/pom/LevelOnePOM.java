@@ -1,14 +1,14 @@
-package com.revature.pom;
+package com.revature.inFormed.pom;
 
-import com.revature.utils.Alerts;
-import com.revature.utils.ResourceLoader;
+import com.revature.inFormed.utils.Alerts;
+import com.revature.inFormed.utils.ResourceLoader;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 public class LevelOnePOM extends BasePOM {
-    private static final String URL = ResourceLoader.getResource("public/Level-1.html").toString();
+    private static final String URL = ResourceLoader.getResource("public/inFormed/Level-1.html").toString();
 
     @FindBy(id = "randomString")
     public WebElement randomString;

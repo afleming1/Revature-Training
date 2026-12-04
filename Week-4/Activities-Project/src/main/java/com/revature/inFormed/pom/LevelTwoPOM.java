@@ -1,7 +1,7 @@
-package com.revature.pom;
+package com.revature.inFormed.pom;
 
-import com.revature.utils.Alerts;
-import com.revature.utils.ResourceLoader;
+import com.revature.inFormed.utils.Alerts;
+import com.revature.inFormed.utils.ResourceLoader;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -11,7 +11,7 @@ import org.openqa.selenium.support.ui.Select;
 import java.util.List;
 
 public class LevelTwoPOM extends BasePOM {
-    private static final String URL = ResourceLoader.getResource("public/Level-2.html").toString();
+    private static final String URL = ResourceLoader.getResource("public/inFormed/Level-2.html").toString();
 
     @FindBy(name = "input1")
     public WebElement dropdownElement;

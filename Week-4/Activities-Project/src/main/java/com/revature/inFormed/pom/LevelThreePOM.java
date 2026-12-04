@@ -1,8 +1,6 @@
-package com.revature.pom;
+package com.revature.inFormed.pom;
 
-import com.revature.utils.Alerts;
-import com.revature.utils.ResourceLoader;
-import org.openqa.selenium.By;
+import com.revature.inFormed.utils.ResourceLoader;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -14,7 +12,7 @@ import java.time.Duration;
 import java.util.List;
 
 public class LevelThreePOM extends BasePOM {
-    private static final String URL = ResourceLoader.getResource("public/Level-3.html").toString();
+    private static final String URL = ResourceLoader.getResource("public/inFormed/Level-3.html").toString();
 
     @FindBy(css = "form input[type='text']")
     List<WebElement> inputElements;
