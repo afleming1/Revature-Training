@@ -1,6 +1,5 @@
 package com.revature;
 
-import com.revature.inFormed.InFormed;
 import com.revature.inFormed.utils.DriverManager;
 import com.revature.inFormed.utils.Helper;
 import org.openqa.selenium.WebDriver;
@@ -22,7 +21,8 @@ public class Main {
 
             //InFormed.doInformedChallenges(driver);
             //MazeRunner.solveEasyMaze(driver);
-            MazeRunner.solveMediumMaze(driver);
+            //MazeRunner.solveMediumMaze(driver);
+            EmployeeOverview.complete(driver);
             Helper.printResults(originalOut, capturedStream);
         } finally {
             DriverManager.quitDriver();
