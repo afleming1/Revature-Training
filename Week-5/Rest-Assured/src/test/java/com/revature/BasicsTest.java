@@ -7,7 +7,11 @@ import io.restassured.response.ValidatableResponse;
 import io.restassured.specification.RequestSpecification;
 import org.hamcrest.Matchers;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
+
+import java.util.Map;
 
 public class BasicsTest {
     /*
@@ -18,12 +22,18 @@ public class BasicsTest {
      */
 
     private static String posts;
+    private static String cookie;
 
     @BeforeAll
     public static void setup() {
         RestAssured.baseURI = "https://jsonplaceholder.typicode.com";
 
         posts = "/posts";
+    }
+
+    @BeforeEach
+    public void setupEach() {
+        extractCookie();
     }
 
     @Test
@@ -98,6 +108,33 @@ public class BasicsTest {
         validatableResponse.body("$.body", Matchers.equalTo("Post Body"));
 
         System.out.println(createdPost);
+    }
+
+    @Disabled("Example of how to add session cookie data for Planetarium tests")
+    @Test
+    public void addCookie() {
+        RestAssured.baseURI = "http://localhost:8080";
+
+        Response givenResponse = RestAssured.given().cookie("JSESSIONID", cookie).when().get("/planetarium/user/1/planet");
+        String loginPage = givenResponse.then().statusCode(StatusCode.UNAUTHORIZED.code).extract().asString();
+
+        System.out.println(loginPage);
+    }
+
+    /**
+     * This helper method can be used to extract a login cookie for further reuse. Recommended to replace the hardcoded String JSON
+     * with credentials or user object and let Jackson handle serialization
+     */
+    private static void extractCookie() {
+        RestAssured.baseURI = "http://localhost:8080";
+
+        String loginBody = "{\"username\":\"Batman\",\"password\":\"Iamthenight1939\"}";
+
+        Map<String, String> cookies = RestAssured.given().body(loginBody).when().post("/login").cookies();
+
+        System.out.println(cookies.get("JSESSIONID"));
+
+        cookie = cookies.get("JSESSIONID");
     }
 
     private enum StatusCode {
