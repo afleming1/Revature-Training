@@ -80,7 +80,6 @@
 - **Inheritance** - Allows you to build different models of the house
 - **Polymorphism** - Allows you to interace with any house being a universal remote
 
-
 ### Encapsulation (Data Protection)
 - Bundling data (fields) and methods into a single class
 - Class variables declared as `private`
