@@ -15,9 +15,22 @@ JavaScript Tools:
 - Package Managers: `npm`, `yarn`, etc...
     - Install and manage dependencies
 - Package Executors: 
-    - `npx`
-- Compilers:
+    - `npx`, `npm exec`
+- Compilers / Transpilers:
     - TypeScript
+    - Babel
+    - Swc
+- Module Bundlers:
+    - Webpack
+    - Vite
+    - Esbuild
+    - Rollup
+- Build Tools:
+    - Vite
+    - Parcel
+- Linters:
+    - ESLint
+    - Prettier
 
 **JavaScript** has several use cases, including the following areas:
 
@@ -86,4 +99,4 @@ Node.js is a runtime environment that can run JavaScript code outside of a web b
 |------------|--------------------------------------|-----------------------------------------------|
 | Runs       | Inside a web page                    | On your computer / CI server                  |
 | Extra APIS | `window`, `document`, DOM, `alert()` | `fs` (files), `process`, `require` / `import` |
-| Used for   | Frontend Development                 | Backend Development                           |
+| Used for   | Website behavior                     | Servers, CLI tools, **Playwright tests**      |
