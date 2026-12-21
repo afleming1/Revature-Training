@@ -100,3 +100,7 @@ Node.js is a runtime environment that can run JavaScript code outside of a web b
 | Runs       | Inside a web page                    | On your computer / CI server                  |
 | Extra APIS | `window`, `document`, DOM, `alert()` | `fs` (files), `process`, `require` / `import` |
 | Used for   | Website behavior                     | Servers, CLI tools, **Playwright tests**      |
+
+## Undefined vs Null
+- **`undefined`**: A variable that has been declared but has not yet been assigned a value.
+- **`null`**: A variable that has been explicitly assigned a value of `null
