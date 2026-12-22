@@ -1,4 +1,4 @@
-// Introduction to JavaScript
+// Topic 1: Introduction to JavaScript
 
 // Step 1: First JavaScript Statement
 console.log("Hello from JavaScript!");

@@ -104,3 +104,37 @@ Node.js is a runtime environment that can run JavaScript code outside of a web b
 ## Undefined vs Null
 - **`undefined`**: A variable that has been declared but has not yet been assigned a value.
 - **`null`**: A variable that has been explicitly assigned a value of `null
+
+## Functions
+In JavaScript, functions are first-class objects
+- Functions can be assigned to a variable
+    ```js
+    const sayHello = function() {
+    console.log("Saying Hello");
+    }
+    
+    const sayHello = () => console.log("Saying Hello");
+    ````
+- A function can be passed as an argument to another function (callback)
+    ```js
+    function greet(fn) {
+    fn();
+    }
+    
+    greet(sayHello);
+    ```    
+
+    ```js
+    function multiplier(factor) {
+        return (number) => number * factor;
+    }
+    
+    const double = multiplier(2);
+    
+    console.log(`Double: ${double(5)} | Typeof Double: ${typeof double}`);
+    ```
+- Functions can be stored inside arrays, lists, or as properties of objects
+    
+```js
+const config = {};
+```
