@@ -1,0 +1,421 @@
+{
+  "decks": [
+    {
+      "id": "jen",
+      "name": "Jenkins",
+      "color": "#d24939",
+      "week": 6,
+      "cards": [
+        {
+          "id": "jen0",
+          "section": "1 High-Level Overview",
+          "q": "What is Jenkins?",
+          "a": "A popular open-source DevOps tool. A push to a project's main GitHub repo can trigger Jenkins to clone the code to a server you provision, then test it, build it, and run it."
+        },
+        {
+          "id": "jen1",
+          "section": "1 High-Level Overview",
+          "q": "What decides how many steps a Jenkins pipeline needs?",
+          "a": "The type of program and how much automation you want in your Continuous Delivery (or Continuous Deployment) practice."
+        },
+        {
+          "id": "jen2",
+          "section": "1 High-Level Overview",
+          "q": "What are the two kinds of machines in a typical Jenkins setup?",
+          "a": "Controller: orchestrates jobs, stores configuration and build history, and dispatches work.\nWorker nodes: execute the jobs they're assigned and run the actual build commands."
+        },
+        {
+          "id": "jen3",
+          "section": "1 High-Level Overview",
+          "q": "Do you always need worker nodes?",
+          "a": "No. For small jobs the controller itself can run them, so extra worker nodes aren't required."
+        },
+        {
+          "id": "jen4",
+          "section": "1 High-Level Overview",
+          "q": "Should production jobs run on the Jenkins controller?",
+          "a": "No. The controller is fine for experimenting, but jobs of substance shouldn't rely on it: it also has to orchestrate everything, and heavy builds compete with that work."
+        },
+        {
+          "id": "jen5",
+          "section": "2 Jobs & Builds",
+          "q": "What's the difference between a Jenkins job and a build?",
+          "a": "Job: one or more associated TASKS you configure Jenkins to execute.\nBuild: the OUTPUT produced by running a job."
+        },
+        {
+          "id": "jen6",
+          "section": "2.1 Jobs",
+          "q": "What kinds of actions can a Jenkins job perform?",
+          "a": "Cloning a repository, running tests, pushing test reports somewhere, emailing notifications or results, starting or restarting apps depending on whether a build succeeds, or any other step you want in the DevOps process."
+        },
+        {
+          "id": "jen7",
+          "section": "2.2 Freestyle vs Pipeline Jobs",
+          "q": "What are the two main Jenkins job types?",
+          "a": "Freestyle jobs and Pipeline jobs."
+        },
+        {
+          "id": "jen8",
+          "section": "2.2 Freestyle vs Pipeline Jobs",
+          "q": "How is a Freestyle job configured vs a Pipeline job?",
+          "a": "Freestyle: entirely through the Jenkins UI (User Interface).\nPipeline: initial setup in the UI, but the steps live in a `Jenkinsfile` saved in the SCM (Source Control Management) repository."
+        },
+        {
+          "id": "jen10",
+          "section": "2.2 Freestyle vs Pipeline Jobs",
+          "q": "Freestyle vs Pipeline: which scales better, and why?",
+          "a": "Pipeline. It's programmable, so it handles larger, more complex jobs. Freestyle has fewer steps and is easier to set up, but doesn't scale as well, so it suits smaller jobs."
+        },
+        {
+          "id": "jen11",
+          "section": "2.2 Freestyle vs Pipeline Jobs",
+          "q": "What makes Pipeline jobs scale?",
+          "a": "The `Jenkinsfile`. Writing the actions and agents in Groovy lets you configure the job programmatically instead of through an options UI, and makes it easy to see exactly what the job does."
+        },
+        {
+          "id": "jen12",
+          "section": "2.2 Freestyle vs Pipeline Jobs",
+          "q": "When should you pick Freestyle vs Pipeline?",
+          "a": "Freestyle: the job has few steps and you want it running quickly.\nPipeline: the job needs real flow control, scale, or its configuration under version control in the repo."
+        },
+        {
+          "id": "jen13",
+          "section": "2.3 Builds",
+          "q": "What does a Jenkins build include?",
+          "a": "Compiled code, test results, build artifacts, and job outputs (results, generated logs, and so on)."
+        },
+        {
+          "id": "jen14",
+          "section": "2.3 Builds",
+          "q": "What can you do with the resources a build creates?",
+          "a": "Use them further down the DevOps process, or archive them for logging."
+        },
+        {
+          "id": "jen15",
+          "section": "3 Creating a CICD Pipeline",
+          "q": "How is a Freestyle job configured differently from a Pipeline job when building a CI/CD pipeline?",
+          "a": "Freestyle: every configuration section is filled in through the UI.\nPipeline: the job mostly points at a `Jenkinsfile` stored in source control."
+        },
+        {
+          "id": "jen16",
+          "section": "3.1 Freestyle Project",
+          "q": "What are the five configuration sections of a Freestyle project?",
+          "a": "1. General\n2. Source Code Management\n3. Build Triggers\n4. Build Environment\n5. Build Steps / Post-Build Steps"
+        },
+        {
+          "id": "jen17",
+          "section": "3.1 Freestyle Project",
+          "q": "What do you set in a Freestyle job's General section?",
+          "a": "The description, the GitHub project URL, and how many previous builds to keep."
+        },
+        {
+          "id": "jen18",
+          "section": "3.1 Freestyle Project",
+          "q": "What do you set in a Freestyle job's Source Code Management section?",
+          "a": "Which repository to clone, plus the Git credentials needed to use it (from Jenkins-managed credentials)."
+        },
+        {
+          "id": "jen19",
+          "section": "3.1 Freestyle Project",
+          "q": "What do you set in a Freestyle job's Build Triggers section?",
+          "a": "How the job starts automatically: a GitHub webhook, another job finishing, a timer, and more."
+        },
+        {
+          "id": "jen20",
+          "section": "3.1 Freestyle Project",
+          "q": "What do you set in a Freestyle job's Build Environment section?",
+          "a": "Extra settings for where the job runs: job-only environment variables, whether to delete old workspaces, what to do on timeout."
+        },
+        {
+          "id": "jen21",
+          "section": "3.1 Freestyle Project",
+          "q": "What's the difference between build steps and post-build steps?",
+          "a": "Both are the actual commands Jenkins runs. Build steps run BEFORE the build completes; post-build steps run AFTER it completes."
+        },
+        {
+          "id": "jen22",
+          "section": "3.2 Pipeline Job",
+          "q": "In a Pipeline job, what's the difference between `Pipeline script from SCM` and `Pipeline script`?",
+          "a": "`Pipeline script from SCM`: pulls the pipeline definition (the `Jenkinsfile`) from source control.\n`Pipeline script`: a script pasted straight into the job."
+        },
+        {
+          "id": "jen23",
+          "section": "3.2 Pipeline Job",
+          "q": "What do the SCM and Repository URL / Credentials fields set in a Pipeline job?",
+          "a": "SCM: the source-control type to fetch the `Jenkinsfile` from, like Git.\nRepository URL / Credentials: where the repo lives and which credentials to use, if any."
+        },
+        {
+          "id": "jen24",
+          "section": "3.2 Pipeline Job",
+          "q": "What does \"Branches to build\" set, and what does `*/main` mean?",
+          "a": "Which branch(es) the job runs against. `*/main` matches any ref named `main`."
+        },
+        {
+          "id": "jen25",
+          "section": "3.2 Pipeline Job",
+          "q": "What is the Script Path in a Pipeline job?",
+          "a": "Where the `Jenkinsfile` lives in the repo. By convention, `Jenkinsfile` at the root."
+        },
+        {
+          "id": "jen26",
+          "section": "3.2 Pipeline Job",
+          "q": "What is a lightweight checkout?",
+          "a": "An optional speed-up: Jenkins fetches only the `Jenkinsfile` to define the pipeline, then the pipeline's own checkout step does the full clone."
+        },
+        {
+          "id": "jen9",
+          "section": "4 The Declarative Jenkinsfile",
+          "q": "What language is a `Jenkinsfile` written in?",
+          "a": "Groovy."
+        },
+        {
+          "id": "jen27",
+          "section": "4 The Declarative Jenkinsfile",
+          "q": "What is a declarative Jenkinsfile?",
+          "a": "A pipeline written in a structured, readable format: what to run, where, and what to do when it finishes. It's Groovy, but uses a fixed set of blocks instead of free-form code."
+        },
+        {
+          "id": "jen28",
+          "section": "4.1 Anatomy of a Pipeline",
+          "q": "Write a minimal declarative pipeline for a Maven project.",
+          "a": "Checkout, Build, Test, and Package stages, then archive the JAR on success.",
+          "code": "pipeline {\n    agent any\n\n    stages {\n        stage('Checkout') {\n            steps {\n                checkout scm\n            }\n        }\n        stage('Build') {\n            steps {\n                sh 'mvn compile'\n            }\n        }\n        stage('Test') {\n            steps {\n                sh 'mvn test'\n            }\n        }\n        stage('Package') {\n            steps {\n                sh 'mvn package'\n            }\n        }\n    }\n\n    post {\n        success {\n            archiveArtifacts artifacts: 'target/*.jar'\n        }\n    }\n}"
+        },
+        {
+          "id": "jen29",
+          "section": "4.1 Anatomy of a Pipeline",
+          "q": "What do the `pipeline`, `agent`, and `stages` blocks do?",
+          "a": "`pipeline`: the root block wrapping the whole definition.\n`agent`: WHERE the pipeline runs. `any` means whichever node is available.\n`stages`: the ordered list of `stage` blocks that make up the work."
+        },
+        {
+          "id": "jen30",
+          "section": "4.1 Anatomy of a Pipeline",
+          "q": "What do the `steps` and `post` blocks do?",
+          "a": "`steps`: the actual commands inside a stage.\n`post`: runs AFTER all stages finish, with conditions like `success` or `always`."
+        },
+        {
+          "id": "jen31",
+          "section": "4.1 Anatomy of a Pipeline",
+          "q": "What do `sh` and `checkout scm` do?",
+          "a": "`sh`: runs a shell command.\n`checkout scm`: clones the repository configured in the job."
+        },
+        {
+          "id": "jen32",
+          "section": "4.2 Stages & Fail-Fast Semantics",
+          "q": "In what order do stages run, and what happens when one fails?",
+          "a": "Top to bottom. A failed stage aborts the pipeline, and every later stage is skipped automatically. No `if` or error handling needed."
+        },
+        {
+          "id": "jen33",
+          "section": "4.2 Stages & Fail-Fast Semantics",
+          "q": "When does an `sh` step fail its stage?",
+          "a": "Whenever the command exits with a non-zero code."
+        },
+        {
+          "id": "jen34",
+          "section": "4.2 Stages & Fail-Fast Semantics",
+          "q": "How does Jenkins make sure Package only runs after tests pass?",
+          "a": "Fail-fast stages. If `mvn test` fails, the Test stage goes red and Package is skipped."
+        },
+        {
+          "id": "jen66",
+          "section": "4.2 Stages & Fail-Fast Semantics",
+          "q": "A stage that \"should\" have run was skipped. Where do you look?",
+          "a": "At the earlier stage that failed. Stages are fail-fast, so later ones are skipped automatically."
+        },
+        {
+          "id": "jen35",
+          "section": "4.3 Post Blocks",
+          "q": "When do the `post` conditions `always`, `success`, `failure`, and `unstable` run?",
+          "a": "`always`: every time the pipeline finishes, whatever the result.\n`success`: every stage succeeded.\n`failure`: any stage failed.\n`unstable`: the build completed but was marked unstable (like failing tests that don't abort)."
+        },
+        {
+          "id": "jen36",
+          "section": "4.3 Post Blocks",
+          "q": "Does a failed stage skip the `post` block?",
+          "a": "No. `post` still runs, which is exactly when you want it. Use `always` for things that must happen every run."
+        },
+        {
+          "id": "jen37",
+          "section": "4.3 Post Blocks",
+          "q": "What are common uses for each `post` condition?",
+          "a": "Archive the built artifact on `success`, archive the test report on `always` (so a failed run still leaves evidence), and send notifications on `failure`."
+        },
+        {
+          "id": "jen38",
+          "section": "5 Agents & Nodes",
+          "q": "What is a Jenkins agent, and what is a worker node?",
+          "a": "Agent: the environment a pipeline runs on.\nWorker node: a machine that runs an agent process and connects back to the controller."
+        },
+        {
+          "id": "jen39",
+          "section": "5 Agents & Nodes",
+          "q": "What are the four ways to set up an agent?",
+          "a": "1. Built-in node: the controller runs jobs itself.\n2. Standalone agent JAR: run `agent.jar` on the worker.\n3. SSH (Secure Shell) agent: the controller connects over SSH and launches the agent.\n4. Container agent: a Docker or Kubernetes container per build."
+        },
+        {
+          "id": "jen40",
+          "section": "5 Agents & Nodes",
+          "q": "How do you run a standalone agent JAR, and what does the worker need?",
+          "a": "Download `agent.jar` from the controller and run:\n`java -jar agent.jar -url <controller-url> -secret <secret> -name <agent-name>`\nThe worker needs Java and outbound network access to the controller."
+        },
+        {
+          "id": "jen41",
+          "section": "5 Agents & Nodes",
+          "q": "What does an SSH agent need?",
+          "a": "The SSH Build Agents plugin and a reachable SSH port on the worker."
+        },
+        {
+          "id": "jen42",
+          "section": "5 Agents & Nodes",
+          "q": "Are container agents required?",
+          "a": "No. They're optional: great for isolation and scaling, but not a requirement."
+        },
+        {
+          "id": "jen43",
+          "section": "5 Agents & Nodes",
+          "q": "What's the difference between `agent any` and `agent { label 'worker' }`?",
+          "a": "`agent any`: runs on whatever node is free.\n`agent { label 'worker' }`: forces the job onto a node carrying the `worker` label."
+        },
+        {
+          "id": "jen44",
+          "section": "5 Agents & Nodes",
+          "q": "A pipeline calls `mvn` and `git` in shell steps. What must the agent have?",
+          "a": "Maven, a JDK (Java Development Kit), and git installed. Otherwise the stages fail."
+        },
+        {
+          "id": "jen45",
+          "section": "6 Credentials Management",
+          "q": "Why does Jenkins need credentials management?",
+          "a": "Many plugins wrap third-party tools like Git and SSH and need credentials to work. Credentials management supplies them while keeping them out of plain text in your jobs."
+        },
+        {
+          "id": "jen46",
+          "section": "6 Credentials Management",
+          "q": "Does Jenkins credentials management hide everything?",
+          "a": "No. It keeps credentials out of plain-text use in jobs, but many details stay visible to users who can interact with the Jenkins instance."
+        },
+        {
+          "id": "jen47",
+          "section": "6 Credentials Management",
+          "q": "What are the four Jenkins credential types, and what's each used for?",
+          "a": "Username with password: HTTP authentication, or a personal access token as the password.\nSSH key: SSH-based Git operations, remote shells.\nSecret text: API tokens, personal access tokens.\nCertificate: mutual-TLS (Transport Layer Security) authentication."
+        },
+        {
+          "id": "jen48",
+          "section": "6 Credentials Management",
+          "q": "For cloning a repo, rank the credential options from most to least privileged.",
+          "a": "1. Classic personal access token: all repositories, read/write. Avoid unless something needs it.\n2. Fine-grained personal access token: one repository, read-only.\n3. Read-only deploy key: one repository, read-only. The most minimal; it can only clone that repo."
+        },
+        {
+          "id": "jen49",
+          "section": "6 Credentials Management",
+          "q": "What principle should guide which credential Jenkins gets?",
+          "a": "Least privilege: give Jenkins only the access it needs."
+        },
+        {
+          "id": "jen50",
+          "section": "6 Credentials Management",
+          "q": "Does Jenkins need credentials to clone a public repository?",
+          "a": "No. It clones public repos anonymously over HTTPS. Credentials are only needed for private repos, where a read-only deploy key is the minimal choice."
+        },
+        {
+          "id": "jen51",
+          "section": "7 Plugins & Integrations",
+          "q": "What's the difference between a plugin and an integration?",
+          "a": "Plugin: a direct add-on that's part of Jenkins and extends what it does (UI and job behavior).\nIntegration: third-party software outside Jenkins that connects to it to help run your jobs."
+        },
+        {
+          "id": "jen52",
+          "section": "7 Plugins & Integrations",
+          "q": "Is Git a plugin or an integration?",
+          "a": "An integration. Jenkins has plugins that make automating Git easier, but Git itself isn't part of Jenkins."
+        },
+        {
+          "id": "jen53",
+          "section": "7.1 Plugin Requirements per Step",
+          "q": "Which pipeline steps need no plugin?",
+          "a": "`sh`, `dir`, `echo`, and `archiveArtifacts` are core and available in every pipeline."
+        },
+        {
+          "id": "jen54",
+          "section": "7.1 Plugin Requirements per Step",
+          "q": "Which plugin does each step need: `checkout scm`, `git`, `junit`?",
+          "a": "`checkout scm`: Pipeline: SCM Step (part of the standard Pipeline suite).\n`git`: the Git plugin (shorthand for cloning).\n`junit`: the JUnit plugin (publishes test results to the Jenkins UI)."
+        },
+        {
+          "id": "jen55",
+          "section": "7.1 Plugin Requirements per Step",
+          "q": "What does `archiveArtifacts` do?",
+          "a": "Saves build artifacts to the build page. It's a core step."
+        },
+        {
+          "id": "jen56",
+          "section": "7.2 Plugin-Free Pipelines",
+          "q": "Can a pipeline work with no plugins at all? What do you lose?",
+          "a": "Yes, using plain shell commands like `git clone` and `mvn test` with core steps. You lose test trend graphs, per-test history in the UI, and SCM integration; results live only in the console log."
+        },
+        {
+          "id": "jen57",
+          "section": "7.2 Plugin-Free Pipelines",
+          "q": "Do plugins add capability or convenience?",
+          "a": "Convenience. A plugin-free pipeline can do the same work with shell commands; plugins add visibility and integration."
+        },
+        {
+          "id": "jen58",
+          "section": "8 WebHooks",
+          "q": "What is a webhook in Jenkins?",
+          "a": "Usually an HTTP request sent to your Jenkins instance that starts a job automatically."
+        },
+        {
+          "id": "jen59",
+          "section": "8 WebHooks",
+          "q": "What two pieces of configuration does a webhook need?",
+          "a": "1. Jenkins: set the instance (usually the job) to listen for the webhook.\n2. Third-party tool: set the service (like GitHub) to send the HTTP request to Jenkins."
+        },
+        {
+          "id": "jen60",
+          "section": "8 WebHooks",
+          "q": "On a cloud platform, how do you let GitHub reach Jenkins for webhooks?",
+          "a": "Configure the cloud firewall (often security-group rules) to allow GitHub's published IP (Internet Protocol) addresses to reach Jenkins."
+        },
+        {
+          "id": "jen61",
+          "section": "9 Troubleshooting & Common Gotchas",
+          "q": "Your build says \"Tests run: 0\" but tests exist. Why, and what's the fix?",
+          "a": "The test runner (like Maven Surefire) is too old for the test framework. JUnit 5 support only arrived in Surefire 2.22.0. Pin a newer version of the plugin in the build file."
+        },
+        {
+          "id": "jen62",
+          "section": "9 Troubleshooting & Common Gotchas",
+          "q": "You see \"The plugin ... requires Maven version X\". What's the fix?",
+          "a": "The plugin needs a newer Maven than the agent has. Pin a plugin version that fits the installed Maven, or upgrade Maven."
+        },
+        {
+          "id": "jen63",
+          "section": "9 Troubleshooting & Common Gotchas",
+          "q": "You see \"None of the test reports contained any result\". Why, and what's the fix?",
+          "a": "The report step found no results: no tests ran, or the report path is wrong. Fix test discovery, or allow empty results so a test-less build doesn't go red."
+        },
+        {
+          "id": "jen64",
+          "section": "9 Troubleshooting & Common Gotchas",
+          "q": "The SCM dropdown in a job's config is empty. Why?",
+          "a": "The source-control plugin (like Git) isn't installed. Install it and the option appears."
+        },
+        {
+          "id": "jen65",
+          "section": "9 Troubleshooting & Common Gotchas",
+          "q": "Your build artifacts are missing after the build. Why?",
+          "a": "They were never archived, and the workspace got cleaned up. Archive them with `archiveArtifacts` during the build."
+        },
+        {
+          "id": "jen67",
+          "section": "9 Troubleshooting & Common Gotchas",
+          "q": "Does a red build always mean the code is broken?",
+          "a": "No. A report step that finds no results, or a plugin version mismatch, can fail a build whose code is fine. Read the error message first."
+        }
+      ]
+    }
+  ]
+}

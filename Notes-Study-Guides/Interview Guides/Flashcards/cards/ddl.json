@@ -1,0 +1,160 @@
+{
+  "decks": [
+    {
+      "id": "ddl",
+      "name": "DDL",
+      "color": "#7d5ba6",
+      "week": 1,
+      "tags": [
+        "required"
+      ],
+      "cards": [
+        {
+          "id": "ddl0",
+          "section": "1 High-Level Overview: Defining Schema",
+          "q": "What is a schema, using the house analogy?",
+          "a": "The blueprint of the database. If data is the furniture, the schema is the floor plan and room sizes. It defines tables, columns, data types, and constraints."
+        },
+        {
+          "id": "ddl1",
+          "section": "1 High-Level Overview: Defining Schema",
+          "q": "What is DDL used for?",
+          "a": "Building, changing, and destroying the database's structures (the containers). DML handles the data inside them."
+        },
+        {
+          "id": "ddl2",
+          "section": "2 Core Schema Operations",
+          "q": "What are the three core DDL commands for a table's lifecycle in these notes?",
+          "a": "`CREATE`, `DROP`, and `TRUNCATE`. They do very different amounts of damage."
+        },
+        {
+          "id": "ddl3",
+          "section": "2.1 CREATE",
+          "q": "What do you have to specify when you `CREATE` a table?",
+          "a": "The table name, the column names, and each column's data type.",
+          "code": "CREATE TABLE Users (\n    UserID INT PRIMARY KEY,\n    Username VARCHAR(50),\n    Email VARCHAR(100)\n);"
+        },
+        {
+          "id": "ddl4",
+          "section": "2.2 DROP",
+          "q": "What does `DROP TABLE` remove?",
+          "a": "Everything: the structure (columns and rules) AND all the data. It can't be undone without a backup. The most destructive operation."
+        },
+        {
+          "id": "ddl5",
+          "section": "2.3 TRUNCATE",
+          "q": "What does `TRUNCATE TABLE` do? Use the bookshelf analogy.",
+          "a": "Removes all rows but keeps the structure. Like emptying a bookshelf: the shelves (columns and rules) stay, the books (data) are gone.",
+          "code": "TRUNCATE TABLE Users;"
+        },
+        {
+          "id": "ddl6",
+          "section": "2.3 TRUNCATE",
+          "q": "Compare `CREATE`, `DROP`, and `TRUNCATE`: what happens to the data and the structure?",
+          "a": "`CREATE`: structure is created, starts with no data.\n`DROP`: structure deleted, data deleted.\n`TRUNCATE`: structure kept, data deleted."
+        },
+        {
+          "id": "ddl7",
+          "section": "2.3 TRUNCATE",
+          "q": "When would you typically use `CREATE`, `DROP`, and `TRUNCATE`?",
+          "a": "`CREATE`: setting up a new table.\n`DROP`: removing a table you don't need anymore.\n`TRUNCATE`: resetting a table for fresh data."
+        },
+        {
+          "id": "ddl8",
+          "section": "3 Data Integrity: Constraints",
+          "q": "What are constraints?",
+          "a": "Rules on columns or tables that limit what data can go in. The quality-control layer that stops bad data entry."
+        },
+        {
+          "id": "ddl9",
+          "section": "3.1 CHECK Constraints",
+          "q": "What does a `CHECK` constraint do? Give an example.",
+          "a": "Makes every value in a column satisfy a condition.",
+          "code": "CREATE TABLE Products (\n    ProductID INT PRIMARY KEY,\n    Price DECIMAL(10, 2),\n    CHECK (Price > 0) -- no zero or negative prices\n);"
+        },
+        {
+          "id": "ddl10",
+          "section": "3.2 DEFAULT Values",
+          "q": "What does `DEFAULT` do? Give an example.",
+          "a": "Supplies a fallback value when an `INSERT` doesn't give one.",
+          "code": "CREATE TABLE Orders (\n    OrderID INT PRIMARY KEY,\n    OrderDate DATE DEFAULT CURRENT_DATE,\n    Status VARCHAR(20) DEFAULT 'Pending'\n);"
+        },
+        {
+          "id": "ddl11",
+          "section": "3.3 Auto-Incrementing Columns",
+          "q": "What does auto-increment do, and what is it mostly used for?",
+          "a": "Automatically generates a unique, sequential integer for each new row. Mostly for primary keys, so you don't track the last ID yourself.",
+          "code": "CREATE TABLE Customers (\n    CustomerID INT AUTO_INCREMENT PRIMARY KEY,\n    CustomerName VARCHAR(100)\n);"
+        },
+        {
+          "id": "ddl12",
+          "section": "4 Relational Integrity",
+          "q": "What is relational integrity?",
+          "a": "Keeping the links between related tables valid, so you don't end up with orphaned data."
+        },
+        {
+          "id": "ddl13",
+          "section": "4.1 Referential Integrity",
+          "q": "How is referential integrity enforced?",
+          "a": "With foreign keys. A foreign key in one table must always point to a valid primary key in another."
+        },
+        {
+          "id": "ddl14",
+          "section": "4.2 CASCADE Actions",
+          "q": "What does `ON DELETE CASCADE` do?",
+          "a": "When a parent row is deleted, all its child rows are deleted automatically."
+        },
+        {
+          "id": "ddl15",
+          "section": "4.2 CASCADE Actions",
+          "q": "What does `ON UPDATE CASCADE` do?",
+          "a": "When a parent's primary key changes, the foreign keys in the child rows change to match."
+        },
+        {
+          "id": "ddl16",
+          "section": "4.2 CASCADE Actions",
+          "q": "Write a foreign key that deletes order items when their order is deleted.",
+          "a": "Add `ON DELETE CASCADE` to the foreign key.",
+          "code": "CREATE TABLE OrderItems (\n    ItemID INT PRIMARY KEY,\n    OrderID INT,\n    FOREIGN KEY (OrderID) REFERENCES Orders(OrderID) ON DELETE CASCADE\n);"
+        },
+        {
+          "id": "ddl17",
+          "section": "4.2 CASCADE Actions",
+          "q": "Why is `ON DELETE CASCADE` dangerous?",
+          "a": "It can set off a chain reaction of deletions across the database if the relationships aren't carefully planned."
+        },
+        {
+          "id": "ddl18",
+          "section": "5.1 Primary vs. Secondary/Alternate Keys",
+          "q": "What is a candidate key?",
+          "a": "Any column that could be the primary key: unique and non-null. One is chosen as the primary key; the rest become alternate keys."
+        },
+        {
+          "id": "ddl19",
+          "section": "5.1 Primary vs. Secondary/Alternate Keys",
+          "q": "What is an alternate key?",
+          "a": "A candidate key that wasn't picked as the primary key. It must be unique.",
+          "disclaimer": "The study guide's table says an alternate key can be NULL, but the same guide defines candidate keys as unique and non-null. Expect either answer; know the conflict."
+        },
+        {
+          "id": "ddl20",
+          "section": "5.1 Primary vs. Secondary/Alternate Keys",
+          "q": "What is a secondary key?",
+          "a": "A column used for indexing and frequent searching. It doesn't have to be unique and can be NULL."
+        },
+        {
+          "id": "ddl21",
+          "section": "5.1 Primary vs. Secondary/Alternate Keys",
+          "q": "Compare primary, alternate, and secondary keys on uniqueness and NULLs.",
+          "a": "Primary: must be unique, can't be NULL.\nAlternate: must be unique, can be NULL (per your notes' table).\nSecondary: doesn't have to be unique, can be NULL."
+        },
+        {
+          "id": "ddl22",
+          "section": "5.1 Primary vs. Secondary/Alternate Keys",
+          "q": "In a `Users` table with UserID, SSN, Email, and LastName, which key is each?",
+          "a": "`UserID` (auto-increment): primary key.\n`SSN` (unique): alternate key.\n`Email` (unique): alternate key.\n`LastName` (used for searching): secondary key."
+        }
+      ]
+    }
+  ]
+}

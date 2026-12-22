@@ -1,0 +1,224 @@
+{
+  "decks": [
+    {
+      "id": "dql",
+      "name": "DQL",
+      "color": "#1a6fb0",
+      "week": 1,
+      "tags": [
+        "required"
+      ],
+      "cards": [
+        {
+          "id": "dql0",
+          "section": "1 High-Level Overview",
+          "q": "What is DQL, and does it change the database?",
+          "a": "Data Query Language: the part of SQL used only to retrieve data. It's read-only and never changes the database."
+        },
+        {
+          "id": "dql1",
+          "section": "1 High-Level Overview",
+          "q": "What does a DQL query produce?",
+          "a": "A result set: a temporary, virtual table of the data you asked for."
+        },
+        {
+          "id": "dql2",
+          "section": "2.1 Queries",
+          "q": "What is a query?",
+          "a": "The complete instruction sent to the database. At its simplest it starts with `SELECT`."
+        },
+        {
+          "id": "dql3",
+          "section": "2.1 Queries",
+          "q": "What do projection (`SELECT`) and source (`FROM`) mean?",
+          "a": "Projection (`SELECT`): which columns to get.\nSource (`FROM`): which table(s) to get them from.",
+          "code": "SELECT first_name, last_name\nFROM employees;"
+        },
+        {
+          "id": "dql4",
+          "section": "2.2 Clauses",
+          "q": "What are clauses?",
+          "a": "Keywords that modify the base query to filter, group, sort, or limit the result."
+        },
+        {
+          "id": "dql5",
+          "section": "2.2 Clauses",
+          "q": "What does `WHERE` do, and when does it run relative to grouping?",
+          "a": "Filters individual rows. It runs BEFORE any grouping. Example: `WHERE salary > 50000`."
+        },
+        {
+          "id": "dql6",
+          "section": "2.2 Clauses",
+          "q": "What does `GROUP BY` do?",
+          "a": "Groups rows that share the same values into summary rows. Example: `GROUP BY department_id`."
+        },
+        {
+          "id": "dql7",
+          "section": "2.2 Clauses",
+          "q": "What does `HAVING` do?",
+          "a": "Filters GROUPS, using conditions on aggregate values. Example: `HAVING COUNT(*) > 5`."
+        },
+        {
+          "id": "dql8",
+          "section": "2.2 Clauses",
+          "q": "What's the difference between `WHERE` and `HAVING`?",
+          "a": "`WHERE` filters rows before grouping. `HAVING` filters groups after grouping, usually on aggregates."
+        },
+        {
+          "id": "dql9",
+          "section": "2.2 Clauses",
+          "q": "What does `ORDER BY` do?",
+          "a": "Sorts the results, ascending (`ASC`) or descending (`DESC`). Example: `ORDER BY hire_date DESC`."
+        },
+        {
+          "id": "dql10",
+          "section": "2.2 Clauses",
+          "q": "What do `LIMIT` and `TOP` do?",
+          "a": "Restrict how many rows come back. Example: `LIMIT 10`."
+        },
+        {
+          "id": "dql11",
+          "section": "2.3 Aliases",
+          "q": "What is an alias, and how do you make one?",
+          "a": "A temporary name for a column or table during a query, created with `AS`.",
+          "code": "SELECT first_name AS Name, salary * 1.1 AS Projected_Salary\nFROM employees AS e;"
+        },
+        {
+          "id": "dql12",
+          "section": "2.3 Aliases",
+          "q": "What are three common uses for aliases?",
+          "a": "1. Readability: renaming `first_name` to `Name`.\n2. Naming calculations: `price * tax AS total_cost`.\n3. Shorter joins: `employees AS e`."
+        },
+        {
+          "id": "dql14",
+          "section": "2.4 The Logical Execution Order (Visualized)",
+          "q": "What is the logical execution order of a SQL query?",
+          "a": "1. `FROM` / `JOIN`\n2. `WHERE`\n3. `GROUP BY`\n4. `HAVING`\n5. `SELECT`\n6. `ORDER BY`\n7. `LIMIT`"
+        },
+        {
+          "id": "dql15",
+          "section": "2.4 The Logical Execution Order (Visualized)",
+          "q": "Describe the execution order as plain-English steps.",
+          "a": "Find the data, filter the rows, group them, filter the groups, pick the columns, sort the results."
+        },
+        {
+          "id": "dql16",
+          "section": "3.1 Aggregate Functions",
+          "q": "What is an aggregate function?",
+          "a": "A function that takes a set of values and returns one summarized value. Usually used with `GROUP BY`."
+        },
+        {
+          "id": "dql17",
+          "section": "3.1 Aggregate Functions",
+          "q": "Name the aggregate functions in your notes.",
+          "a": "`COUNT()`: number of rows.\n`SUM()`: total.\n`AVG()`: average.\n`MIN()` / `MAX()`: smallest / largest."
+        },
+        {
+          "id": "dql18",
+          "section": "3.2 Scalar Functions",
+          "q": "What is a scalar function?",
+          "a": "A function that takes one value and returns one value, for every row. It transforms data row by row."
+        },
+        {
+          "id": "dql19",
+          "section": "3.2 Scalar Functions",
+          "q": "Give examples of string, numeric, and date scalar functions.",
+          "a": "String: `UPPER()`, `LOWER()`, `CONCAT()`, `SUBSTRING()`.\nNumeric: `ROUND()`, `ABS()`, `CEIL()`, `FLOOR()`.\nDate/time: `DATE()`, `YEAR()`, `NOW()`."
+        },
+        {
+          "id": "dql20",
+          "section": "3.3 Aggregate Functions vs. Scalar Functions",
+          "q": "Aggregate vs scalar function: input and output?",
+          "a": "Aggregate: takes a collection of values (a column), returns ONE value for the group. Example: `SUM(sales)`.\nScalar: takes a single value, returns one value for EVERY row. Example: `UPPER(name)`."
+        },
+        {
+          "id": "dql21",
+          "section": "3.4 Subqueries",
+          "q": "What is a subquery?",
+          "a": "A query nested inside another query (the outer query), so you can do multi-step logic in one statement."
+        },
+        {
+          "id": "dql22",
+          "section": "3.4 Subqueries",
+          "q": "Show a subquery in `WHERE`. What does it find?",
+          "a": "Products that cost more than the average price:",
+          "code": "SELECT name\nFROM products\nWHERE price > (SELECT AVG(price) FROM products);"
+        },
+        {
+          "id": "dql23",
+          "section": "3.4 Subqueries",
+          "q": "What is a derived table? Show one.",
+          "a": "A subquery in the `FROM` clause, treated as a temporary table.",
+          "code": "SELECT AVG(dept_total)\nFROM (SELECT SUM(salary) AS dept_total\n      FROM employees GROUP BY dept_id) AS dept_sums;"
+        },
+        {
+          "id": "dql24",
+          "section": "3.4 Subqueries",
+          "q": "What is a correlated subquery, and why be careful with it?",
+          "a": "A subquery whose inner query refers to a column of the outer query. It can be much slower than a join, so check whether a join would work."
+        },
+        {
+          "id": "dql25",
+          "section": "4.1 Joins",
+          "q": "What is a join?",
+          "a": "Combining rows from two or more tables based on a related column, usually a foreign key."
+        },
+        {
+          "id": "dql26",
+          "section": "4.1 Joins",
+          "q": "What does an `INNER JOIN` return?",
+          "a": "Only rows with matching values in BOTH tables (the intersection)."
+        },
+        {
+          "id": "dql27",
+          "section": "4.1 Joins",
+          "q": "What does a `LEFT (OUTER) JOIN` return?",
+          "a": "Every row from the LEFT table, plus matches from the right. Where there's no match, the right side's columns are `NULL`."
+        },
+        {
+          "id": "dql28",
+          "section": "4.1 Joins",
+          "q": "What does a `RIGHT (OUTER) JOIN` return?",
+          "a": "Every row from the RIGHT table, plus matches from the left. Where there's no match, the left side's columns are `NULL`."
+        },
+        {
+          "id": "dql29",
+          "section": "4.1 Joins",
+          "q": "What does a `FULL (OUTER) JOIN` return?",
+          "a": "All rows where there's a match in EITHER table (the union)."
+        },
+        {
+          "id": "dql30",
+          "section": "4.1 Joins",
+          "q": "Write an inner join of employees to departments.",
+          "a": "`INNER JOIN departments ON employees.dept_id = departments.id`.",
+          "code": "SELECT employees.name, departments.dept_name\nFROM employees\nINNER JOIN departments ON employees.dept_id = departments.id;"
+        },
+        {
+          "id": "dql31",
+          "section": "4.2 Joins vs. Subqueries",
+          "q": "Joins vs subqueries: goal, columns returned, and speed?",
+          "a": "Join: combines columns from several tables, can return columns from both, generally faster on large data.\nSubquery: filters or calculates from a secondary set, usually returns only the outer table's columns, can be slow if heavily nested or correlated."
+        },
+        {
+          "id": "dql13",
+          "section": "5.1 Error: \"Unknown Column in 'where clause'\" (The Alias Trap)",
+          "q": "Can you use a column alias in `WHERE`? In `ORDER BY`?",
+          "a": "Not in `WHERE` (in most dialects), because `WHERE` runs before `SELECT` creates the alias. You usually CAN in `ORDER BY`."
+        },
+        {
+          "id": "dql32",
+          "section": "5.1 Error: \"Unknown Column in 'where clause'\" (The Alias Trap)",
+          "q": "Why does `SELECT salary * 12 AS annual_salary FROM employees WHERE annual_salary > 50000;` fail?",
+          "a": "`WHERE` runs before `SELECT`, so `annual_salary` doesn't exist yet when filtering.\nFix: repeat the math (`WHERE salary * 12 > 50000`) or pre-calculate it in a subquery or CTE."
+        },
+        {
+          "id": "dql33",
+          "section": "5.2 Error: \"Column must appear in GROUP BY clause\"",
+          "q": "Why does `SELECT department_id, employee_name, SUM(salary) FROM employees GROUP BY department_id;` fail?",
+          "a": "With `GROUP BY`, every selected column must be in the `GROUP BY` or inside an aggregate. The database can't know WHICH `employee_name` to show for a whole department.\nFix: add `employee_name` to `GROUP BY` (changes the grouping) or remove it from `SELECT`."
+        }
+      ]
+    }
+  ]
+}

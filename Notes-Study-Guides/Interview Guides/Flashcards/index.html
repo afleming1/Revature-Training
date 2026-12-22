@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Exam Card Box</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+
+  <body>
+    <!-- Header: week, tag and deck tabs, and modes -->
+    <div class="band top">
+      <header>
+        <h1>Exam card box</h1>
+        <p class="subtitle"><span id="count">0</span> cards loaded.</p>
+      </header>
+
+      <nav class="filter-tabs" id="week-tabs" aria-label="Weeks" hidden></nav>
+      <nav class="filter-tabs" id="tag-tabs" aria-label="Tags" hidden></nav>
+
+      <!-- The deck tabs fold away; the summary names what's selected. -->
+      <details class="deck-picker" id="deck-picker">
+        <summary>
+          <span class="filter-tabs-label">Decks</span>
+          <span id="deck-current"></span>
+        </summary>
+        <nav class="tabs" id="tabs" aria-label="Decks"></nav>
+      </details>
+
+      <div class="modes" id="modes">
+        <button class="mode" data-mode="flash" aria-pressed="true">
+          Flashcards
+        </button>
+        <button class="mode" data-mode="quiz" aria-pressed="false">
+          Multiple choice
+        </button>
+        <button class="mode" data-mode="weak" aria-pressed="false">
+          Weak spots only
+        </button>
+        <button class="mode" id="random-btn" aria-pressed="false">
+          Random order
+        </button>
+        <button class="mode" id="browse-btn" aria-pressed="false">
+          Browse all cards
+        </button>
+      </div>
+
+      <p class="subtitle" id="load-message"></p>
+    </div>
+
+    <!-- Main: study view, or browse view when .browsing is set -->
+    <main class="band" id="main">
+      <section class="browse">
+        <input
+          class="search"
+          id="search"
+          type="search"
+          placeholder="Search questions and answers"
+          aria-label="Search cards"
+        />
+        <div class="browse-count" id="browse-count"></div>
+        <div class="browse-list" id="browse-list"></div>
+      </section>
+
+      <div class="stage">
+        <section>
+          <div class="card" id="card"></div>
+          <div class="controls" id="controls"></div>
+          <p class="shortcuts">
+            Keys: Space flips, 0 to 5 rates the card. In multiple choice, 1 to 4
+            picks an answer.
+          </p>
+        </section>
+
+        <aside>
+          <h2>Where this deck stands</h2>
+          <div class="slots" id="slots"></div>
+          <p class="progress" id="progress"></p>
+          <button class="reset-btn" id="reset-btn">
+            Reset ratings for this deck
+          </button>
+        </aside>
+      </div>
+    </main>
+
+    <!-- How it works -->
+    <footer class="band">
+      <p class="subtitle how-it-works">
+        Rate each card 0 to 5 for how sure you were. You see every card in the
+        deck once, then everything you rated 0 to 2 comes back in a repeat
+        pass. Your place is saved.
+      </p>
+    </footer>
+  </body>
+</html>

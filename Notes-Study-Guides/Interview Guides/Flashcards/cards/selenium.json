@@ -1,0 +1,676 @@
+{
+  "decks": [
+    {
+      "id": "se",
+      "name": "Selenium WebDriver",
+      "color": "#0b7a3e",
+      "week": 4,
+      "cards": [
+        {
+          "id": "se0",
+          "section": "1 High-Level Overview",
+          "q": "What is Selenium?",
+          "a": "An open-source project for web browser automation. The workhorse of end-to-end (E2E) testing.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se57",
+          "section": "1 High-Level Overview",
+          "q": "What can Selenium automate?",
+          "a": "Anything a person can do in a browser: navigating to sites, clicking buttons, filling out forms.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se1",
+          "section": "2 Selenium Ecosystem",
+          "q": "What are the three Selenium tools, and what is each one for?",
+          "a": "WebDriver: library to write automation code. IDE: browser extension that records actions. Grid: parallel tests across machines/browsers/OSes.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se2",
+          "section": "2.1 Selenium WebDriver",
+          "q": "What two things make up Selenium WebDriver?",
+          "a": "The language bindings (the Java/Python API) and the browser-controlling drivers (WebDrivers).",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se3",
+          "section": "2.2 Selenium IDE",
+          "q": "What is Selenium IDE, and what setup does it need?",
+          "a": "Extension for Chrome, Firefox, Edge. Records your actions as scripts. Only setup: install the plugin.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se4",
+          "section": "2.3 Selenium Grid",
+          "q": "Why use Selenium Grid?",
+          "a": "Large suites across many OS and browser combos; parallel runs cut total run time.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se5",
+          "section": "3.1 Manual Driver Setup",
+          "q": "Before Selenium 4.6, how did you set up a driver?",
+          "a": "Download the driver, point a system property at it, then create the driver.",
+          "code": "File path = new File(\"path/to/chromedriver.exe\");\nSystem.setProperty(\"webdriver.chrome.driver\", path.getAbsolutePath());\nWebDriver driver = new ChromeDriver();",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se6",
+          "section": "3.2 Automated Driver Setup",
+          "q": "In Selenium 4.6 and later, how do you set up a driver?",
+          "a": "Selenium Manager downloads and locates the driver for you. This is the only setup:",
+          "code": "WebDriver driver = new ChromeDriver();",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se7",
+          "section": "3.3 Options Classes",
+          "q": "What is an Options class (like `ChromeOptions`) for?",
+          "a": "Starting config: profile, extensions, etc. `ChromeOptions options = new ChromeOptions();` then pass it into `new ChromeDriver(options)`.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se8",
+          "section": "3.3 Options Classes",
+          "q": "How do you start the browser maximized or with your own profile?",
+          "a": "Start maximized, and load a browser profile. Pass the Options into the driver constructor.",
+          "code": "ChromeOptions options = new ChromeOptions();\noptions.addArguments(\"--start-maximized\");\noptions.addArguments(\"user-data-dir=/path/to/profile\");\nChromeDriver driver = new ChromeDriver(options);",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se9",
+          "section": "4.1 Navigate Methods",
+          "q": "What's the difference between `get(url)` and `navigate().to(url)`?",
+          "a": "Same page load. get is the shorthand; navigate().to returns Navigation so it chains. NO difference in cookies or history.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se10",
+          "section": "4.1 Navigate Methods",
+          "q": "Which `navigate()` methods act like the browser's back, forward, and refresh buttons?",
+          "a": "`navigate().back()`, `navigate().forward()`, `navigate().refresh()`: browser buttons.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se11",
+          "section": "4.1 Navigate Methods",
+          "q": "Which methods return the current page's URL and title?",
+          "a": "`getCurrentURL()` and `getTitle()`, both return String.",
+          "disclaimer": "The study guide writes `getCurrentURL()`. The real Selenium method is `getCurrentUrl()`.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se12",
+          "section": "4.2 Locator Strategies",
+          "q": "How many built-in locator strategies? Name them.",
+          "a": "Eight: class name, css selector, id, name, link text, partial link text, tag name, xpath.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se13",
+          "section": "4.2 Locator Strategies",
+          "q": "What can't you do with the class name locator?",
+          "a": "Compound class names aren't permitted.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se14",
+          "section": "4.2 Locator Strategies",
+          "q": "What's the difference between the link text and partial link text locators?",
+          "a": "Both find anchor elements by visible text. Link text: text MATCHES. Partial: text CONTAINS the value.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se15",
+          "section": "4.2 Locator Strategies",
+          "q": "How do you actually use a locator strategy in code?",
+          "a": "Static method on the `By` class, e.g. `By.id(\"myTarget\")`, passed to a find method.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se58",
+          "section": "4.2 Locator Strategies",
+          "q": "What is a locator strategy?",
+          "a": "A description of how to look for one or more matching web elements.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se59",
+          "section": "4.2 Locator Strategies",
+          "q": "With partial link text, what happens if several links match?",
+          "a": "Only the first is selected.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se16",
+          "section": "4.3 Find Methods",
+          "q": "What happens with `findElement` vs `findElements` when nothing matches?",
+          "a": "findElement throws `NoSuchElementException`. findElements returns an EMPTY LIST (never throws).",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se17",
+          "section": "4.4 StaleElementException",
+          "q": "What is a stale element, and what exception does it throw?",
+          "a": "A WebElement reference that was valid, but the page or DOM changed. Using it throws StaleElementException.",
+          "disclaimer": "The study guide calls it `StaleElementException`. The real class is `StaleElementReferenceException`.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se60",
+          "section": "4.4 StaleElementException",
+          "q": "Besides navigating away, what makes an element stale?",
+          "a": "DOM changes on the same page. Selenium records where it expects the element in the DOM, and changes can invalidate that.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se19",
+          "section": "4.5 Screenshots",
+          "q": "How do you take a screenshot?",
+          "a": "Cast the driver to TakesScreenshot, then copy the file to a destination.",
+          "code": "File fileData = ((TakesScreenshot)driver).getScreenshotAs(OutputType.FILE);\nPath screenshotDestination = Paths.get(\"src/main/resources/filename.jpeg\");\nFiles.copy(fileData.toPath(), screenshotDestination);",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se61",
+          "section": "4.5 Screenshots",
+          "q": "Why would you take a screenshot in a test?",
+          "a": "To capture the render pane (visible content) and see what the page looked like when something failed, or to log visual data.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se62",
+          "section": "4.5 Screenshots",
+          "q": "In the screenshot code, what do `TakesScreenshot`, `Paths`, and `Files` each do?",
+          "a": "TakesScreenshot: interface with getScreenshotAs; cast the driver to it. `Paths.get()` builds a `Path` for the destination. `Files.copy()` copies the file data there.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se20",
+          "section": "5 XPath",
+          "q": "What is XPath and why does it work on HTML?",
+          "a": "XML Path Language. HTML is a type of XML.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se21",
+          "section": "5.1 Absolute XPath",
+          "q": "What is absolute XPath? Give an example.",
+          "a": "Starts at the root `/` and walks node by node: `/html/body/p[2]`",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se22",
+          "section": "5.1 Absolute XPath",
+          "q": "Does XPath indexing start at 0 or 1?",
+          "a": "1",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se23",
+          "section": "5.1 Absolute XPath",
+          "q": "In XPath, what do `./` and `../` mean?",
+          "a": "`./` = current node. `../` = parent node.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se29",
+          "section": "5.1 Absolute XPath",
+          "q": "How do you upload a file with Selenium?",
+          "a": "`sendKeys()` with the absolute file path.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se24",
+          "section": "5.2 Relative XPath",
+          "q": "What is relative XPath? Give an example.",
+          "a": "Uses `//` and starts from the current node, searching all below: `//p[2]`",
+          "disclaimer": "The study guide calls `//p[2]` ambiguous here. In real XPath, `//p` means every `p` anywhere, `//p[2]` matches nothing in the two-div example, and `(//p)[2]` gets the 2nd `p` in the document.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se25",
+          "section": "5.2 Relative XPath",
+          "q": "Write an XPath for the `p` inside the second `div`.",
+          "a": "`//div[2]/p`",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se69",
+          "section": "5.2 Relative XPath",
+          "q": "If an XPath query starts with relative XPath (`//`), what is the current node?",
+          "a": "The document root.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se26",
+          "section": "5.3 XPath Functions",
+          "q": "Write an XPath for the `p` whose text contains \"two\".",
+          "a": "`//p[contains(text(),'two')]`. `contains` checks if arg 1 contains arg 2; `text()` returns a node's text.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se27",
+          "section": "6.1 Interact Methods",
+          "q": "What are the six WebElement interact methods?",
+          "a": "`clear()`, `click()`, `getAttribute(attr)`, `getText()`, `sendKeys(keys)`, `submit()`",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se28",
+          "section": "6.1 Interact Methods",
+          "q": "Where does `click()` click?",
+          "a": "The CENTER of the element.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se30",
+          "section": "6.1 Interact Methods",
+          "q": "Should you use `submit()` to submit a form? What instead?",
+          "a": "No, it's deprecated. Use `click()` on the submit button.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se31",
+          "section": "6.2 Select Elements",
+          "q": "How do you create a `Select` object for a dropdown?",
+          "a": "Find the select element, then pass it to the Select constructor.",
+          "code": "WebElement selectElement = driver.findElement(By.tagName(\"select\"));\nSelect selectObject = new Select(selectElement);",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se32",
+          "section": "6.2 Select Elements",
+          "q": "What's the difference between `getOptions()` and `getAllSelectedOptions()`?",
+          "a": "All option elements vs only the currently selected ones.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se33",
+          "section": "6.2 Select Elements",
+          "q": "What are the three ways to select an option with the `Select` class?",
+          "a": "`selectByVisibleText(text)`, `selectByValue(value)`, `selectByIndex(index)`",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se34",
+          "section": "6.3 Searching From an Element",
+          "q": "How do you search inside an element you've already found, and why?",
+          "a": "WebElement has the same find methods as WebDriver, so you can search inside a stable element. Narrows the search scope.",
+          "code": "WebElement someElement = driver.findElement(By.id(\"someId\"));\n// first p that is a descendant of someElement\nWebElement anotherElement = someElement.findElement(By.tagName(\"p\"));",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se35",
+          "section": "6.4 Actions API",
+          "q": "What is the Actions API?",
+          "a": "Keyboard, mouse, and scroll wheel control for complex actions (drag, scroll, gestures). Chain actions, end with `perform()`.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se63",
+          "section": "6.4 Actions API",
+          "q": "Write an example Actions API chain.",
+          "a": "Chain actions, finish with perform().",
+          "code": "WebElement clickable = driver.findElement(By.id(\"clickable\"));\nnew Actions(driver)\n        .moveToElement(clickable)\n        .pause(Duration.ofSeconds(1))\n        .clickAndHold()\n        .pause(Duration.ofSeconds(1))\n        .sendKeys(\"abc\")\n        .perform();",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se64",
+          "section": "6.4 Actions API",
+          "q": "Besides keyboard and mouse input, what else does the Actions API give you?",
+          "a": "Fine-tuned timing control, like pausing on purpose instead of relying on a wait.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se36",
+          "section": "7.1 Why Selenium Needs Waits",
+          "q": "Why does Selenium need waits?",
+          "a": "It runs faster than the page loads, so it throws \"element not found\".",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se37",
+          "section": "7.1 Why Selenium Needs Waits",
+          "q": "What are Selenium's three types of waits?",
+          "a": "Implicit, Explicit, Fluent.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se38",
+          "section": "7.2 Implicit Wait",
+          "q": "What is an implicit wait, and how do you set one?",
+          "a": "Set on the driver, applies globally to locating elements. Default 0. Keep it short.",
+          "code": "driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(1));",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se66",
+          "section": "7.2 Implicit Wait",
+          "q": "Why shouldn't the implicit wait be long?",
+          "a": "It applies to every element lookup, and Selenium is meant to be fast. It's for things like high latency. Use explicit or fluent waits for one-off long waits.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se39",
+          "section": "7.3 Explicit Waits",
+          "q": "What is an explicit wait, and how do you write one?",
+          "a": "One wait, one condition, managed by a WebDriverWait with ExpectedConditions.",
+          "code": "WebDriverWait explicitWait = new WebDriverWait(driver, Duration.ofSeconds(2));\nexplicitWait.until(ExpectedConditions.alertIsPresent());",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se40",
+          "section": "7.3 Explicit Waits",
+          "q": "What's the difference between `visibilityOfElementLocated` and `presenceOfElementLocated`?",
+          "a": "Visibility: present AND visible. Presence: exists in the DOM, maybe not visible.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se41",
+          "section": "7.3 Explicit Waits",
+          "q": "What does `ExpectedConditions.elementToBeClickable` wait for?",
+          "a": "Visible AND enabled. Returns the element, ready to click.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se42",
+          "section": "7.3 Explicit Waits",
+          "q": "What does `ExpectedConditions.invisibilityOfElementLocated` wait for?",
+          "a": "Waits until an element is no longer visible, like a spinner clearing.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se43",
+          "section": "7.3 Explicit Waits",
+          "q": "What does `ExpectedConditions.stalenessOf(element)` wait for?",
+          "a": "Waits until a located element goes stale: confirms the DOM changed.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se44",
+          "section": "7.3 Explicit Waits",
+          "q": "What do `ExpectedConditions.titleIs` and `titleContains` wait for?",
+          "a": "Waits until the page title equals / contains text.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se45",
+          "section": "7.3 Explicit Waits",
+          "q": "Why use waits instead of `Thread.sleep()`?",
+          "a": "Prefer explicit/fluent waits. Sleep is a blunt, brittle pause.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se67",
+          "section": "7.3 Explicit Waits",
+          "q": "When do you use an Explicit wait instead of raising the implicit wait?",
+          "a": "When one element or condition is slow (e.g. takes 3 s to load). The explicit wait handles that one case without slowing every lookup.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se46",
+          "section": "7.4 Fluent Waits",
+          "q": "What three things can you configure on a Fluent wait?",
+          "a": "Timeout (`withTimeout`), polling interval (`pollingEvery`), exceptions to ignore (`ignoring`).",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se47",
+          "section": "7.4 Fluent Waits",
+          "q": "How do you wait for a condition that `ExpectedConditions` doesn't cover?",
+          "a": "Pass a lambda to until(). It can return the element it finds.",
+          "code": "Wait<WebDriver> wait = new FluentWait<>(driver)\n        .withTimeout(Duration.ofSeconds(5))\n        .pollingEvery(Duration.ofMillis(500))\n        .ignoring(NoSuchElementException.class);\nWebElement found = wait.until(d -> d.findElement(By.id(\"resourceBeingCreatedThatTakesTime\")));",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se48",
+          "section": "7.4 Fluent Waits",
+          "q": "How do implicit, explicit, and fluent waits differ in scope and settings?",
+          "a": "Implicit: global to the driver, timeout only. Explicit: one condition, timeout + condition. Fluent: one condition, timeout + polling + ignored exceptions.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se65",
+          "section": "7.4 Fluent Waits",
+          "q": "What does a Fluent wait with `withTimeout(5s)`, `pollingEvery(500ms)` and `ignoring(ElementNotInteractableException.class)` do?",
+          "a": "Waits up to 5 seconds, rechecks every 500 ms, and ignores ElementNotInteractableException while waiting.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se49",
+          "section": "8.1 Alerts",
+          "q": "How does Selenium handle alerts?",
+          "a": "Alerts, confirms, and prompts all become an Alert. Switch the driver to it.",
+          "code": "Alert alert = driver.switchTo().alert();",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se50",
+          "section": "8.1 Alerts",
+          "q": "What are the four methods on an `Alert`?",
+          "a": "`getText()`, `sendKeys(text)`, `accept()` (OK), `dismiss()` (Cancel).",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se51",
+          "section": "8.2 Window Handling",
+          "q": "How does Selenium treat windows vs tabs?",
+          "a": "Same thing: both are \"windows\".",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se52",
+          "section": "8.2 Window Handling",
+          "q": "Which methods get the current window, list all windows, and switch windows?",
+          "a": "`getWindowHandle()` (current, String), `getWindowHandles()` (Set of all), `driver.switchTo().window(handle)`.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se53",
+          "section": "8.2 Window Handling",
+          "q": "Does Selenium switch to a newly opened tab on its own?",
+          "a": "No. You must switch manually with `switchTo().window()`.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se68",
+          "section": "8.2 Window Handling",
+          "q": "How do you find and switch to a newly opened window?",
+          "a": "Iterate the Set from getWindowHandles() and switch to the one you want.",
+          "code": "String original = driver.getWindowHandle();\nfor (String handle : driver.getWindowHandles()) {\n    if (!handle.equals(original)) {\n        driver.switchTo().window(handle);\n    }\n}",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "se54",
+          "section": "9.1 The POM Design Pattern",
+          "q": "What are the three core features of a Page Object Model?",
+          "a": "References to core web elements, methods to interact with them, a WebDriver acting as the API.",
+          "tags": [
+            "stretch"
+          ]
+        },
+        {
+          "id": "se70",
+          "section": "9.1 The POM Design Pattern",
+          "q": "How is a Page Object Model like OOP?",
+          "a": "Encapsulation: a class wraps a page's elements (data), and its methods hold the actions. Repeatable, organized automation.",
+          "tags": [
+            "stretch"
+          ]
+        },
+        {
+          "id": "se18",
+          "section": "9.2 PageFactory",
+          "q": "How do you deal with a stale element?",
+          "a": "You can't refresh it. Re-locate it to get a new WebElement. (PageFactory automates this.)",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "se55",
+          "section": "9.2 PageFactory",
+          "q": "What does PageFactory do, and how do you set it up?",
+          "a": "Re-initializes WebElements so they don't go stale. Annotate fields with @FindBy and call initElements in the constructor.",
+          "code": "public class POMExample {\n    private WebDriver driver;\n\n    @FindBy(id = \"important\")\n    private WebElement importantElement;\n\n    public POMExample(WebDriver driver) {\n        this.driver = driver;\n        PageFactory.initElements(driver, this);\n    }\n\n    public void interactWithElement() {\n        importantElement.click();\n    }\n}",
+          "tags": [
+            "stretch"
+          ]
+        },
+        {
+          "id": "se56",
+          "section": "9.2 PageFactory",
+          "q": "With `@FindBy`, how do you get one element vs a list of elements?",
+          "a": "The declared field type: `WebElement` or `List<WebElement>`.",
+          "tags": [
+            "stretch"
+          ]
+        },
+        {
+          "id": "se71",
+          "section": "9.2 PageFactory",
+          "q": "How does a plain Page Object Model differ from one using PageFactory?",
+          "a": "Plain POM: call `findElement` inside methods; re-locate stale elements yourself. PageFactory: annotate fields with `@FindBy`; it re-initializes them for you.",
+          "tags": [
+            "stretch"
+          ]
+        }
+      ]
+    }
+  ]
+}

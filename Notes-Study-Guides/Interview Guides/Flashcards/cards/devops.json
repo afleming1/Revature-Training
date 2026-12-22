@@ -1,0 +1,258 @@
+{
+  "decks": [
+    {
+      "id": "dev",
+      "name": "DevOps",
+      "color": "#5b6abf",
+      "week": 6,
+      "cards": [
+        {
+          "id": "dev0",
+          "section": "1 High-Level Overview",
+          "q": "What does DevOps stand for, and what is it?",
+          "a": "Development and Operations. A methodology that combines developing, deploying, and maintaining code into one streamlined process."
+        },
+        {
+          "id": "dev1",
+          "section": "1 High-Level Overview",
+          "q": "What are the two goals of DevOps?",
+          "a": "Move software from idea to release quickly, and shorten the feedback loop. Ideally the process is automated as much as possible."
+        },
+        {
+          "id": "dev2",
+          "section": "2 The DevOps Process",
+          "q": "What are the five steps of the DevOps process, in order?",
+          "a": "1. Source code control\n2. Building and testing automation\n3. Deploying to staging\n4. Acceptance testing\n5. Deployment to production"
+        },
+        {
+          "id": "dev3",
+          "section": "2 The DevOps Process",
+          "q": "What happens in step 1, source code control?",
+          "a": "You write code and push it to a central repository. It's your normal development, following TDD (Test Driven Development) and using BDD (Behavior Driven Development)."
+        },
+        {
+          "id": "dev4",
+          "section": "2 The DevOps Process",
+          "q": "What happens in step 2, building and testing automation?",
+          "a": "Basic functionality is tested (usually unit tests) and a new, working build is created. It's the first automated gate: a failing test or broken build stops the pipeline here."
+        },
+        {
+          "id": "dev5",
+          "section": "2 The DevOps Process",
+          "q": "What happens in step 3, deploying to staging?",
+          "a": "The working build goes to a temporary, pre-configured environment where you can test the whole application without affecting production."
+        },
+        {
+          "id": "dev6",
+          "section": "2 The DevOps Process",
+          "q": "What happens in step 4, acceptance testing?",
+          "a": "More complex tests (system and integration) run in the staging environment. It's the final, official E2E test of the whole application; save the report for the client or other developers."
+        },
+        {
+          "id": "dev7",
+          "section": "2 The DevOps Process",
+          "q": "What happens in step 5, deployment of the build?",
+          "a": "The working build moves to the production environment that end users can reach. The actual release."
+        },
+        {
+          "id": "dev8",
+          "section": "3 DevOps Practices: The Agile Continuum",
+          "q": "What are the three Agile practices that smooth a DevOps pipeline?",
+          "a": "Continuous Integration, Continuous Delivery, and Continuous Deployment. Each automates a bigger slice of the five steps."
+        },
+        {
+          "id": "dev9",
+          "section": "3 DevOps Practices: The Agile Continuum",
+          "q": "What does Continuous Integration automate, and is production deployment included?",
+          "a": "Merging code and testing it (focused on steps 1 and 2). Production deployment is manual or out of scope. It's the foundation for everything after it."
+        },
+        {
+          "id": "dev10",
+          "section": "3 DevOps Practices: The Agile Continuum",
+          "q": "What does Continuous Delivery automate, and is production deployment included?",
+          "a": "Everything up to but NOT including production deployment. Step 5 stays manual: the push of a button."
+        },
+        {
+          "id": "dev11",
+          "section": "3 DevOps Practices: The Agile Continuum",
+          "q": "What does Continuous Deployment automate, and is production deployment included?",
+          "a": "The ENTIRE pipeline, including production deployment. It's the all-encompassing practice; the other two are subsets of it."
+        },
+        {
+          "id": "dev19",
+          "section": "3 DevOps Practices: The Agile Continuum",
+          "q": "How does Continuous Delivery relate to the other two practices?",
+          "a": "It depends on Continuous Integration, and it's a stepping stone to Continuous Deployment."
+        },
+        {
+          "id": "dev13",
+          "section": "3.1 Continuous Integration",
+          "q": "What is Continuous Integration (CI)?",
+          "a": "Regularly and consistently merging code into a central repository, and reviewing that integration to keep it smooth. It benefits greatly from rigorous unit and integration testing."
+        },
+        {
+          "id": "dev14",
+          "section": "3.1 Continuous Integration",
+          "q": "What happens each time a developer merges under CI?",
+          "a": "Every unit of the new code is tested, then integrated and tested with the rest of the code. That gives rapid feedback about defects as each module develops."
+        },
+        {
+          "id": "dev15",
+          "section": "3.1 Continuous Integration",
+          "q": "What are the five benefits of Continuous Integration?",
+          "a": "1. The whole team works on up-to-date code.\n2. Broken builds are detected quickly (version control helps find the cause or roll back).\n3. Code is easy to test (separate test or development branches off main).\n4. Less risk once a large codebase is established.\n5. Fewer defects overall."
+        },
+        {
+          "id": "dev12",
+          "section": "3.2 Continuous Delivery",
+          "q": "What one question tells Continuous Delivery and Continuous Deployment apart?",
+          "a": "Is step 5 (production deployment) automated? Only Continuous Deployment says yes."
+        },
+        {
+          "id": "dev17",
+          "section": "3.2 Continuous Delivery",
+          "q": "What is Continuous Delivery?",
+          "a": "Automating the building, management, and testing of software so deployments can happen at the push of a button. It automates every possible step up to but not including deployment."
+        },
+        {
+          "id": "dev18",
+          "section": "3.2 Continuous Delivery",
+          "q": "In Continuous Delivery, which steps are automated?",
+          "a": "Merge, build, and test (steps 1 and 2): yes.\nDeploy to staging (step 3): yes.\nAcceptance testing (step 4): yes, when manageable.\nDeploy to production (step 5): manual, pushed when ready."
+        },
+        {
+          "id": "dev20",
+          "section": "3.2 Continuous Delivery",
+          "q": "Why would a team stop at Continuous Delivery instead of Continuous Deployment?",
+          "a": "Keeping production deployment manual leaves room for final user testing, or for releasing on a regular schedule."
+        },
+        {
+          "id": "dev24",
+          "section": "3.2 Continuous Delivery",
+          "q": "Why does \"CD\" cause confusion?",
+          "a": "It's used for both Continuous Delivery and Continuous Deployment. Ask whether step 5 is automated: only Continuous Deployment says yes."
+        },
+        {
+          "id": "dev21",
+          "section": "3.3 Continuous Deployment",
+          "q": "What is Continuous Deployment (CD)?",
+          "a": "Continuous Delivery plus automated deployment to production. The whole pipeline is automated: merge, test, stage, deploy. Merged changes are already on their way to end users."
+        },
+        {
+          "id": "dev22",
+          "section": "3.3 Continuous Deployment",
+          "q": "What are the four benefits of Continuous Deployment?",
+          "a": "1. Rapid development: changes ship immediately.\n2. Rapid feedback: issues surface as soon as code reaches users.\n3. Smaller, less risky releases.\n4. Regular updates give users continuous improvements."
+        },
+        {
+          "id": "dev23",
+          "section": "3.3 Continuous Deployment",
+          "q": "What are the three costs of Continuous Deployment?",
+          "a": "1. A big initial investment of money, time, and a major mindset shift.\n2. Continuous investment in maintaining the pipeline.\n3. Documentation, communication, and coordination matter even more."
+        },
+        {
+          "id": "dev25",
+          "section": "4 Static Code Analysis Tools",
+          "q": "What is static code analysis?",
+          "a": "Examining source code WITHOUT running it, looking for problems a compiler or test suite would miss. It's cheap and fast."
+        },
+        {
+          "id": "dev29",
+          "section": "4 Static Code Analysis Tools",
+          "q": "Where in the pipeline does static analysis run, and how often?",
+          "a": "In the build and test stage (step 2), alongside unit tests, on every merge."
+        },
+        {
+          "id": "dev26",
+          "section": "4.1 Code Smells",
+          "q": "What are code smells? Give examples.",
+          "a": "Problems in code that hint at deeper issues: data security issues, bugs, confusing code, redundant code, unused imports, empty code blocks."
+        },
+        {
+          "id": "dev27",
+          "section": "4.1 Code Smells",
+          "q": "Why use a dedicated code-quality tool if your IDE has one?",
+          "a": "Dedicated tools give more in-depth analysis of the whole codebase."
+        },
+        {
+          "id": "dev28",
+          "section": "4.1 Code Smells",
+          "q": "How does SonarQube categorize issues?",
+          "a": "Into three types: bugs (code that will misbehave), vulnerabilities (security weaknesses), and code smells (maintainability problems)."
+        },
+        {
+          "id": "dev30",
+          "section": "4.2 Static Analysis in the Pipeline",
+          "q": "What is a quality gate?",
+          "a": "A threshold the static analysis result must meet before the change can continue, like zero new bugs, no new vulnerabilities, or a minimum test coverage."
+        },
+        {
+          "id": "dev31",
+          "section": "4.2 Static Analysis in the Pipeline",
+          "q": "What happens when a quality gate passes vs fails?",
+          "a": "Passes: the change moves on to staging.\nFails: the change is blocked and sent back for fixes; the pipeline stops before staging."
+        },
+        {
+          "id": "dev32",
+          "section": "4.2 Static Analysis in the Pipeline",
+          "q": "What can static analysis catch?",
+          "a": "Bugs and security weaknesses in the code as written, maintainability problems (dead code, unused imports, empty blocks, confusing or redundant code), and all of it across the whole codebase at once, without running anything."
+        },
+        {
+          "id": "dev33",
+          "section": "4.2 Static Analysis in the Pipeline",
+          "q": "What can static analysis NOT catch?",
+          "a": "Runtime behavior (crashes, race conditions, memory leaks under load), integration problems between components, and problems that only show up with real data, users, or scale."
+        },
+        {
+          "id": "dev34",
+          "section": "4.2 Static Analysis in the Pipeline",
+          "q": "Does passing a quality gate prove the code works?",
+          "a": "No. It's a floor, not a ceiling: the code is free of what the tool can see, but tests are what prove behavior."
+        },
+        {
+          "id": "dev35",
+          "section": "4.3 SonarQube IDE vs SonarQube Cloud",
+          "q": "Compare SonarQube IDE and SonarQube Cloud.",
+          "a": "IDE: an IDE extension with powerful free linting in the editor. Just install it.\nCloud: a SaaS (Software as a Service) solution with deeper, project-wide linting. Connect your remote repo. Paid, with some free options."
+        },
+        {
+          "id": "dev36",
+          "section": "4.3 SonarQube IDE vs SonarQube Cloud",
+          "q": "What is the third form of SonarQube, and what were the old names?",
+          "a": "SonarQube Server: the same engine, self-hosted on your own infrastructure.\nThe IDE extension used to be called SonarLint; the cloud service used to be called SonarCloud."
+        },
+        {
+          "id": "dev37",
+          "section": "4.3 SonarQube IDE vs SonarQube Cloud",
+          "q": "How should you combine SonarQube IDE and SonarQube Cloud?",
+          "a": "Use the IDE for quick in-editor linting while you develop, and the cloud analysis as a project-level gate."
+        },
+        {
+          "id": "dev16",
+          "section": "5 Troubleshooting & Common Gotchas",
+          "q": "Is merging often enough to call it Continuous Integration?",
+          "a": "No. CI is merging PLUS an automated build and test on every merge. No test gate, no CI."
+        },
+        {
+          "id": "dev38",
+          "section": "5 Troubleshooting & Common Gotchas",
+          "q": "Why is letting staging drift from production a problem?",
+          "a": "Acceptance test results only carry over if the environments match. Keep staging as close to production as possible."
+        },
+        {
+          "id": "dev39",
+          "section": "5 Troubleshooting & Common Gotchas",
+          "q": "Does automation remove the need for process?",
+          "a": "No. It removes manual steps, not coordination. Documentation, communication, and pipeline maintenance grow with automation."
+        },
+        {
+          "id": "dev40",
+          "section": "5 Troubleshooting & Common Gotchas",
+          "q": "What does it mean if your pipeline never fails?",
+          "a": "It's probably not checking anything: tests running zero cases, a misconfigured quality gate, or failures being ignored. A pipeline that sometimes fails and gets fixed is doing its job."
+        }
+      ]
+    }
+  ]
+}

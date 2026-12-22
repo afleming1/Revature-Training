@@ -1,0 +1,282 @@
+{
+  "decks": [
+    {
+      "id": "mv",
+      "name": "Maven",
+      "color": "#b03060",
+      "week": 1,
+      "tags": [
+        "required"
+      ],
+      "cards": [
+        {
+          "id": "mv0",
+          "section": "1 Introduction to Maven",
+          "q": "What is Maven?",
+          "a": "A build automation and project management tool for Java (and other JVM languages), made by the Apache Software Foundation. One standard command can compile, test, package, and deploy a project."
+        },
+        {
+          "id": "mv1",
+          "section": "1 Introduction to Maven",
+          "q": "What did teams use before Maven, and what was the problem?",
+          "a": "Custom shell scripts (or Ant). Build logic was scattered across every developer's machine. Maven centralizes it in one config file, so building is always just `mvn`."
+        },
+        {
+          "id": "mv2",
+          "section": "1 Introduction to Maven",
+          "q": "What are Maven's five main features?",
+          "a": "1. Convention over configuration: a standard project layout.\n2. Dependency management: downloads libraries and their transitive dependencies.\n3. Standardized lifecycle: the same ordered build phases for every project.\n4. Reproducible builds: same POM and version, same result on any machine.\n5. Plugin ecosystem: compilers, test runners, and packagers are plugins bound to phases."
+        },
+        {
+          "id": "mv3",
+          "section": "1 Introduction to Maven",
+          "q": "What does \"convention over configuration\" mean?",
+          "a": "Maven gives sensible defaults (like a standard folder layout), so you only configure what's genuinely different about your project."
+        },
+        {
+          "id": "mv4",
+          "section": "1 Introduction to Maven",
+          "q": "What does dependency management handle for you?",
+          "a": "Maven automatically downloads the libraries your code needs, including their transitive dependencies (the libraries THOSE libraries need)."
+        },
+        {
+          "id": "mv5",
+          "section": "2 Project Coordinates",
+          "q": "What are project coordinates?",
+          "a": "The labels that uniquely identify one artifact (a project, library, or other packaged unit) in Maven, like a mailing address for a building."
+        },
+        {
+          "id": "mv6",
+          "section": "2.1 The Anatomy of Coordinates",
+          "q": "What are the four coordinate elements, and which are required?",
+          "a": "`groupId`, `artifactId`, `version` (all required), and `packaging` (optional, defaults to `jar`)."
+        },
+        {
+          "id": "mv7",
+          "section": "2.1 The Anatomy of Coordinates",
+          "q": "What is the `groupId`?",
+          "a": "The reverse-domain namespace that groups related projects, usually your company's domain. Example: `com.revature`."
+        },
+        {
+          "id": "mv8",
+          "section": "2.1 The Anatomy of Coordinates",
+          "q": "What is the `artifactId`?",
+          "a": "The name of this specific artifact within the group. Example: `espresso-app`."
+        },
+        {
+          "id": "mv10",
+          "section": "2.1 The Anatomy of Coordinates",
+          "q": "What is `packaging`, and what's the default?",
+          "a": "How the artifact is packaged: `jar`, `war`, `pom`, or `maven-plugin`. Defaults to `jar`."
+        },
+        {
+          "id": "mv11",
+          "section": "2.1 The Anatomy of Coordinates",
+          "q": "How are coordinates usually written as one string?",
+          "a": "`groupId:artifactId:version`, for example `com.revature:espresso-app:1.0.0`."
+        },
+        {
+          "id": "mv12",
+          "section": "2.1 The Anatomy of Coordinates",
+          "q": "Which coordinate combination must be globally unique, and why?",
+          "a": "`groupId` + `artifactId` + `version`. It's the exact key Maven uses to find and cache artifacts, so two artifacts can't share it."
+        },
+        {
+          "id": "mv9",
+          "section": "2.2 SNAPSHOT vs. Release Versions",
+          "q": "What is the `version`?",
+          "a": "The release iteration of the artifact, like `1.0.0`. Every artifact must have one."
+        },
+        {
+          "id": "mv13",
+          "section": "2.2 SNAPSHOT vs. Release Versions",
+          "q": "What's a release version vs a SNAPSHOT version?",
+          "a": "Release (`1.0.0`): stable and published. Normally immutable: the same coordinate always gives the same content. Fetched once and cached. For consumers.\nSNAPSHOT (`1.0.0-SNAPSHOT`): a development build that's still changing. Re-fetched from the repository instead of trusting the cache. For team-internal development.",
+          "note": "By default Maven checks for a newer SNAPSHOT once a day, not on literally every build. `mvn -U` forces the check."
+        },
+        {
+          "id": "mv14",
+          "section": "2.2 SNAPSHOT vs. Release Versions",
+          "q": "What does the `-SNAPSHOT` suffix tell Maven?",
+          "a": "That the artifact is still changing, so Maven re-downloads it from the repository rather than trusting a cached copy."
+        },
+        {
+          "id": "mv16",
+          "section": "2.3 Standard Project Layout",
+          "q": "In the standard Maven layout, where does production code go and where do tests go?",
+          "a": "Production code: `src/main/java`.\nTest code: `src/test/java`."
+        },
+        {
+          "id": "mv17",
+          "section": "2.3 Standard Project Layout",
+          "q": "What goes in the `target/` directory?",
+          "a": "The build output: compiled classes, test reports, and the final packaged artifact."
+        },
+        {
+          "id": "mv18",
+          "section": "3 Project Object Model (POM)",
+          "q": "What is the POM?",
+          "a": "The Project Object Model: an XML file named `pom.xml` at the root of every Maven project. It describes everything Maven needs: coordinates, dependencies, build config, and parent projects."
+        },
+        {
+          "id": "mv19",
+          "section": "3.1 The Structure of pom.xml",
+          "q": "Write a minimal `pom.xml`.",
+          "a": "Just the model version and coordinates:",
+          "code": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\">\n    <modelVersion>4.0.0</modelVersion>\n\n    <groupId>com.revature</groupId>\n    <artifactId>espresso-app</artifactId>\n    <version>1.0.0</version>\n    <packaging>jar</packaging>\n</project>"
+        },
+        {
+          "id": "mv20",
+          "section": "3.1 The Structure of pom.xml",
+          "q": "What is `modelVersion` in a POM?",
+          "a": "The POM version Maven parses: `4.0.0`. It's always present."
+        },
+        {
+          "id": "mv21",
+          "section": "3.1 The Structure of pom.xml",
+          "q": "What do `properties` and `dependencies` hold in a POM?",
+          "a": "`properties`: reusable key-value settings, like a shared Java version.\n`dependencies`: the external libraries the project needs, listed by coordinates and scope."
+        },
+        {
+          "id": "mv22",
+          "section": "3.1 The Structure of pom.xml",
+          "q": "What do `build`, `parent`, and `dependencyManagement` hold in a POM?",
+          "a": "`build`: plugins, their configuration, and output settings.\n`parent`: the coordinates of a parent POM to inherit from.\n`dependencyManagement`: one central place to pin versions so child projects don't repeat them."
+        },
+        {
+          "id": "mv23",
+          "section": "3.1 The Structure of pom.xml",
+          "q": "How do you declare a dependency? Use JUnit as the example.",
+          "a": "List its coordinates and scope:",
+          "code": "<dependencies>\n    <dependency>\n        <groupId>org.junit.jupiter</groupId>\n        <artifactId>junit-jupiter</artifactId>\n        <version>5.10.0</version>\n        <scope>test</scope>\n    </dependency>\n</dependencies>"
+        },
+        {
+          "id": "mv24",
+          "section": "3.1 The Structure of pom.xml",
+          "q": "What does `<scope>test</scope>` mean on a dependency?",
+          "a": "The library is only available while testing, and it is NOT packaged into the final artifact."
+        },
+        {
+          "id": "mv25",
+          "section": "3.1 The Structure of pom.xml",
+          "q": "What does `<packaging>pom</packaging>` mark a POM as?",
+          "a": "A parent or aggregator POM, not a buildable project."
+        },
+        {
+          "id": "mv26",
+          "section": "3.2 POM Inheritance",
+          "q": "How does POM inheritance work?",
+          "a": "A child project declares a `parent` and automatically gets the parent's dependencies, properties, and build settings. It only overrides what's different."
+        },
+        {
+          "id": "mv27",
+          "section": "3.2 POM Inheritance",
+          "q": "What is the Super POM?",
+          "a": "Maven's built-in default POM. Every project inherits from it automatically, which is why a minimal POM can be so short."
+        },
+        {
+          "id": "mv28",
+          "section": "3.2 POM Inheritance",
+          "q": "What is a custom parent POM for?",
+          "a": "It has `<packaging>pom</packaging>` and centralizes shared config across a group of modules, so the child projects stay small and consistent."
+        },
+        {
+          "id": "mv29",
+          "section": "4 Maven Repositories",
+          "q": "What is a Maven repository?",
+          "a": "A storage location for Maven artifacts (JARs, POMs, plugins). It's where Maven goes to find a dependency your POM asks for."
+        },
+        {
+          "id": "mv30",
+          "section": "4.1 The Three Repository Types",
+          "q": "What are the three Maven repository types?",
+          "a": "1. Local: on your machine at `~/.m2/repository`. Your cache; always checked first.\n2. Central: `repo.maven.apache.org`, the default public repository for most open-source libraries.\n3. Remote: any custom URL, like a company Nexus or Artifactory server, for internal artifacts."
+        },
+        {
+          "id": "mv31",
+          "section": "4.1 The Three Repository Types",
+          "q": "Why can a Maven project build offline after its first successful build?",
+          "a": "The local repository caches every artifact Maven has fetched, so later builds don't need the network."
+        },
+        {
+          "id": "mv15",
+          "section": "4.2 How Dependency Resolution Works",
+          "q": "Why do SNAPSHOT dependencies slow builds down?",
+          "a": "Maven doesn't trust them from the local cache; it re-checks the remote repository so you get the latest copy."
+        },
+        {
+          "id": "mv32",
+          "section": "4.2 How Dependency Resolution Works",
+          "q": "What are the four steps of dependency resolution?",
+          "a": "1. Check the local repository for the exact coordinates.\n2. If it's not there, ask the central/remote repositories.\n3. Cache the downloaded artifact in the local repository.\n4. If no repository has it, the build fails with a dependency-not-found error."
+        },
+        {
+          "id": "mv33",
+          "section": "4.2 How Dependency Resolution Works",
+          "q": "What's the difference between `~/.m2/repository` and `target/`?",
+          "a": "`~/.m2/repository` holds downloaded libraries (shared across projects).\n`target/` holds the current project's own build output."
+        },
+        {
+          "id": "mv34",
+          "section": "5 Maven Lifecycles",
+          "q": "What is a Maven lifecycle?",
+          "a": "The ordered sequence of build stages (phases). You name a point in the lifecycle and Maven runs every phase up to and including it."
+        },
+        {
+          "id": "mv35",
+          "section": "5.1 Phases vs. Goals",
+          "q": "What's the difference between a phase and a goal?",
+          "a": "Phase: WHEN something happens, a marker in the build sequence (like `compile` or `test`).\nGoal: WHAT happens, a specific task from a plugin that's bound to a phase."
+        },
+        {
+          "id": "mv36",
+          "section": "5.1 Phases vs. Goals",
+          "q": "Does a phase with no goals bound to it do anything?",
+          "a": "No. The work is done by the plugin goals attached to a phase."
+        },
+        {
+          "id": "mv37",
+          "section": "5.2 The Default Lifecycle",
+          "q": "List the default lifecycle phases in order.",
+          "a": "`validate`, `compile`, `test`, `package`, `verify`, `install`, `deploy`."
+        },
+        {
+          "id": "mv38",
+          "section": "5.2 The Default Lifecycle",
+          "q": "What do `validate`, `compile`, and `test` do?",
+          "a": "`validate`: checks the project is correct and has everything it needs.\n`compile`: compiles the code in `src/main/java`.\n`test`: runs the tests against the compiled code."
+        },
+        {
+          "id": "mv39",
+          "section": "5.2 The Default Lifecycle",
+          "q": "What do `package` and `verify` do?",
+          "a": "`package`: bundles the compiled code into its distributable form (JAR or WAR).\n`verify`: runs extra checks on the package, like integration tests."
+        },
+        {
+          "id": "mv40",
+          "section": "5.2 The Default Lifecycle",
+          "q": "What's the difference between `install` and `deploy`?",
+          "a": "`install`: copies the package into your LOCAL repository for other projects on your machine.\n`deploy`: copies the package to a REMOTE repository for others to use."
+        },
+        {
+          "id": "mv41",
+          "section": "5.2 The Default Lifecycle",
+          "q": "Which phases run with `mvn compile`, `mvn test`, and `mvn package`?",
+          "a": "Phases are cumulative:\n`mvn compile`: validate, compile.\n`mvn test`: validate, compile, test.\n`mvn package`: validate, compile, test, package."
+        },
+        {
+          "id": "mv42",
+          "section": "5.3 The Clean and Site Lifecycles",
+          "q": "What are the two other built-in lifecycles besides default?",
+          "a": "`clean`: deletes `target/` and any previous build output.\n`site`: generates project documentation for a website."
+        },
+        {
+          "id": "mv43",
+          "section": "5.3 The Clean and Site Lifecycles",
+          "q": "What does `mvn clean install` do?",
+          "a": "Wipes the previous build output first (`clean`), then runs the default lifecycle all the way through `install`. It guarantees the build starts clean."
+        }
+      ]
+    }
+  ]
+}

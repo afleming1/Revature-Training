@@ -1,0 +1,276 @@
+{
+  "decks": [
+    {
+      "id": "fm",
+      "name": "HTML Forms",
+      "color": "#17a398",
+      "week": 3,
+      "tags": [
+        "preferred"
+      ],
+      "cards": [
+        {
+          "id": "fm0",
+          "section": "1 High-Level Overview",
+          "q": "What are HTML forms for?",
+          "a": "The primary mechanism for user interaction and data collection: sending info (logins, searches, contact details) to a server."
+        },
+        {
+          "id": "fm42",
+          "section": "1 High-Level Overview",
+          "q": "What do forms let a static page become?",
+          "a": "A dynamic application: users can send information to a server for processing."
+        },
+        {
+          "id": "fm36",
+          "section": "2.1 The <form> Element",
+          "q": "What does the `<form>` element do?",
+          "a": "Wraps all the interactive controls and defines HOW (method, enctype) and WHERE (action) the data is sent."
+        },
+        {
+          "id": "fm1",
+          "section": "2.2 Essential Form Attributes",
+          "q": "Form attribute `action`",
+          "a": "The URL of the server-side script that processes the form data."
+        },
+        {
+          "id": "fm2",
+          "section": "2.2 Essential Form Attributes",
+          "q": "Form attribute `method`",
+          "a": "The HTTP method used to send the data: GET or POST."
+        },
+        {
+          "id": "fm4",
+          "section": "2.2 Essential Form Attributes",
+          "q": "Form attribute `target`",
+          "a": "Where to display the response after submit: `_self`, `_blank`."
+        },
+        {
+          "id": "fm5",
+          "section": "2.2 Essential Form Attributes",
+          "q": "How does GET send data, and when do you use it?",
+          "a": "Appends data to the URL (`?name=value`). For non-sensitive data like searches. Bookmarkable, but has length limits."
+        },
+        {
+          "id": "fm6",
+          "section": "2.2 Essential Form Attributes",
+          "q": "How does POST send data, and when do you use it?",
+          "a": "Sends data in the HTTP request BODY. For sensitive (passwords) or large data. Not bookmarkable.",
+          "disclaimer": "The study guide says POST is more secure. POST only keeps data out of the URL; HTTPS is what encrypts it."
+        },
+        {
+          "id": "fm39",
+          "section": "2.2 Essential Form Attributes",
+          "q": "Which method is bookmarkable, GET or POST?",
+          "a": "GET, because the data is in the URL. POST is not."
+        },
+        {
+          "id": "fm7",
+          "section": "3.1 The Anatomy of an Input",
+          "q": "What does an input's `name` attribute do?",
+          "a": "It's the KEY the server uses to identify the value."
+        },
+        {
+          "id": "fm8",
+          "section": "3.1 The Anatomy of an Input",
+          "q": "What is an input's `value`?",
+          "a": "The DATA sent. For text inputs, whatever the user types. For options it's set explicitly and can differ from the visible text."
+        },
+        {
+          "id": "fm9",
+          "section": "3.2 Common Input Types",
+          "q": "`text`, `password`, `email`, `number` input types",
+          "a": "text: single line. password: masks characters. email: email keyboard on mobile. number: numeric, usually with stepper arrows."
+        },
+        {
+          "id": "fm10",
+          "section": "3.2 Common Input Types",
+          "q": "`checkbox` vs `radio`",
+          "a": "checkbox: pick one OR MORE (square). radio: pick only ONE from a group (circle)."
+        },
+        {
+          "id": "fm11",
+          "section": "3.2 Common Input Types",
+          "q": "How do radio buttons form a group?",
+          "a": "By sharing the same `name`. Only one in the group can be selected."
+        },
+        {
+          "id": "fm12",
+          "section": "3.2 Common Input Types",
+          "q": "`file`, `submit`, `button` input types",
+          "a": "file: Choose File button. submit: triggers submission. button: generic, no default action (needs JS)."
+        },
+        {
+          "id": "fm13",
+          "section": "3.3 Additional Input Attributes",
+          "q": "`placeholder` attribute",
+          "a": "A hint inside the field that disappears when typing. NOT a substitute for a label (gives no accessible name)."
+        },
+        {
+          "id": "fm14",
+          "section": "3.3 Additional Input Attributes",
+          "q": "`autocomplete` attribute",
+          "a": "Lets the browser suggest previously entered values."
+        },
+        {
+          "id": "fm15",
+          "section": "3.3 Additional Input Attributes",
+          "q": "`disabled` vs `readonly`",
+          "a": "Both make a control uneditable. disabled is EXCLUDED from submission; readonly STILL SUBMITS its value."
+        },
+        {
+          "id": "fm16",
+          "section": "3.4 Labels and Textareas",
+          "q": "What does `<label>` do and how is it linked?",
+          "a": "Text caption for a control. Screen readers announce it; clicking it focuses/toggles the control. Its for matches the control's id.",
+          "code": "<label for=\"username\">Username:</label>\n<input type=\"text\" id=\"username\" name=\"username\">"
+        },
+        {
+          "id": "fm17",
+          "section": "3.4 Labels and Textareas",
+          "q": "`<textarea>`",
+          "a": "Multi-line text input (comments, bios). Sized with `rows` and `cols`."
+        },
+        {
+          "id": "fm40",
+          "section": "4 Specialized Inputs: Select and Multi-Select",
+          "q": "When should you use `<select>` instead of a text input?",
+          "a": "When the options are limited and predefined. It's a cleaner experience than free typing."
+        },
+        {
+          "id": "fm18",
+          "section": "4.1 The Standard <select> Menu",
+          "q": "`<select>` with `<option>`s",
+          "a": "A dropdown that lets the user pick one option."
+        },
+        {
+          "id": "fm19",
+          "section": "4.1 The Standard <select> Menu",
+          "q": "`<select name=\"cars\">` with `<option value=\"volvo\">Volvo</option>` chosen. What's submitted?",
+          "a": "`cars=volvo` (the value, not the visible text). If `value` is missing, the visible text is used."
+        },
+        {
+          "id": "fm20",
+          "section": "4.2 Multi-Select Capabilities",
+          "q": "How do you make a multi-select, and what does it submit?",
+          "a": "Add multiple to the select. Sends one key repeated: skills=html&skills=css",
+          "code": "<select name=\"skills\" id=\"skills\" multiple>\n  <option value=\"html\">HTML</option>\n  <option value=\"css\">CSS</option>\n  <option value=\"js\">JavaScript</option>\n</select>"
+        },
+        {
+          "id": "fm21",
+          "section": "4.2 Multi-Select Capabilities",
+          "q": "Alternative for very long option lists",
+          "a": "`<datalist>`: an autocomplete-style experience."
+        },
+        {
+          "id": "fm22",
+          "section": "5 The Nuance of Reliability: HTML5 Validation",
+          "q": "Why do client-side validation?",
+          "a": "First line of defense: immediate feedback, better UX, fewer unnecessary server requests."
+        },
+        {
+          "id": "fm41",
+          "section": "5 The Nuance of Reliability: HTML5 Validation",
+          "q": "Does the browser send the request if HTML5 validation fails?",
+          "a": "No. Validation runs first; values are gathered and sent only if the form is valid."
+        },
+        {
+          "id": "fm23",
+          "section": "5.1 Common Validation Attributes",
+          "q": "`required`",
+          "a": "Field can't be left empty."
+        },
+        {
+          "id": "fm24",
+          "section": "5.1 Common Validation Attributes",
+          "q": "`minlength` / `maxlength`",
+          "a": "Minimum / maximum number of characters."
+        },
+        {
+          "id": "fm25",
+          "section": "5.1 Common Validation Attributes",
+          "q": "`min` / `max`",
+          "a": "Range limits for numeric or date inputs."
+        },
+        {
+          "id": "fm26",
+          "section": "5.1 Common Validation Attributes",
+          "q": "`pattern`",
+          "a": "Validates input with a regular expression, e.g. `pattern=\"[A-Za-z]{3}\"`."
+        },
+        {
+          "id": "fm27",
+          "section": "5.1 Common Validation Attributes",
+          "q": "How do you skip HTML5 validation?",
+          "a": "`novalidate` on the `<form>`, or `formnovalidate` on a submit button. Used when JS handles validation."
+        },
+        {
+          "id": "fm28",
+          "section": "5.2 The :invalid and :valid Pseudo-classes",
+          "q": "`:invalid` and `:valid`",
+          "a": "CSS pseudo-classes to style inputs by whether they pass validation (e.g. red vs green border)."
+        },
+        {
+          "id": "fm29",
+          "section": "6.1 The Submission Trigger",
+          "q": "What triggers form submission?",
+          "a": "`<button type=\"submit\">` or `<input type=\"submit\">`."
+        },
+        {
+          "id": "fm30",
+          "section": "6.1 The Submission Trigger",
+          "q": "The 4 things the browser does on submit, in order",
+          "a": "1. HTML5 validation\n2. Gathers input values with their names\n3. Encodes data per enctype\n4. Sends the HTTP request (GET/POST) to the action URL"
+        },
+        {
+          "id": "fm31",
+          "section": "6.1 The Submission Trigger",
+          "q": "What happens to the page after a normal submit?",
+          "a": "It navigates: loads the action URL (feels like a page reload). JS `event.preventDefault()` overrides this."
+        },
+        {
+          "id": "fm37",
+          "section": "6.1 The Submission Trigger",
+          "q": "What does submitted data look like in a GET request?",
+          "a": "name=value pairs joined by &, in the URL's query string: `?username=alice&cars=volvo&skills=html&skills=css`"
+        },
+        {
+          "id": "fm38",
+          "section": "6.1 The Submission Trigger",
+          "q": "Where do the name=value pairs go in a POST request?",
+          "a": "In the request body instead of the URL."
+        },
+        {
+          "id": "fm3",
+          "section": "6.2 Data Encoding (The enctype Nuance)",
+          "q": "Form attribute `enctype`",
+          "a": "How the form data is encoded when submitted. Crucial for file uploads."
+        },
+        {
+          "id": "fm32",
+          "section": "6.2 Data Encoding (The enctype Nuance)",
+          "q": "Default `enctype`",
+          "a": "`application/x-www-form-urlencoded`, for standard text forms."
+        },
+        {
+          "id": "fm33",
+          "section": "6.2 Data Encoding (The enctype Nuance)",
+          "q": "When is `multipart/form-data` required?",
+          "a": "When the form has `<input type=\"file\">`."
+        },
+        {
+          "id": "fm34",
+          "section": "6.2 Data Encoding (The enctype Nuance)",
+          "q": "`text/plain` enctype",
+          "a": "Rarely used; sends plain text, no encoding."
+        },
+        {
+          "id": "fm35",
+          "section": "6.2 Data Encoding (The enctype Nuance)",
+          "q": "What happens if you upload a file with the default encoding?",
+          "a": "The server only gets the file NAME as a string, not the contents."
+        }
+      ]
+    }
+  ]
+}

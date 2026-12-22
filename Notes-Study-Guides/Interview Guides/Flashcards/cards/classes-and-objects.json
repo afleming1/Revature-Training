@@ -1,0 +1,192 @@
+{
+  "decks": [
+    {
+      "id": "co",
+      "name": "Classes & Objects",
+      "color": "#16a085",
+      "week": 1,
+      "tags": [
+        "required"
+      ],
+      "cards": [
+        {
+          "id": "co0",
+          "section": "1.1 Conceptual Framework",
+          "q": "What is a class? Use the architecture analogy.",
+          "a": "A class is the blueprint. It's a template that defines the properties (data) and behaviors (actions) an entity will have. It holds no data in memory until you create an object from it."
+        },
+        {
+          "id": "co1",
+          "section": "1.1 Conceptual Framework",
+          "q": "What is an object? Use the architecture analogy.",
+          "a": "An object is the house built from the blueprint: a concrete instance of a class. It takes up memory and holds its own values for the class's properties."
+        },
+        {
+          "id": "co2",
+          "section": "1.1 Conceptual Framework",
+          "q": "Class vs object: which is logical and which is physical?",
+          "a": "A class is a logical construct (a concept). An object is a physical construct (an entity in memory). One `Car` class can make thousands of different `Car` objects."
+        },
+        {
+          "id": "co3",
+          "section": "2 Memory Management: Stack, Heap, & Garbage Collection",
+          "q": "What are the two main memory areas Java uses?",
+          "a": "The Stack and the Heap. Java manages both automatically."
+        },
+        {
+          "id": "co4",
+          "section": "2.1 Stack vs. Heap",
+          "q": "What is stored on the Stack vs the Heap?",
+          "a": "Stack: local variables and references to objects.\nHeap: the actual objects and their instance variables."
+        },
+        {
+          "id": "co5",
+          "section": "2.1 Stack vs. Heap",
+          "q": "How long does data live on the Stack vs the Heap?",
+          "a": "Stack: short-lived, cleared when the method finishes.\nHeap: long-lived, stays as long as something can reach it, then gets cleaned up."
+        },
+        {
+          "id": "co6",
+          "section": "2.1 Stack vs. Heap",
+          "q": "How is the Stack managed vs the Heap?",
+          "a": "Stack: LIFO (Last-In-First-Out), very fast.\nHeap: managed by the Garbage Collector."
+        },
+        {
+          "id": "co7",
+          "section": "2.1 Stack vs. Heap",
+          "q": "What error comes from each memory area running out?",
+          "a": "Stack: `StackOverflowError` (for example infinite recursion).\nHeap: `OutOfMemoryError` (for example creating too many objects)."
+        },
+        {
+          "id": "co8",
+          "section": "2.2 Garbage Collection (GC)",
+          "q": "What is garbage collection?",
+          "a": "The automatic process of reclaiming Heap memory by destroying objects that are no longer reachable by any live thread."
+        },
+        {
+          "id": "co9",
+          "section": "2.2 Garbage Collection (GC)",
+          "q": "How does the garbage collector decide an object can be removed?",
+          "a": "The JVM tracks references. When nothing can reach an object anymore, it's marked eligible for collection."
+        },
+        {
+          "id": "co10",
+          "section": "2.2 Garbage Collection (GC)",
+          "q": "How do you delete an object in Java?",
+          "a": "You don't. You just stop using it (set the reference to `null` or let it go out of scope), and the garbage collector handles the rest."
+        },
+        {
+          "id": "co11",
+          "section": "2.3 Chaos Path: The Null Pointer",
+          "q": "What causes a `NullPointerException`?",
+          "a": "Calling a method or accessing a field on a reference that's `null`, meaning it doesn't point to any object.",
+          "code": "Student s = null;\nSystem.out.println(s.name); // NullPointerException"
+        },
+        {
+          "id": "co12",
+          "section": "3.1 The Three Pillars of Class Members",
+          "q": "What are the three kinds of class members?",
+          "a": "1. Fields (attributes): the object's state, like `String color;`\n2. Constructors: run when the object is created with `new`, and set up its state.\n3. Methods (behaviors): what the object can do, like `void drive()`."
+        },
+        {
+          "id": "co13",
+          "section": "3.1 The Three Pillars of Class Members",
+          "q": "What is a constructor?",
+          "a": "A special member that runs when you create an object with `new ClassName()`. It initializes the object's state."
+        },
+        {
+          "id": "co14",
+          "section": "3.1 The Three Pillars of Class Members",
+          "q": "Write a `Car` class with a field, a constructor, and a method, then use it.",
+          "a": "A `model` field, a constructor that sets it with `this.model`, and a `drive()` method. Create it with `new`.",
+          "code": "public class Car {\n    String model;                      // field\n\n    public Car(String modelName) {     // constructor\n        this.model = modelName;\n    }\n\n    public void drive() {              // method\n        System.out.println(\"The \" + model + \" is moving.\");\n    }\n}\n\nCar myCar = new Car(\"Toyota\");\nmyCar.drive();"
+        },
+        {
+          "id": "co15",
+          "section": "3.2 Modifiers: Controlling Access and Behavior",
+          "q": "What are the four access modifiers, from most to least visible?",
+          "a": "`public`: everyone in the project.\n`protected`: same package plus subclasses.\ndefault (no keyword): same package only.\n`private`: only inside the same class."
+        },
+        {
+          "id": "co16",
+          "section": "3.2 Modifiers: Controlling Access and Behavior",
+          "q": "What does `protected` allow?",
+          "a": "Access from the same package AND from subclasses."
+        },
+        {
+          "id": "co17",
+          "section": "3.2 Modifiers: Controlling Access and Behavior",
+          "q": "What is default access, and how do you get it?",
+          "a": "Visible only within the same package. You get it by writing no access modifier at all."
+        },
+        {
+          "id": "co18",
+          "section": "3.2 Modifiers: Controlling Access and Behavior",
+          "q": "What do the non-access modifiers `static`, `final`, and `abstract` do?",
+          "a": "`static`: belongs to the class itself, shared by all instances.\n`final`: constant. A final variable can't have its reference changed; a final method can't be overridden.\n`abstract`: incomplete; subclasses must implement it."
+        },
+        {
+          "id": "co19",
+          "section": "3.3 The static Keyword",
+          "q": "What is a static variable? Give an example.",
+          "a": "One copy shared by every instance of the class. For example a `totalUsers` counter."
+        },
+        {
+          "id": "co20",
+          "section": "3.3 The static Keyword",
+          "q": "What is a static method? Give an example.",
+          "a": "A method you can call without creating an object. For example `Math.sqrt()`."
+        },
+        {
+          "id": "co21",
+          "section": "3.4 Chaos Path: Static vs. Instance",
+          "q": "Why can't a static method use an instance field directly?",
+          "a": "A static method belongs to the class, not to any object, so it doesn't know WHICH object's data to use. It's a compile-time error.",
+          "code": "public class Player {\n    String name;       // instance\n    static int count;  // static\n\n    public static void printName() {\n        // System.out.println(name); // compile error\n        System.out.println(count);   // works\n    }\n}"
+        },
+        {
+          "id": "co22",
+          "section": "4 Abstraction: Interfaces vs. Abstract Classes",
+          "q": "What is abstraction?",
+          "a": "Hiding complex implementation details and showing only the features you need."
+        },
+        {
+          "id": "co25",
+          "section": "4 Abstraction: Interfaces vs. Abstract Classes",
+          "q": "How many abstract classes can a class extend? How many interfaces can it implement?",
+          "a": "Only ONE abstract class. As many interfaces as it wants."
+        },
+        {
+          "id": "co23",
+          "section": "4.1 Comparison",
+          "q": "What kind of relationship does an abstract class define vs an interface?",
+          "a": "Abstract class: \"is-a\" (identity).\nInterface: \"can-do\" (capability)."
+        },
+        {
+          "id": "co24",
+          "section": "4.1 Comparison",
+          "q": "What methods can an abstract class have vs an interface?",
+          "a": "Abstract class: both implemented and abstract methods.\nInterface: abstract methods, plus default, static, and private methods."
+        },
+        {
+          "id": "co26",
+          "section": "4.1 Comparison",
+          "q": "What state (fields) can an abstract class have vs an interface?",
+          "a": "Abstract class: normal instance variables.\nInterface: only constants (`public static final`)."
+        },
+        {
+          "id": "co27",
+          "section": "4.2 Chaos Path: The \"Can-Do\" vs \"Is-A\" Confusion",
+          "q": "Why is `interface Dog` usually the wrong choice?",
+          "a": "A dog's identity is \"is-a\" (Dog is an Animal). As an interface, Dog couldn't easily have state like `age` or `breed`, only static constants."
+        },
+        {
+          "id": "co28",
+          "section": "4.2 Chaos Path: The \"Can-Do\" vs \"Is-A\" Confusion",
+          "q": "When should you use an abstract class vs an interface? Give the dog examples.",
+          "a": "Abstract class for \"this thing IS a type of X\": `Dog extends Animal`.\nInterface for \"this thing CAN DO X\": `Dog implements Swimmable`."
+        }
+      ]
+    }
+  ]
+}

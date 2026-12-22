@@ -1,0 +1,434 @@
+{
+  "decks": [
+    {
+      "id": "cs",
+      "name": "CSS",
+      "color": "#3d6bd6",
+      "week": 3,
+      "tags": [
+        "preferred"
+      ],
+      "cards": [
+        {
+          "id": "cs0",
+          "section": "1 High-Level Overview",
+          "q": "What is CSS for?",
+          "a": "It controls how a page looks. HTML is the structure; CSS is the style and layout on top of it.\nKeeping the two separate is the whole point: content in HTML, presentation in CSS."
+        },
+        {
+          "id": "cs1",
+          "section": "1 High-Level Overview",
+          "q": "What are the three benefits of CSS?",
+          "a": "1. Consistency: the same styles across the whole site.\n2. Efficiency: change one stylesheet and a thousand pages update.\n3. Adaptability: layouts that work from tiny phones to huge monitors."
+        },
+        {
+          "id": "cs2",
+          "section": "2 Structural Framework: Stylesheet Types",
+          "q": "What are the three ways to apply CSS?",
+          "a": "1. Inline: a `style` attribute right on the element.\n2. Internal: a `<style>` block in the `<head>`.\n3. External: a separate `.css` file linked with `<link>`."
+        },
+        {
+          "id": "cs3",
+          "section": "2 Structural Framework: Stylesheet Types",
+          "q": "Inline styles: what's good and bad about them?",
+          "a": "Good: high specificity, no extra files. Handy for quick fixes.\nBad: hard to maintain, clutters the HTML, and mixes style into content (breaks separation of concerns)."
+        },
+        {
+          "id": "cs4",
+          "section": "2 Structural Framework: Stylesheet Types",
+          "q": "Internal styles: what's good and bad about them?",
+          "a": "Good: no extra HTTP request, easy for a small single-page site.\nBad: can't be reused on other pages, and it makes the HTML file bigger."
+        },
+        {
+          "id": "cs5",
+          "section": "2 Structural Framework: Stylesheet Types",
+          "q": "External styles: what's good and bad about them?",
+          "a": "This is the standard for real websites.\nGood: reuse it on every page, cleaner HTML, and the browser caches it.\nBad: costs one extra HTTP request."
+        },
+        {
+          "id": "cs6",
+          "section": "2 Structural Framework: Stylesheet Types",
+          "q": "How do you link an external stylesheet?",
+          "a": "Put a `<link>` tag in the `<head>`:",
+          "code": "<head>\n  <link rel=\"stylesheet\" href=\"styles.css\">\n</head>"
+        },
+        {
+          "id": "cs47",
+          "section": "3 Targeting Elements: Selectors",
+          "q": "What is a selector?",
+          "a": "The pattern that tells CSS which HTML elements a rule applies to."
+        },
+        {
+          "id": "cs7",
+          "section": "3.1 Basic Selectors",
+          "q": "How do you write an element, class, and ID selector?",
+          "a": "Element: `p { }` (just the tag name)\nClass: `.btn { }` (starts with a dot)\nID: `#main-header { }` (starts with a hash)"
+        },
+        {
+          "id": "cs8",
+          "section": "3.1 Basic Selectors",
+          "q": "What's the key difference between a class and an ID?",
+          "a": "Reuse. A class can go on as many elements as you like (every button). An ID goes on exactly one element per page (the main nav bar)."
+        },
+        {
+          "id": "cs9",
+          "section": "3.2 Combinators & Sibling Selectors",
+          "q": "What does a space between selectors do? (descendant selector)",
+          "a": "`div p` picks every `p` anywhere inside a `div`, no matter how deep."
+        },
+        {
+          "id": "cs10",
+          "section": "3.2 Combinators & Sibling Selectors",
+          "q": "What does `>` do? (child selector)",
+          "a": "`div > p` picks only `p` elements sitting directly inside a `div`. Grandchildren don't count."
+        },
+        {
+          "id": "cs11",
+          "section": "3.2 Combinators & Sibling Selectors",
+          "q": "What does `+` do? (adjacent sibling selector)",
+          "a": "`h1 + p` picks the one `p` that comes right after an `h1`."
+        },
+        {
+          "id": "cs12",
+          "section": "3.2 Combinators & Sibling Selectors",
+          "q": "What does `~` do? (general sibling selector)",
+          "a": "`h1 ~ p` picks every `p` that comes after an `h1` and shares its parent."
+        },
+        {
+          "id": "cs13",
+          "section": "3.3 Advanced Selectors",
+          "q": "What do `:hover`, `:nth-child(n)`, `:not()`, `:first-child` and `:last-child` do?",
+          "a": "`:hover`: while the mouse is over it.\n`:nth-child(2)`: the 2nd child of its parent (counting starts at 1).\n`:not(x)`: everything except x.\n`:first-child` / `:last-child`: the first or last child in its container."
+        },
+        {
+          "id": "cs49",
+          "section": "4 The Logic of Style: Cascade & Specificity",
+          "q": "Why is it called \"Cascading\" Style Sheets?",
+          "a": "Because when several rules hit the same element, the browser runs through a fixed order (importance, then specificity, then source order) to decide which one wins."
+        },
+        {
+          "id": "cs14",
+          "section": "4.1 The Cascading Nature of CSS",
+          "q": "When two rules clash, what decides the winner, in order?",
+          "a": "1. Importance: `!important` beats everything.\n2. Specificity: the more specific selector wins.\n3. Source order: if still tied, the rule written last wins."
+        },
+        {
+          "id": "cs15",
+          "section": "4.1 The Cascading Nature of CSS",
+          "q": "What do your notes say about `!important`?",
+          "a": "Treat it as a red flag. Needing it usually means there's a specificity problem somewhere. Save it for when you truly can't change the other rule, like overriding a third-party library."
+        },
+        {
+          "id": "cs16",
+          "section": "4.2 Specificity",
+          "q": "What are the three columns of a specificity score?",
+          "a": "ID, then CLASS, then TYPE. Compare them left to right, like reading a number."
+        },
+        {
+          "id": "cs17",
+          "section": "4.2 Specificity",
+          "q": "Specificity: what counts in the CLASS column?",
+          "a": "Three things: classes (`.btn`), attribute selectors (`[type=\"text\"]`), and pseudo-classes (`:hover`, `:nth-child(2)`)."
+        },
+        {
+          "id": "cs18",
+          "section": "4.2 Specificity",
+          "q": "Specificity: what counts in the TYPE column?",
+          "a": "Two things: element names (`div`, `p`) and pseudo-elements (`::before`, `::placeholder`)."
+        },
+        {
+          "id": "cs19",
+          "section": "4.2 Specificity",
+          "q": "What is the left-to-right rule?",
+          "a": "Compare the columns starting from the left; the first column with a bigger number wins, and the rest don't matter. So a single ID, scoring 1-0-0, beats 99 classes at 0-99-99."
+        },
+        {
+          "id": "cs20",
+          "section": "4.2 Specificity",
+          "q": "Specificity of `div .card`",
+          "a": "0-1-1. One class (`.card`) plus one element (`div`). The space between them adds nothing."
+        },
+        {
+          "id": "cs21",
+          "section": "4.2 Specificity",
+          "q": "Specificity of `#main-nav p:hover`",
+          "a": "1-1-1. `#main-nav` is one ID, `:hover` is a pseudo-class (counts as a class), and `p` is one element."
+        },
+        {
+          "id": "cs22",
+          "section": "4.2 Specificity",
+          "q": "Specificity of `[type=\"text\"]`",
+          "a": "0-1-0. Attribute selectors count in the CLASS column."
+        },
+        {
+          "id": "cs23",
+          "section": "4.2 Specificity",
+          "q": "Specificity of `div p`",
+          "a": "0-0-2. Two element names (`div` and `p`), no IDs or classes. The space adds nothing."
+        },
+        {
+          "id": "cs24",
+          "section": "4.2 Specificity",
+          "q": "How much do combinators (space, `>`, `+`, `~`) add to specificity?",
+          "a": "Nothing. They help you aim at elements, but they're worth zero points."
+        },
+        {
+          "id": "cs25",
+          "section": "4.2 Specificity",
+          "q": "Specificity of `*` and `:where()`",
+          "a": "0-0-0. The universal selector and `:where()` add no weight at all, which makes them handy for resets."
+        },
+        {
+          "id": "cs26",
+          "section": "4.2 Specificity",
+          "q": "How do `:is()`, `:has()` and `:not()` count toward specificity?",
+          "a": "The wrapper itself is worth nothing, but what's inside the parentheses counts. With a list, the most specific item wins: `:is(p, #id)` = 1-0-0."
+        },
+        {
+          "id": "cs27",
+          "section": "4.2 Specificity",
+          "q": "When two specificity scores tie, what breaks the tie?",
+          "a": "1. Scoping proximity (advanced): the selector scoped closer to the element in the DOM wins.\n2. Source order: the rule written last wins."
+        },
+        {
+          "id": "cs28",
+          "section": "4.2 Specificity",
+          "q": "What's the tip for keeping CSS easy to maintain?",
+          "a": "Keep specificity low. Use classes instead of IDs, and avoid long chains like `body div main ul li a` (that's \"specificity bloat\")."
+        },
+        {
+          "id": "cs50",
+          "section": "4.2 Specificity",
+          "q": "Specificity of `p`, `.card`, and `#main-nav .link`",
+          "a": "`p` = 0-0-1 (one element). `.card` = 0-1-0 (one class). `#main-nav .link` = 1-1-0 (one ID plus one class)."
+        },
+        {
+          "id": "cs51",
+          "section": "4.2 Specificity",
+          "q": "Specificity of `::before`",
+          "a": "0-0-1. Pseudo-elements (two colons) count in the TYPE column. Pseudo-classes (one colon, like `:hover`) count as classes."
+        },
+        {
+          "id": "cs62",
+          "section": "4.2 Specificity",
+          "q": "Specificity of `ul li a`",
+          "a": "0-0-3. Three element names, nothing else. Deep nesting like this only stacks TYPE points."
+        },
+        {
+          "id": "cs63",
+          "section": "4.2 Specificity",
+          "q": "Specificity of `.nav .link`",
+          "a": "0-2-0. Two classes. The space adds nothing."
+        },
+        {
+          "id": "cs64",
+          "section": "4.2 Specificity",
+          "q": "Specificity of `#header`",
+          "a": "1-0-0. One id selector. It beats any number of classes or elements."
+        },
+        {
+          "id": "cs65",
+          "section": "4.2 Specificity",
+          "q": "Specificity of `a:hover`",
+          "a": "0-1-1. `:hover` is a pseudo-class, so it counts as a class; `a` is one element."
+        },
+        {
+          "id": "cs66",
+          "section": "4.2 Specificity",
+          "q": "Specificity of `input[type=\"email\"]:focus`",
+          "a": "0-2-1. The attribute `[type=\"email\"]` and the pseudo-class `:focus` are both CLASS points; `input` is one element."
+        },
+        {
+          "id": "cs67",
+          "section": "4.2 Specificity",
+          "q": "Specificity of `#main .card > p::first-line`",
+          "a": "1-1-2. One id selector (`#main`), one class (`.card`), two TYPE points (`p` and the pseudo-element `::first-line`). The `>` adds nothing."
+        },
+        {
+          "id": "cs68",
+          "section": "4.2 Specificity",
+          "q": "Specificity of `button:not(.active)`",
+          "a": "0-1-1. `:not()` itself adds nothing, but the `.active` inside it counts as a class; `button` is one element."
+        },
+        {
+          "id": "cs29",
+          "section": "5 The Fundamental Unit: The Box Model",
+          "q": "What are the box model layers, from inside to outside?",
+          "a": "Content, padding, border, margin.\nThink of it like a framed picture: the picture, the matting around it, the frame, then the space on the wall around the frame."
+        },
+        {
+          "id": "cs30",
+          "section": "5 The Fundamental Unit: The Box Model",
+          "q": "What's the difference between padding and margin?",
+          "a": "Padding is space INSIDE the border, between the content and the border.\nMargin is space OUTSIDE the border, pushing other elements away."
+        },
+        {
+          "id": "cs53",
+          "section": "5 The Fundamental Unit: The Box Model",
+          "q": "What is the box model?",
+          "a": "In CSS every element is a rectangle. The box model describes the layers of space around it (content, padding, border, margin), and it's how you control size and spacing."
+        },
+        {
+          "id": "cs31",
+          "section": "5 The box-sizing Property",
+          "q": "What does `box-sizing: content-box` mean?",
+          "a": "It's the default. The `width` you set covers the content only, so padding and border get added on top.\nTotal width = width + padding + border."
+        },
+        {
+          "id": "cs32",
+          "section": "5 The box-sizing Property",
+          "q": "What does `box-sizing: border-box` mean?",
+          "a": "The `width` you set includes content, padding, and border, so the box stays the size you asked for. Recommended, usually set on everything:",
+          "code": "* {\n  box-sizing: border-box;\n}"
+        },
+        {
+          "id": "cs54",
+          "section": "5 The box-sizing Property",
+          "q": "Why is the default `content-box` annoying?",
+          "a": "Padding and border get added on top of the width you set, so the element ends up bigger than you asked for."
+        },
+        {
+          "id": "cs48",
+          "section": "6.1 Core CSS Properties",
+          "q": "What is a CSS property?",
+          "a": "One styling instruction inside a rule, like `color: blue;`"
+        },
+        {
+          "id": "cs52",
+          "section": "6.1 Core CSS Properties",
+          "q": "What are the four groups of core CSS properties?",
+          "a": "Typography: `font-family`, `font-size`, `font-weight`, `text-align`, `line-height`.\nColor and background: `color`, `background-color`, `background-image`, `opacity`.\nSizing and spacing: `width`, `height`, `padding`, `margin`, `border`.\nVisual effects: `box-shadow`, `border-radius`, `opacity`."
+        },
+        {
+          "id": "cs33",
+          "section": "6.2 CSS Variables (Custom Properties)",
+          "q": "How do you declare and use a CSS variable?",
+          "a": "Declare it with two dashes (usually inside `:root`), then use it with `var()`:",
+          "code": ":root {\n  --primary-color: #3498db;\n  --spacing-unit: 16px;\n}\n\n.button {\n  background-color: var(--primary-color);\n  padding: var(--spacing-unit);\n}"
+        },
+        {
+          "id": "cs55",
+          "section": "6.2 CSS Variables (Custom Properties)",
+          "q": "Why use CSS variables?",
+          "a": "Store a value like a brand color once, then reuse it everywhere. To change it, you edit one line."
+        },
+        {
+          "id": "cs56",
+          "section": "6.2 CSS Variables (Custom Properties)",
+          "q": "Where do you usually declare CSS variables, and why?",
+          "a": "In `:root`, so every rule on the page can use them."
+        },
+        {
+          "id": "cs34",
+          "section": "6.3 Positioning",
+          "q": "What does `position: static` do?",
+          "a": "Nothing special: it's the default. The element sits in the normal flow of the page."
+        },
+        {
+          "id": "cs35",
+          "section": "6.3 Positioning",
+          "q": "What does `position: relative` do?",
+          "a": "You nudge the element from where it would normally be, using `top`/`right`/`bottom`/`left`. Its original spot stays reserved, so nothing else moves into the gap."
+        },
+        {
+          "id": "cs36",
+          "section": "6.3 Positioning",
+          "q": "What does `position: absolute` do?",
+          "a": "Takes the element out of the normal flow and places it relative to its nearest positioned ancestor (any parent whose position isn't `static`). If there isn't one, it's placed relative to the page."
+        },
+        {
+          "id": "cs37",
+          "section": "6.3 Positioning",
+          "q": "What does `position: fixed` do?",
+          "a": "Takes the element out of the flow and pins it to the viewport (the visible window). It stays put when you scroll, like a sticky header."
+        },
+        {
+          "id": "cs38",
+          "section": "6.3 Positioning",
+          "q": "How do you pin an element to a corner of its container?",
+          "a": "Give the container `position: relative` and the child `position: absolute`. The child then positions itself inside that container instead of the whole page."
+        },
+        {
+          "id": "cs39",
+          "section": "6.3 Positioning",
+          "q": "How do you center a block horizontally in one line?",
+          "a": "`margin: 0 auto;` on the element itself. It only works if the element has a `width` (otherwise it's already full width)."
+        },
+        {
+          "id": "cs40",
+          "section": "6.3 Positioning",
+          "q": "How do you center something both horizontally and vertically?",
+          "a": "Use flexbox on the PARENT:",
+          "code": ".parent {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}"
+        },
+        {
+          "id": "cs61",
+          "section": "6.3 Positioning",
+          "q": "Does `margin: 0 auto` center something vertically?",
+          "a": "No, only horizontally (and only with a `width` set). To center both ways, use flexbox on the parent. People mix these two up a lot."
+        },
+        {
+          "id": "cs57",
+          "section": "7 Modern Layout Systems",
+          "q": "What did people use for layouts before Flexbox and Grid?",
+          "a": "Messy `float` and `table` hacks."
+        },
+        {
+          "id": "cs41",
+          "section": "7.1 Flexbox (Flexible Box Layout)",
+          "q": "Flexbox in a nutshell",
+          "a": "One direction at a time: a row OR a column.\nPut `display: flex` on the container; its children become flex items.\n`justify-content` aligns along the main axis, `align-items` along the cross axis.\nThe items decide the space (content-first). Great for nav bars and centering."
+        },
+        {
+          "id": "cs42",
+          "section": "7.2 CSS Grid",
+          "q": "CSS Grid in a nutshell",
+          "a": "Two directions at once: rows AND columns.\nPut `display: grid` on the container and define tracks with `grid-template-columns` and `grid-template-rows`. You can name areas and drop elements into them.\nYou define the structure first (layout-first). Great for whole-page layouts."
+        },
+        {
+          "id": "cs43",
+          "section": "8 Adaptive Design: Responsive Web Design",
+          "q": "What are the three pillars of responsive web design?",
+          "a": "1. Fluid grids: relative units so things resize.\n2. Flexible images: `max-width: 100%` so they never overflow.\n3. Media queries: different CSS for different screen sizes (the most important one)."
+        },
+        {
+          "id": "cs58",
+          "section": "8 Adaptive Design: Responsive Web Design",
+          "q": "What is responsive web design?",
+          "a": "Building sites that adapt to the user's screen size, orientation, and device."
+        },
+        {
+          "id": "cs59",
+          "section": "8 Adaptive Design: Responsive Web Design",
+          "q": "How do you stop images from spilling out of their container?",
+          "a": "`max-width: 100%;`"
+        },
+        {
+          "id": "cs44",
+          "section": "8 Choosing Units",
+          "q": "What's the difference between `em` and `rem`?",
+          "a": "`em` is relative to the parent's font size.\n`rem` is relative to the root (`<html>`) font size. It's the modern default for fonts because it follows the user's browser settings and doesn't change with nesting."
+        },
+        {
+          "id": "cs45",
+          "section": "8 Choosing Units",
+          "q": "Which units should you use for what?",
+          "a": "`rem` or `%`: fonts and spacing that should scale.\n`px`: tiny fixed details like borders.\n`%`, `vw`, `vh`: fluid layout sizes."
+        },
+        {
+          "id": "cs46",
+          "section": "8 Choosing Units",
+          "q": "What does a mobile-first media query look like?",
+          "a": "Write the mobile styles first, then add a `min-width` media query for bigger screens:",
+          "code": ".container {\n  display: flex;\n  flex-direction: column;\n}\n\n@media (min-width: 768px) {\n  .container {\n    flex-direction: row;\n  }\n}"
+        },
+        {
+          "id": "cs60",
+          "section": "8 Choosing Units",
+          "q": "Which units make a fluid grid?",
+          "a": "Relative ones like `%`, `vw`, `vh` instead of fixed `px`, so things resize along with the screen."
+        }
+      ]
+    }
+  ]
+}

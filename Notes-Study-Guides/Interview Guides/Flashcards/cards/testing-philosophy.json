@@ -1,0 +1,593 @@
+{
+  "decks": [
+    {
+      "id": "tp",
+      "name": "Testing Philosophy",
+      "color": "#7a4fb5",
+      "week": 2,
+      "cards": [
+        {
+          "id": "tp0",
+          "section": "1 High-Level Overview",
+          "q": "What is testing philosophy?",
+          "a": "The underlying beliefs, goals, and vocabulary that shape how software is tested, before you learn any specific tools or steps.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp1",
+          "section": "1 High-Level Overview",
+          "q": "What are the three anchor ideas of testing philosophy?",
+          "a": "1. We can't prove the absence of bugs: testing shows defects are present, not that they're absent. The goal is confidence and lower risk, not perfection.\n2. Most of the value comes from cheap, early correction: the earlier a problem is found, the cheaper the fix.\n3. Testers and developers are on the same team: they differ in approach, not in goal.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp2",
+          "section": "1 High-Level Overview",
+          "q": "What is the goal of testing, if not proving there are no bugs?",
+          "a": "Building confidence in the product and reducing risk.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp3",
+          "section": "1 High-Level Overview",
+          "q": "Why does finding problems early matter so much?",
+          "a": "The earlier a problem is found, the cheaper it is to fix. This drives which level of testing you pick and when you apply it.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp4",
+          "section": "2.1 Quality Assurance vs Quality Control",
+          "q": "What's the key difference between QA and QC?",
+          "a": "Whether the problem is PREVENTED or DETECTED.\nQuality Assurance (QA): prevents problems by improving the process.\nQuality Control (QC): detects and fixes defects in the finished product.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp5",
+          "section": "2.1 Quality Assurance vs Quality Control",
+          "q": "Is QA process-oriented or product-oriented? Preventive or corrective?",
+          "a": "Process-oriented and preventive. It improves the process that produces the product so good processes lead to good products.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp6",
+          "section": "2.1 Quality Assurance vs Quality Control",
+          "q": "Is QC process-oriented or product-oriented? Preventive or corrective?",
+          "a": "Product-oriented and corrective. It identifies and fixes defects so the product meets quality standards.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp7",
+          "section": "2.1 Quality Assurance vs Quality Control",
+          "q": "What is testing's role in QA vs QC?",
+          "a": "In QA, test results feed back into improving the process.\nIn QC, testing IS the activity: detecting and fixing defects.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp8",
+          "section": "2.1 Quality Assurance vs Quality Control",
+          "q": "Is testing the same thing as QA?",
+          "a": "No. Testing is a quality CONTROL activity. QA is broader: it improves the process so defects are less likely to be created. A team that only tests still needs process improvement to truly practice QA.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp9",
+          "section": "2.2 Verification vs Validation",
+          "q": "What question does verification ask?",
+          "a": "\"Are we building the product CORRECTLY?\" It checks conformance to the specification and design.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp10",
+          "section": "2.2 Verification vs Validation",
+          "q": "What question does validation ask?",
+          "a": "\"Are we building the RIGHT product?\" It checks fit for the end user's actual needs.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp11",
+          "section": "2.2 Verification vs Validation",
+          "q": "What does verification confirm vs validation?",
+          "a": "Verification: \"yes, it matches the spec.\"\nValidation: \"yes, users will find it useful.\"",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp12",
+          "section": "2.2 Verification vs Validation",
+          "q": "Explain verification vs validation with the bike example.",
+          "a": "Verification: check the bike is built to its design: the specified frame material, brakes per spec, the right number of gears. The build matches the plan.\nValidation: ride it in real conditions to confirm it's comfortable, safe, and handles different terrain and weather. The product serves the rider.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp13",
+          "section": "2.2 Verification vs Validation",
+          "q": "Is verification always static and validation always dynamic?",
+          "a": "No. Those axes are independent. Static is often used for verification and dynamic for validation, but either can be done either way.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp14",
+          "section": "2.2 Verification vs Validation",
+          "q": "Give an example of dynamic verification and static validation.",
+          "a": "Dynamic verification: running tests to confirm a build meets the spec.\nStatic validation: a requirements walkthrough to confirm the spec matches what users want.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp15",
+          "section": "2.3 Error vs Defect vs Failure",
+          "q": "What is an error?",
+          "a": "A mistake made by a PERSON, like mis-calling a variable, forgetting a business rule, or a misunderstanding.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp16",
+          "section": "2.3 Error vs Defect vs Failure",
+          "q": "What is a defect?",
+          "a": "An incorrect behavior or failed requirement present in the SOFTWARE, also called a bug. An error written into code becomes a defect.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp17",
+          "section": "2.3 Error vs Defect vs Failure",
+          "q": "What is a failure?",
+          "a": "The visible deviation from expected behavior when a defect is EXECUTED in a running system.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp18",
+          "section": "2.3 Error vs Defect vs Failure",
+          "q": "What is the causal chain from error to failure?",
+          "a": "Error (a person's mistake), written into code, becomes a Defect, which when triggered by execution becomes a Failure.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp19",
+          "section": "2.3 Error vs Defect vs Failure",
+          "q": "Is every defect a failure?",
+          "a": "No. A defect only becomes a failure when it's actually triggered. A defect sitting dormant in code isn't a failure yet.",
+          "disclaimer": "The study guide also says \"all failures are defects.\" In standard terms a failure is caused by a defect (or sometimes by the environment), so it's the effect, not the defect itself.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp20",
+          "section": "2.3 Error vs Defect vs Failure",
+          "q": "Give examples of defects that may never show up as obvious failures.",
+          "a": "Aesthetic issues, sub-par performance (latency, throughput), incorrect documentation, and accessibility gaps. They're still worth tracking because they lower quality even when the app \"works.\"",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp21",
+          "section": "2.4 Requirements",
+          "q": "What are requirements?",
+          "a": "Specifications of what a product should include or exclude, covering business, technical, regulatory, and accessibility needs. Both developers and testers work from them.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp22",
+          "section": "2.4 Requirements",
+          "q": "What are the four common requirement formats?",
+          "a": "1. SRS (Software Requirements Specification): formal, detailed, structured functional and non-functional requirements.\n2. Use cases: interactions between a user and the system to reach a goal.\n3. User stories: short, Agile-friendly, \"As a..., I want..., so that...\".\n4. Non-functional specifications: performance, security, usability, scalability.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp23",
+          "section": "3.1 Tester vs Developer Mindset",
+          "q": "What is the main difference between a tester's and a developer's mindset?",
+          "a": "Tester: problem-oriented. \"How can this break?\"\nDeveloper: goal-oriented. \"How can I make this work?\"",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp24",
+          "section": "3.1 Tester vs Developer Mindset",
+          "q": "Compare the tester's and developer's perspective and view of risk.",
+          "a": "Tester: takes the user's perspective (real-world scenarios, usability) and focuses on risk of failure, edge cases, unmet requirements.\nDeveloper: solution-focused (functional, efficient, scalable code) and focuses on risk of technical challenges, performance, scalability.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp25",
+          "section": "3.1 Tester vs Developer Mindset",
+          "q": "How do testers and developers complement each other?",
+          "a": "The developer pushes the product forward; the tester makes sure that forward motion doesn't leave gaps behind.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp26",
+          "section": "3.1 Tester vs Developer Mindset",
+          "q": "Should a tester be adversarial?",
+          "a": "No. Be skeptical and curious, framed as partnership: \"prove this works AND find where it doesn't,\" not \"catch the developers' mistakes.\"",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp27",
+          "section": "3.2 Static vs Dynamic Testing",
+          "q": "What is static testing?",
+          "a": "Evaluating software WITHOUT running it: reviewing requirements, design docs, code reviews, walkthroughs, syntax. It can happen very early, before code runs.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp28",
+          "section": "3.2 Static vs Dynamic Testing",
+          "q": "What is dynamic testing?",
+          "a": "Evaluating software WHILE it's running: executing the app and observing inputs, outputs, and behavior. It only happens once code is runnable.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp29",
+          "section": "3.2 Static vs Dynamic Testing",
+          "q": "Which is the cheapest kind of testing, and why?",
+          "a": "Static testing. It finds defects before there's anything to run; reviews often catch in minutes what would take a full test cycle to surface dynamically.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp30",
+          "section": "3.3 Automated vs Manual Testing",
+          "q": "Automated vs manual testing: human error, speed, and availability?",
+          "a": "Automated: no human error at execution (but scripts can be flaky or stale), fast with frequent cycles, can run 24/7 (ideal for CI/CD).\nManual: human error present but reducible with training, slower, only when a person is available.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp31",
+          "section": "3.3 Automated vs Manual Testing",
+          "q": "Automated vs manual testing: upfront and long-term cost?",
+          "a": "Automated: high upfront investment (tooling, scripts), low long-term cost since re-runs are cheap.\nManual: low upfront investment and less technical knowledge needed, high long-term cost since repeated runs eat human time.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp32",
+          "section": "3.3 Automated vs Manual Testing",
+          "q": "What is automated testing best suited for, and what about manual?",
+          "a": "Automated: unit, integration, and system testing; complex or large apps; repetitive suites. Always dynamic.\nManual: acceptance testing, subjective criteria, small or simple apps. Often static (reviews) or dynamic (exploratory).",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp33",
+          "section": "3.3 Automated vs Manual Testing",
+          "q": "Is automation always worth it?",
+          "a": "No. Writing and maintaining scripts is an investment. Automating a test you'll run three times is often a net loss; a suite you run nightly in CI is an obvious win.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp34",
+          "section": "4 Levels of Testing",
+          "q": "What defines the levels of testing?",
+          "a": "The size of the unit under test and when testing happens in the build process.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp35",
+          "section": "4 Levels of Testing",
+          "q": "What are the four levels of testing, from bottom to top of the pyramid?",
+          "a": "Unit, Integration, System, Acceptance (UAT, User Acceptance Testing).",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp36",
+          "section": "4 Levels of Testing",
+          "q": "What does unit testing test, who writes it, and what's the goal?",
+          "a": "An individual function or module in isolation. Written by developers. Goal: each piece works correctly on its own.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp37",
+          "section": "4 Levels of Testing",
+          "q": "What does integration testing test, who writes it, and what's the goal?",
+          "a": "Groups of modules and the interfaces between them. Written by developers or testers. Goal: components work together.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp38",
+          "section": "4 Levels of Testing",
+          "q": "What does system testing test, who writes it, and what's the goal?",
+          "a": "The fully assembled application. Written by testers. Goal: the whole system meets requirements.",
+          "tags": [
+            "required",
+            "stretch"
+          ]
+        },
+        {
+          "id": "tp39",
+          "section": "4 Levels of Testing",
+          "q": "What does acceptance testing test, who writes it, and what's the goal?",
+          "a": "The finished product from the user's perspective. Testers with business stakeholders. Goal: it meets real user needs and is ready to release.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp40",
+          "section": "4 Levels of Testing",
+          "q": "Why is the testing pyramid wider at the bottom?",
+          "a": "Higher levels look more like real use but cost more to run. Putting many small, fast tests at the base catches most bugs cheaply and early.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp41",
+          "section": "5 Types of Testing",
+          "q": "What do types of testing describe, and how do they relate to levels?",
+          "a": "WHAT you're looking for. They cut across levels: you can run performance tests at the system level or security tests on a single module.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp42",
+          "section": "5 Types of Testing",
+          "q": "What is the broadest split in types of testing?",
+          "a": "Functional: does it do what it should?\nNon-functional: does it do it well enough (fast, secure, usable)?",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp43",
+          "section": "5 Types of Testing",
+          "q": "What is smoke testing?",
+          "a": "A quick sanity check on the main functionality: \"is it alive?\" Runs early, after each build or deploy. Usually automated.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp44",
+          "section": "5 Types of Testing",
+          "q": "What is sanity testing?",
+          "a": "A narrow, targeted check that a specific change works. Runs after a fix or small change. Usually manual or light.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp45",
+          "section": "5 Types of Testing",
+          "q": "What's the difference between smoke and sanity testing?",
+          "a": "Smoke is broad but shallow: does the app boot and the main flows work? \"Is it alive?\"\nSanity is narrow but deep: does this specific fix do exactly what it should? \"Did it actually get fixed?\"",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp46",
+          "section": "5 Types of Testing",
+          "q": "What is regression testing, when does it run, and is it automated?",
+          "a": "Confirms recent changes didn't break existing behavior. Runs after every change, often nightly in CI. Automated.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp47",
+          "section": "5 Types of Testing",
+          "q": "What is exploratory testing?",
+          "a": "Unscripted, discovery-oriented testing to learn the system. Any time, great for new features. Manual.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp48",
+          "section": "5 Types of Testing",
+          "q": "What do performance and security testing check, and how are they run?",
+          "a": "Performance: load, latency, throughput, scalability. Pre-release, at scale. Automated.\nSecurity: resistance to unauthorized access, injection, and so on. Pre-release and continuous. Mixed.",
+          "tags": [
+            "required",
+            "stretch"
+          ]
+        },
+        {
+          "id": "tp49",
+          "section": "5 Types of Testing",
+          "q": "What do usability and acceptance (UAT) testing check, and how are they run?",
+          "a": "Usability: is it intuitive and does it meet user expectations? Design and UAT stages. Mostly manual.\nAcceptance (UAT): does it meet end-user requirements and is it releasable? Final stage, with stakeholders. Manual (or automated E2E).",
+          "tags": [
+            "required",
+            "stretch"
+          ]
+        },
+        {
+          "id": "tp50",
+          "section": "6 Testing Components (The Vocabulary)",
+          "q": "What is the chain of testing components?",
+          "a": "Test Basis, then Test Analysis, then Test Condition, then Test Case, which leads to Test Data and Test Suite.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp51",
+          "section": "6 Testing Components (The Vocabulary)",
+          "q": "What is the test basis?",
+          "a": "Everything you test against: requirement specs, design documents, risk analysis, and traceability reports. The foundation for everything downstream.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp52",
+          "section": "6 Testing Components (The Vocabulary)",
+          "q": "What is test analysis?",
+          "a": "Studying the test basis to decide WHAT needs testing, surfacing test conditions and understanding risks. Its output drives test design.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp53",
+          "section": "6 Testing Components (The Vocabulary)",
+          "q": "What is a test condition? Give an example.",
+          "a": "A specific aspect of the software that must be evaluated (functional, performance, security, usability...). For example \"verify login works correctly\" or \"verify the app handles N concurrent users.\"",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp54",
+          "section": "6 Testing Components (The Vocabulary)",
+          "q": "What is a test objective? Name common ones.",
+          "a": "The REASON for testing. Common ones: evaluate work against standards, identify defects, ensure coverage and compliance, reduce risk by finding issues early, inform stakeholders, build confidence.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp55",
+          "section": "6 Testing Components (The Vocabulary)",
+          "q": "What is a test object?",
+          "a": "The thing being evaluated: a module, a subsystem, or the whole product. Scoping it clearly keeps tests targeted and coverage understood.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp56",
+          "section": "6 Testing Components (The Vocabulary)",
+          "q": "What is a test case, and when does it pass or fail?",
+          "a": "A formal set of preconditions, inputs, actions, and expected results built from test conditions. Actual matches expected: passed. Deviation: failed, revealing a defect.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp57",
+          "section": "6 Testing Components (The Vocabulary)",
+          "q": "What is test data? Use the username example.",
+          "a": "The input values test cases use. For a username rule, first work out the constraints (length, character types, uniqueness), then supply valid and invalid values.",
+          "tags": [
+            "required",
+            "preferred"
+          ]
+        },
+        {
+          "id": "tp58",
+          "section": "6 Testing Components (The Vocabulary)",
+          "q": "What is a test suite?",
+          "a": "A group of related test cases, organized by shared objective, object, or data.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp59",
+          "section": "6 Testing Components (The Vocabulary)",
+          "q": "What's the irony of a tester's success?",
+          "a": "A tester \"succeeds\" when a test FAILS from unexpected behavior: they found a defect. Better in the test environment than by a user in production.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp60",
+          "section": "7 Test Case Design: Positive vs Negative Testing",
+          "q": "What determines whether a test is positive or negative?",
+          "a": "The test data: whether it complies with or violates the requirements.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp61",
+          "section": "7 Test Case Design: Positive vs Negative Testing",
+          "q": "What is positive (happy path) testing?",
+          "a": "Testing with data that fully complies with requirements (valid, expected values) to confirm normal operation succeeds. It proves the software works under normal conditions.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp62",
+          "section": "7 Test Case Design: Positive vs Negative Testing",
+          "q": "What is negative (sad path) testing?",
+          "a": "Testing with data that doesn't conform (invalid, unexpected, malformed) to confirm the system handles it gracefully: no crash, clear error handling. It proves the software is robust, secure, and stable.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tp63",
+          "section": "7 Test Case Design: Positive vs Negative Testing",
+          "q": "Do you need both positive and negative testing? Why?",
+          "a": "Yes. Positive proves the happy path works; negative proves it won't break when things go wrong. A login that works with valid credentials but crashes on malformed input is fragile.",
+          "tags": [
+            "required"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "decks": [
+    {
+      "id": "tx",
+      "name": "Transactions",
+      "color": "#a04000",
+      "week": 1,
+      "tags": [
+        "required"
+      ],
+      "cards": [
+        {
+          "id": "tx0",
+          "section": "1 High-Level Overview: The Concept of Atomicity",
+          "q": "What is a transaction?",
+          "a": "A logical unit of work that can include many operations, treated as one."
+        },
+        {
+          "id": "tx1",
+          "section": "1 High-Level Overview: The Concept of Atomicity",
+          "q": "What is atomicity?",
+          "a": "Treating a series of steps as a single, indivisible unit: either ALL of them succeed or NONE of them happen."
+        },
+        {
+          "id": "tx2",
+          "section": "1 High-Level Overview: The Concept of Atomicity",
+          "q": "Why does a bank transfer need a transaction?",
+          "a": "It's two steps: take money from A, add it to B. If the system crashes in between, the money disappears. A transaction makes both happen or neither."
+        },
+        {
+          "id": "tx3",
+          "section": "2 The Foundation: CRUD Operations",
+          "q": "What does CRUD stand for, and which SQL command matches each letter?",
+          "a": "Create: `INSERT`\nRead: `SELECT`\nUpdate: `UPDATE`\nDelete: `DELETE`"
+        },
+        {
+          "id": "tx4",
+          "section": "2 The Foundation: CRUD Operations",
+          "q": "Which CRUD operations do transactions mainly focus on?",
+          "a": "The ones that change data: Create, Update, and Delete."
+        },
+        {
+          "id": "tx5",
+          "section": "2 The Foundation: CRUD Operations",
+          "q": "Why would a `SELECT` (Read) be part of a transaction?",
+          "a": "To make sure the data you're reading doesn't change while you're making decisions based on it."
+        },
+        {
+          "id": "tx6",
+          "section": "3 A - Atomicity (\"All or Nothing\")",
+          "q": "What does ACID stand for?",
+          "a": "Atomicity, Consistency, Isolation, Durability."
+        },
+        {
+          "id": "tx7",
+          "section": "3 A - Atomicity (\"All or Nothing\")",
+          "q": "Atomicity: what's the slogan and what does it guarantee?",
+          "a": "\"All or nothing.\" If any part of the transaction fails, the whole thing is aborted and the database goes back to how it was before."
+        },
+        {
+          "id": "tx8",
+          "section": "3 C - Consistency (\"Following the Rules\")",
+          "q": "Consistency: what's the slogan and what does it guarantee?",
+          "a": "\"Following the rules.\" A transaction moves the database from one valid state to another, obeying all constraints, cascades, and triggers."
+        },
+        {
+          "id": "tx9",
+          "section": "3 I - Isolation (\"Invisible Intermediate States\")",
+          "q": "Isolation: what's the slogan and what does it guarantee?",
+          "a": "\"Invisible intermediate states.\" Transactions running at the same time can't see each other's half-finished work."
+        },
+        {
+          "id": "tx10",
+          "section": "3 D - Durability (\"Permanent Success\")",
+          "q": "Durability: what's the slogan and what does it guarantee?",
+          "a": "\"Permanent success.\" Once committed, changes survive crashes and power outages because they're written to non-volatile storage (disk)."
+        },
+        {
+          "id": "tx11",
+          "section": "4 Commit",
+          "q": "What does `COMMIT` do? Show it with a transfer.",
+          "a": "Ends the transaction successfully. All its changes become permanent and visible to others.",
+          "code": "BEGIN TRANSACTION;\n  UPDATE Accounts SET Balance = Balance - 100 WHERE UserID = 1;\n  UPDATE Accounts SET Balance = Balance + 100 WHERE UserID = 2;\nCOMMIT;"
+        },
+        {
+          "id": "tx12",
+          "section": "4 Rollback",
+          "q": "What does `ROLLBACK` do? Show it with a failed transfer.",
+          "a": "The undo button: aborts the transaction and returns the database to how it was before it started.",
+          "code": "BEGIN TRANSACTION;\n  UPDATE Accounts SET Balance = Balance - 100 WHERE UserID = 1;\n  -- error happens here\nROLLBACK; -- the money goes back to account 1"
+        },
+        {
+          "id": "tx13",
+          "section": "5 Managing Concurrency: Isolation Levels",
+          "q": "Why do isolation levels exist?",
+          "a": "Perfect isolation would make everyone wait in single file, which is slow. Isolation levels let you trade data integrity (strictness) for concurrency (speed)."
+        },
+        {
+          "id": "tx14",
+          "section": "5 Managing Concurrency: Isolation Levels",
+          "q": "What is a dirty read?",
+          "a": "Reading data another transaction changed but has NOT committed yet."
+        },
+        {
+          "id": "tx15",
+          "section": "5 Managing Concurrency: Isolation Levels",
+          "q": "What is a non-repeatable read?",
+          "a": "Reading the same row twice in one transaction and getting different values, because another transaction changed it in between."
+        },
+        {
+          "id": "tx16",
+          "section": "5 Managing Concurrency: Isolation Levels",
+          "q": "What is a phantom read?",
+          "a": "Running the same query twice and getting a different SET of rows, because another transaction inserted or deleted rows in between."
+        },
+        {
+          "id": "tx17",
+          "section": "5 Comparison of Isolation Levels",
+          "q": "List the four isolation levels from fastest to safest.",
+          "a": "Read Uncommitted, Read Committed, Repeatable Read, Serializable."
+        },
+        {
+          "id": "tx18",
+          "section": "5 Comparison of Isolation Levels",
+          "q": "What does Read Uncommitted prevent?",
+          "a": "Nothing. Dirty, non-repeatable, and phantom reads are all allowed. Highest performance."
+        },
+        {
+          "id": "tx19",
+          "section": "5 Comparison of Isolation Levels",
+          "q": "What does Read Committed prevent?",
+          "a": "Dirty reads only. Non-repeatable and phantom reads can still happen. Fast."
+        },
+        {
+          "id": "tx20",
+          "section": "5 Comparison of Isolation Levels",
+          "q": "What does Repeatable Read prevent?",
+          "a": "Dirty reads and non-repeatable reads. Phantom reads can still happen. Moderate performance."
+        },
+        {
+          "id": "tx21",
+          "section": "5 Comparison of Isolation Levels",
+          "q": "What does Serializable prevent?",
+          "a": "All three: dirty, non-repeatable, and phantom reads. Lowest performance, because transactions wait for each other."
+        },
+        {
+          "id": "tx22",
+          "section": "5 Comparison of Isolation Levels",
+          "q": "What's the trade-off between low and high isolation?",
+          "a": "Low (like Read Uncommitted): fast, but you risk seeing wrong or temporary data.\nHigh (like Serializable): perfect integrity, but slow because transactions wait on each other."
+        }
+      ]
+    }
+  ]
+}

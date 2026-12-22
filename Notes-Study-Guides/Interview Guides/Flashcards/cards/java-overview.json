@@ -1,0 +1,154 @@
+{
+  "decks": [
+    {
+      "id": "jo",
+      "name": "Java Overview",
+      "color": "#c0392b",
+      "week": 1,
+      "tags": [
+        "required"
+      ],
+      "cards": [
+        {
+          "id": "jo0",
+          "section": "1 High-Level Overview",
+          "q": "What is Java?",
+          "a": "A high-level, class-based, object-oriented programming language designed to have as few implementation dependencies as possible."
+        },
+        {
+          "id": "jo1",
+          "section": "1 High-Level Overview",
+          "q": "What does WORA stand for, and what does it mean?",
+          "a": "Write Once, Run Anywhere. Compiled Java code runs on any platform that supports Java, without recompiling."
+        },
+        {
+          "id": "jo3",
+          "section": "2 The Java Ecosystem (JVM, JRE, JDK)",
+          "q": "How do the JVM, JRE, and JDK fit inside each other?",
+          "a": "The JDK contains the JRE, which contains the JVM.\nJDK = JRE + development tools\nJRE = JVM + core class libraries"
+        },
+        {
+          "id": "jo4",
+          "section": "2.1 Structural Framework",
+          "q": "What is the JVM, and what's inside it?",
+          "a": "Java Virtual Machine: the execution engine that runs bytecode.\nIt contains the Just-In-Time (JIT) compiler, the interpreter, and the Garbage Collector."
+        },
+        {
+          "id": "jo5",
+          "section": "2.1 Structural Framework",
+          "q": "What is the JRE, and what's inside it?",
+          "a": "Java Runtime Environment: everything needed to RUN Java applications.\nIt's the JVM plus the core class libraries (like `java.lang` and `java.util`)."
+        },
+        {
+          "id": "jo6",
+          "section": "2.1 Structural Framework",
+          "q": "What is the JDK, and what's inside it?",
+          "a": "Java Development Kit: the toolkit to DEVELOP and run Java applications.\nIt's the JRE plus development tools like the `javac` compiler and the `jdb` debugger."
+        },
+        {
+          "id": "jo7",
+          "section": "2.2 JRE vs. JDK",
+          "q": "When do you need the JRE vs the JDK?",
+          "a": "The difference is intent.\nJRE: you only want to run an existing Java app (like a Java-based game).\nJDK: you want to write code, compile it to bytecode, and build new software."
+        },
+        {
+          "id": "jo8",
+          "section": "3.1 Environment Setup",
+          "q": "What are the three steps to set up a Java development environment?",
+          "a": "1. Download a JDK (like Oracle JDK or OpenJDK).\n2. Install it for your operating system.\n3. Set `JAVA_HOME` and add the JDK's `bin` folder to your `PATH`, so `java` and `javac` work from any terminal."
+        },
+        {
+          "id": "jo9",
+          "section": "3.1 Environment Setup",
+          "q": "Your terminal says `javac` is not recognized. What's wrong?",
+          "a": "Your `PATH` isn't set up to include the JDK's `bin` folder. Add it to the `PATH` environment variable."
+        },
+        {
+          "id": "jo10",
+          "section": "3.2 The \"Hello World\" Implementation",
+          "q": "Write a minimal Hello World program in Java.",
+          "a": "The file must be named `HelloWorld.java` to match the class:",
+          "code": "public class HelloWorld {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, World!\");\n    }\n}"
+        },
+        {
+          "id": "jo11",
+          "section": "3.2 The \"Hello World\" Implementation",
+          "q": "What's the rule about a public class and its file name?",
+          "a": "The public class name must exactly match the file name, capitalization included. Class `HelloWorld` must live in `HelloWorld.java`."
+        },
+        {
+          "id": "jo12",
+          "section": "3.3 Anatomy of the main Method",
+          "q": "In `public static void main(String[] args)`, why is the method `public`?",
+          "a": "It's the access modifier. The JVM lives outside your program, so the method has to be public for the JVM to reach it and run it."
+        },
+        {
+          "id": "jo13",
+          "section": "3.3 Anatomy of the main Method",
+          "q": "In `public static void main(String[] args)`, why is the method `static`?",
+          "a": "So the JVM can call it without first creating an instance (object) of the class."
+        },
+        {
+          "id": "jo14",
+          "section": "3.3 Anatomy of the main Method",
+          "q": "In `public static void main(String[] args)`, what does `void` mean?",
+          "a": "It's the return type: the method does its work but doesn't send any data back to the caller."
+        },
+        {
+          "id": "jo15",
+          "section": "3.3 Anatomy of the main Method",
+          "q": "In `public static void main(String[] args)`, why is it called `main`?",
+          "a": "It's the standard entry-point name the JVM looks for to start running your program."
+        },
+        {
+          "id": "jo16",
+          "section": "3.3 Anatomy of the main Method",
+          "q": "In `public static void main(String[] args)`, what is `String[] args`?",
+          "a": "The parameter that lets you pass command-line arguments into the program, as an array of Strings."
+        },
+        {
+          "id": "jo22",
+          "section": "3.3 Anatomy of the main Method",
+          "q": "What causes `java.lang.NoSuchMethodError: main`, and how do you fix it?",
+          "a": "The class has no `main` method the JVM can find. Add `public static void main(String[] args)`."
+        },
+        {
+          "id": "jo17",
+          "section": "3.4 Execution Workflow",
+          "q": "What are the two commands to compile and run HelloWorld, and what does each produce?",
+          "a": "1. Compile: `javac HelloWorld.java` produces `HelloWorld.class` (bytecode).\n2. Run: `java HelloWorld` has the JVM execute that bytecode."
+        },
+        {
+          "id": "jo2",
+          "section": "4.1 The Lifecycle of a Java Program",
+          "q": "What makes WORA possible?",
+          "a": "The Java Virtual Machine (JVM). It sits between your compiled code and the hardware, so the same bytecode runs everywhere a JVM exists."
+        },
+        {
+          "id": "jo18",
+          "section": "4.1 The Lifecycle of a Java Program",
+          "q": "What are the four stages of a Java program's lifecycle?",
+          "a": "1. Source code: the human-readable `.java` file you write.\n2. Compilation: `javac` turns it into bytecode (`.class`).\n3. Loading: the JVM loads the bytecode into memory.\n4. Execution: the JVM translates bytecode into machine code for the current hardware (interpreted or JIT-compiled)."
+        },
+        {
+          "id": "jo19",
+          "section": "4.1 The Lifecycle of a Java Program",
+          "q": "What is bytecode?",
+          "a": "The `.class` output of `javac`. It isn't tied to any one machine; the JVM turns it into machine code for whatever hardware it's running on."
+        },
+        {
+          "id": "jo20",
+          "section": "4.2 Portability \"Chaos\" Scenarios",
+          "q": "You compile with JDK 21 and run the `.class` on a server with only JRE 8. What happens?",
+          "a": "It crashes with `java.lang.UnsupportedClassVersionError`.\nThe lesson: the language is portable, but the bytecode version must be compatible with the JVM running it."
+        },
+        {
+          "id": "jo21",
+          "section": "4.3 Common Errors",
+          "q": "What causes \"class HelloWorld is public, should be declared in a file named HelloWorld.java\", and how do you fix it?",
+          "a": "The file name doesn't match the public class name. Rename the file to match exactly, capitalization included."
+        }
+      ]
+    }
+  ]
+}

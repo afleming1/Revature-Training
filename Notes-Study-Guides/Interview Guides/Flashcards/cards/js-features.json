@@ -1,0 +1,739 @@
+{
+  "decks": [
+    {
+      "id": "jsf",
+      "name": "JS Features",
+      "color": "#8a6d0b",
+      "week": 7,
+      "cards": [
+        {
+          "id": "jsf0",
+          "section": "1 Functions",
+          "q": "What are functions for?",
+          "a": "Reusable blocks of code for specific tasks. They give you abstraction, modularity, and complex logic built by composing small functions."
+        },
+        {
+          "id": "jsf1",
+          "section": "1 Functions",
+          "q": "What does it mean that functions are \"first-class citizens\"?",
+          "a": "They're treated like any other value: you can pass them as arguments, return them from functions, and assign them to variables."
+        },
+        {
+          "id": "jsf2",
+          "section": "1.1 Function Declarations vs. Expressions",
+          "q": "Function declaration vs function expression: syntax?",
+          "a": "Declaration: `function name() { ... }`\nExpression: `const name = function() { ... };`"
+        },
+        {
+          "id": "jsf3",
+          "section": "1.1 Function Declarations vs. Expressions",
+          "q": "How are function declarations and expressions hoisted?",
+          "a": "Declaration: fully hoisted, so you can call it before its definition.\nExpression: follows its variable's rules (`var` gives `undefined`, `let`/`const` give the TDZ), so you can't call it before the assignment runs."
+        },
+        {
+          "id": "jsf4",
+          "section": "1.1 Function Declarations vs. Expressions",
+          "q": "Function declaration vs expression: use case and flexibility?",
+          "a": "Declaration: general-purpose, top-level logic; fixed name and structure.\nExpression: closures, callbacks, and limiting scope; can be anonymous or assigned to variables."
+        },
+        {
+          "id": "jsf5",
+          "section": "1.1 Function Declarations vs. Expressions",
+          "q": "When should you choose a declaration vs an expression?",
+          "a": "Declaration when the function should be available throughout the whole scope. Expression when you want to control exactly when it becomes available, which is often safer in large apps."
+        },
+        {
+          "id": "jsf6",
+          "section": "1.1 Function Declarations vs. Expressions",
+          "q": "What happens here?",
+          "a": "`ReferenceError: Cannot access 'sayHi' before initialization`. A `const` function expression is in the TDZ until its line runs.",
+          "code": "sayHi();\nconst sayHi = function() {\n  console.log(\"Hi from the expression!\");\n};"
+        },
+        {
+          "id": "jsf8",
+          "section": "1.2 Arrow Functions and Default Parameters",
+          "q": "Write `multiply`, `square`, and a multi-line arrow function.",
+          "a": "One parameter needs no parentheses. A one-expression body returns implicitly; a `{ }` body needs an explicit `return`.",
+          "code": "const multiplyArrow = (a, b) => a * b;\nconst square = x => x * x;\nconst complexTask = (x) => {\n  const y = x * 2;\n  return y + 10;\n};"
+        },
+        {
+          "id": "jsf9",
+          "section": "1.2 Arrow Functions and Default Parameters",
+          "q": "What are default parameters, and what does each call print?",
+          "a": "Fallback values in the function signature, so missing arguments don't cause errors. A default kicks in when the argument is missing or `undefined`.\n1. Role: Guest, Status: Active\n2. Role: Admin, Status: Active\n3. Role: Guest, Status: Active",
+          "code": "function createUser(name, role = \"Guest\", status = \"Active\") {\n  console.log(`User: ${name}, Role: ${role}, Status: ${status}`);\n}\ncreateUser(\"Alice\");              // 1\ncreateUser(\"Bob\", \"Admin\");       // 2\ncreateUser(\"Charlie\", undefined); // 3"
+        },
+        {
+          "id": "jsf12",
+          "section": "1.3 Closures and the 'this' Context",
+          "q": "What do `user.greet()` and `user.greetArrow()` print? Why?",
+          "a": "`greet()`: \"Hi, I am Alice\". It's a regular method, so `this` is `user`.\n`greetArrow()`: \"Hi, I am \". An arrow function has no `this` of its own, so it uses the outer (global) `this`, not `user`.",
+          "code": "const user = {\n  name: \"Alice\",\n  greet: function() { console.log(`Hi, I am ${this.name}`); },\n  greetArrow: () => { console.log(`Hi, I am ${this.name}`); }\n};"
+        },
+        {
+          "id": "jsf13",
+          "section": "1.3 Closures and the 'this' Context",
+          "q": "What is a closure?",
+          "a": "A function bundled with references to its surrounding state (its lexical environment). It lets an inner function use the outer function's variables even after the outer function has finished."
+        },
+        {
+          "id": "jsf14",
+          "section": "1.3 Closures and the 'this' Context",
+          "q": "What does this print, and can outside code read `count`?",
+          "a": "`1`, then `2`. No: `count` lives only in the closure, so it's private. That's true encapsulation.",
+          "code": "function createCounter() {\n  let count = 0;\n  return {\n    increment: () => { count++; return count; },\n    decrement: () => { count--; return count; }\n  };\n}\nconst myCounter = createCounter();\nconsole.log(myCounter.increment());\nconsole.log(myCounter.increment());"
+        },
+        {
+          "id": "jsf10",
+          "section": "2 The 'this' Keyword",
+          "q": "What decides the value of `this` in a function?",
+          "a": "HOW the function is called, not where it's defined. The exception is arrow functions, which take `this` from where they're defined."
+        },
+        {
+          "id": "jsf15",
+          "section": "2 The 'this' Keyword",
+          "q": "What is `this`?",
+          "a": "A keyword that refers to an execution context: the object currently \"owning\" or running the code. Its value is set dynamically at runtime by how the function is called."
+        },
+        {
+          "id": "jsf16",
+          "section": "2.1 The Four Binding Rules",
+          "q": "What are the four binding rules for `this`?",
+          "a": "1. Default binding\n2. Implicit binding\n3. Explicit binding\n4. `new` binding"
+        },
+        {
+          "id": "jsf17",
+          "section": "2.1 The Four Binding Rules",
+          "q": "Default binding: when does it apply, and what is `this`?",
+          "a": "A function called standalone, like `standalone()`. `this` is the global object (`window` in browsers), or `undefined` in strict mode."
+        },
+        {
+          "id": "jsf18",
+          "section": "2.1 The Four Binding Rules",
+          "q": "Implicit binding: when does it apply, and what is `this`?",
+          "a": "A function called as a method, like `user.greet()`. `this` is the object before the dot (the \"owner\")."
+        },
+        {
+          "id": "jsf19",
+          "section": "2.1 The Four Binding Rules",
+          "q": "Explicit binding: when does it apply, and what is `this`?",
+          "a": "A function called with `.call()`, `.apply()`, or `.bind()`. `this` is the first argument passed to those methods."
+        },
+        {
+          "id": "jsf20",
+          "section": "2.2 Implicit, Explicit, and Default Binding",
+          "q": "`new` binding: when does it apply, and what is `this`?",
+          "a": "A function invoked as a constructor with `new`. `this` is the newly created empty object.",
+          "code": "function Car(make, model) {\n  this.make = make;\n  this.model = model;\n}\nconst myCar = new Car(\"Tesla\", \"Model 3\");\nconsole.log(myCar.make); // \"Tesla\""
+        },
+        {
+          "id": "jsf21",
+          "section": "2.2 Implicit, Explicit, and Default Binding",
+          "q": "`.call()` vs `.apply()` vs `.bind()`?",
+          "a": "`.call(obj, a, b)`: runs now, arguments passed one by one.\n`.apply(obj, [a, b])`: runs now, arguments passed as an array.\n`.bind(obj)`: doesn't run; returns a NEW function with `this` permanently bound.",
+          "code": "introduce.call(person, \"Hi\", \"!\");     // \"Hi, I am Bob!\"\nintroduce.apply(person, [\"Hey\", \".\"]); // \"Hey, I am Bob.\"\nconst bound = introduce.bind(person);\nbound(\"Greetings\", \"...\");             // \"Greetings, I am Bob...\""
+        },
+        {
+          "id": "jsf7",
+          "section": "2.3 Arrow Functions and Lexical 'this'",
+          "q": "What two things do arrow functions give you?",
+          "a": "A compact syntax, and lexical `this`: they don't create their own `this`, they inherit it from the enclosing scope."
+        },
+        {
+          "id": "jsf11",
+          "section": "2.3 Arrow Functions and Lexical 'this'",
+          "q": "What happens to `this` when you pass a method as a callback (to `setTimeout` or an event listener)? How do you fix it?",
+          "a": "The context is lost: `this` becomes the global object or `undefined`. Use an arrow function or `.bind()` to keep it."
+        },
+        {
+          "id": "jsf22",
+          "section": "2.3 Arrow Functions and Lexical 'this'",
+          "q": "Where does an arrow function get `this`? What is that good and bad for?",
+          "a": "It has no `this` of its own; it captures the enclosing scope's `this` when it's created. Great for callbacks, dangerous as object methods."
+        },
+        {
+          "id": "jsf23",
+          "section": "2.3 Arrow Functions and Lexical 'this'",
+          "q": "Why does `this.seconds++` work inside `setInterval` here?",
+          "a": "The arrow function inherits `this` from `start()`, and `start()` was called as `timer.start()`, so `this` is `timer`. A regular function callback would lose it.",
+          "code": "const timer = {\n  seconds: 0,\n  start() {\n    setInterval(() => {\n      this.seconds++;\n      console.log(this.seconds);\n    }, 1000);\n  }\n};\ntimer.start();"
+        },
+        {
+          "id": "jsf24",
+          "section": "2.3 Arrow Functions and Lexical 'this'",
+          "q": "What is `this` in each context: global scope, object method, arrow function, constructor?",
+          "a": "Global scope: `window` / `global`.\nObject method: the object itself.\nArrow function: inherited from the parent scope.\nConstructor: the new instance."
+        },
+        {
+          "id": "jsf25",
+          "section": "2.3 Arrow Functions and Lexical 'this'",
+          "q": "What is the callback trap? Example?",
+          "a": "Passing a method as a callback, like `setTimeout(user.greet, 1000)`, loses the implicit binding, so `this` reverts to the global object. Always use an arrow function or `.bind()`."
+        },
+        {
+          "id": "jsf26",
+          "section": "3 Template Literals",
+          "q": "What are template literals?",
+          "a": "ES6 strings written with backticks instead of quotes. They replace `+` concatenation with cleaner syntax for dynamic strings."
+        },
+        {
+          "id": "jsf30",
+          "section": "3 Template Literals",
+          "q": "When should you switch from `+` concatenation to a template literal?",
+          "a": "When you're using more than two `+` operators for one string (\"string soup\"). Template literals make missing spaces or commas much less likely."
+        },
+        {
+          "id": "jsf27",
+          "section": "3.1 Key Features",
+          "q": "What are the three key features of template literals?",
+          "a": "1. String interpolation with `${expression}`.\n2. Multi-line strings: line breaks are kept, no `\\n` needed.\n3. Expression evaluation: math or logic right inside `${ }`."
+        },
+        {
+          "id": "jsf28",
+          "section": "3.2 Implementation & Examples",
+          "q": "How do you print `Total: $19.99` from `price` with a template literal?",
+          "a": "`Total: $${price}`. The first `$` is plain text; `${price}` is the interpolation."
+        },
+        {
+          "id": "jsf29",
+          "section": "3.2 Implementation & Examples",
+          "q": "Can you put more than a variable inside `${ }`? Give examples.",
+          "a": "Yes, any expression: a ternary, a function call, or math.",
+          "code": "`Account Status: ${isPremium ? \"Premium Member\" : \"Standard Member\"}`\n`Next billing cycle: ${new Date().toLocaleDateString()}`\n`Discount Applied: ${10 * 0.5}%`"
+        },
+        {
+          "id": "jsf31",
+          "section": "4 Arrays",
+          "q": "What are JavaScript arrays?",
+          "a": "Ordered, list-like objects. They're dynamic (grow and shrink automatically) and can mix types, though keeping them one type is a best practice. They come with many built-in methods."
+        },
+        {
+          "id": "jsf32",
+          "section": "4.1 Array Fundamentals",
+          "q": "What are the four array fundamentals?",
+          "a": "Indexing: zero-based (first element at `0`).\nLength: `.length` tracks the count automatically.\nMutability: you can change, add, or remove elements in place.\nHeterogeneity: can hold primitives, objects, arrays, even functions."
+        },
+        {
+          "id": "jsf33",
+          "section": "4.2 Common Array Methods",
+          "q": "What do `push`, `pop`, `unshift`, and `shift` do?",
+          "a": "`push`: add to the end.\n`pop`: remove from the end.\n`unshift`: add to the beginning.\n`shift`: remove from the beginning.\nAll four mutate the original array."
+        },
+        {
+          "id": "jsf34",
+          "section": "4.2 Common Array Methods",
+          "q": "What's the key distinction between array methods?",
+          "a": "Mutating methods change the original array (`push`, `pop`, `shift`, `unshift`, `splice`). Non-mutating methods return new data and leave the original alone (`map`, `filter`, `reduce`)."
+        },
+        {
+          "id": "jsf35",
+          "section": "4.2 Common Array Methods",
+          "q": "What does `.map()` do? Double `[1, 2, 3, 4, 5]`.",
+          "a": "Transforms every element into a new array of the same length.",
+          "code": "const doubled = numbers.map(num => num * 2);\n// [2, 4, 6, 8, 10]"
+        },
+        {
+          "id": "jsf36",
+          "section": "4.2 Common Array Methods",
+          "q": "What does `.filter()` do? Keep numbers over 3 from `[1, 2, 3, 4, 5]`.",
+          "a": "Returns a new array with only the elements that pass the test.",
+          "code": "const filtered = numbers.filter(num => num > 3);\n// [4, 5]"
+        },
+        {
+          "id": "jsf37",
+          "section": "4.2 Common Array Methods",
+          "q": "What does `.reduce()` do? Sum `[1, 2, 3, 4, 5]`.",
+          "a": "Accumulates the array into a single result. The callback gets the accumulator and the current element; the last argument (`0`) is the starting value.",
+          "code": "const sum = numbers.reduce((accumulator, current) => accumulator + current, 0);\n// 15"
+        },
+        {
+          "id": "jsf38",
+          "section": "4.2 Common Array Methods",
+          "q": "`indexOf`, `includes`, `find`: what does each return?",
+          "a": "`indexOf(value)`: the first index of the value, or `-1` if it's not there.\n`includes(value)`: `true` or `false`.\n`find(test)`: the first ELEMENT that passes the test."
+        },
+        {
+          "id": "jsf42",
+          "section": "5 Spread and Rest Operators",
+          "q": "Spread and rest both use `...`. How do you tell them apart?",
+          "a": "By context. Spread UNPACKS an array or object into individual elements. Rest PACKS multiple elements into one array or object."
+        },
+        {
+          "id": "jsf43",
+          "section": "5.1 The Spread Operator (...)",
+          "q": "How do you merge two arrays with spread?",
+          "a": "Spread both into a new array literal.",
+          "code": "const fullWorkflow = [...basicTask, ...advancedTask];\n// [\"Code\", \"Test\", \"Deploy\", \"Monitor\"]"
+        },
+        {
+          "id": "jsf45",
+          "section": "5.1 The Spread Operator (...)",
+          "q": "What does `completeUser` end up as?",
+          "a": "`{ name: \"Alice\", role: \"Admin\", permissions: [\"read\", \"write\"] }`. When keys collide, the later property wins, so `role` becomes \"Admin\".",
+          "code": "const userBase = { name: \"Alice\", role: \"User\" };\nconst userPermissions = { permissions: [\"read\", \"write\"] };\nconst completeUser = { ...userBase, ...userPermissions, role: \"Admin\" };",
+          "disclaimer": "The study guide calls objects iterables. They aren't: object spread (`{ ...obj }`) is its own syntax that copies an object's own properties, while array spread (`[...x]`) needs a real iterable."
+        },
+        {
+          "id": "jsf46",
+          "section": "5.2 The Rest Operator (...)",
+          "q": "How do you write a function that takes any number of arguments?",
+          "a": "A rest parameter gathers them all into an array.",
+          "code": "function sumAll(...args) {\n  return args.reduce((total, current) => total + current, 0);\n}\nsumAll(1, 2);          // 3\nsumAll(10, 20, 30, 40); // 100"
+        },
+        {
+          "id": "jsf47",
+          "section": "5.2 The Rest Operator (...)",
+          "q": "How do you pull out `theme` and gather every other setting into one object?",
+          "a": "Destructuring with rest.",
+          "code": "const { theme, ...otherSettings } = settings;\n// theme: \"dark\"\n// otherSettings: { fontSize: \"16px\", language: \"en\", timezone: \"UTC\" }"
+        },
+        {
+          "id": "jsf48",
+          "section": "5.3 Summary Comparison",
+          "q": "Where does spread appear, and where does rest appear?",
+          "a": "Spread: in an array literal, object literal, or function call. Its goal is to expand data.\nRest: in a function parameter list or a destructuring pattern. Its goal is to collect data."
+        },
+        {
+          "id": "jsf49",
+          "section": "5.3 Summary Comparison",
+          "q": "What is the \"last position\" rule?",
+          "a": "A rest element must be the very last one in a parameter list or destructuring pattern. `function(...args, last) {}` is a `SyntaxError`."
+        },
+        {
+          "id": "jsf50",
+          "section": "6 Errors",
+          "q": "What is an Error in JavaScript, and why use exceptions?",
+          "a": "An object representing a problem during execution. Instead of letting the program continue in an unstable state, JavaScript signals the problem with an exception that you can catch and handle."
+        },
+        {
+          "id": "jsf51",
+          "section": "6.1 The Error Object Hierarchy",
+          "q": "What three properties does an `Error` have?",
+          "a": "`name`: the error type, like \"TypeError\".\n`message`: a human-readable description.\n`stack`: a trace of the function calls that led to it (non-standard but widely supported)."
+        },
+        {
+          "id": "jsf52",
+          "section": "6.1 The Error Object Hierarchy",
+          "q": "Name the five common built-in error types and their triggers.",
+          "a": "`Error`: generic, for your own logic.\n`SyntaxError`: code breaks the language's rules.\n`ReferenceError`: accessing a variable that doesn't exist.\n`TypeError`: an operation on an incompatible type.\n`RangeError`: a number outside its allowed range."
+        },
+        {
+          "id": "jsf53",
+          "section": "6.1 The Error Object Hierarchy",
+          "q": "Which error does each line throw?",
+          "a": "1. `SyntaxError`\n2. `ReferenceError`\n3. `TypeError`\n4. `RangeError`",
+          "code": "const x = ;                // 1\nconsole.log(nonExistentVar); // 2\nnull.toUpperCase();        // 3\nnew Array(-1);             // 4"
+        },
+        {
+          "id": "jsf54",
+          "section": "6.2 Exception Handling: try...catch...finally",
+          "q": "What do `try`, `catch`, and `finally` each do?",
+          "a": "`try`: the code you want to attempt.\n`catch`: runs ONLY if `try` throws; it receives the error object.\n`finally`: runs either way. Ideal for cleanup, like closing a file or stopping a loading spinner."
+        },
+        {
+          "id": "jsf55",
+          "section": "6.2 Exception Handling: try...catch...finally",
+          "q": "What does `processData(null)` log?",
+          "a": "\"Starting process...\", then \"ERROR: [Error] No data provided!\", then \"Cleanup: Process attempt complete.\" The `finally` runs even after an error.",
+          "code": "function processData(data) {\n  console.log(\"Starting process...\");\n  try {\n    if (!data) throw new Error(\"No data provided!\");\n    if (data.value < 0) throw new RangeError(\"Value cannot be negative!\");\n  } catch (error) {\n    console.error(`ERROR: [${error.name}] ${error.message}`);\n  } finally {\n    console.log(\"Cleanup: Process attempt complete.\");\n  }\n}"
+        },
+        {
+          "id": "jsf56",
+          "section": "6.3 Throwing Custom Errors",
+          "q": "How do you make a custom error type?",
+          "a": "Extend `Error`, call `super(message)`, and set `this.name`.",
+          "code": "class AuthenticationError extends Error {\n  constructor(message) {\n    super(message);\n    this.name = \"AuthenticationError\";\n  }\n}\nthrow new AuthenticationError(\"Invalid credentials provided.\");"
+        },
+        {
+          "id": "jsf57",
+          "section": "6.3 Throwing Custom Errors",
+          "q": "In a `catch`, how do you handle your custom error differently from others?",
+          "a": "Check its type with `instanceof`.",
+          "code": "catch (err) {\n  if (err instanceof AuthenticationError) {\n    console.error(\"Security Alert:\", err.message);\n  } else {\n    console.error(\"General Error:\", err.message);\n  }\n}"
+        },
+        {
+          "id": "jsf58",
+          "section": "6.3 Throwing Custom Errors",
+          "q": "What is \"swallowing\" an error, and why avoid it?",
+          "a": "An empty `catch` block, like `catch (e) {}`. The failure happens silently, so debugging is nearly impossible and the app is left in an unknown state. At least `console.error` it or log it to a monitoring service."
+        },
+        {
+          "id": "jsf59",
+          "section": "7 Classes",
+          "q": "What are JavaScript classes?",
+          "a": "Syntactic sugar over JavaScript's prototypal inheritance. They're blueprints for objects that group data (properties) and behavior (methods), giving a cleaner way to do OOP."
+        },
+        {
+          "id": "jsf60",
+          "section": "7.1 Core Components",
+          "q": "What are a class's five core components?",
+          "a": "`constructor`: runs automatically on `new` to initialize properties.\nProperties: hold the object's state.\nMethods: define behavior.\n`extends`: creates a subclass that inherits from a parent.\n`super()`: calls the parent's constructor from a subclass constructor."
+        },
+        {
+          "id": "jsf61",
+          "section": "7.2 Basic Implementation",
+          "q": "What does `user2.isLoggedIn` print? Why?",
+          "a": "`false`. Each instance has its own state, so logging in Alice doesn't affect Bob.",
+          "code": "class User {\n  constructor(name, email) {\n    this.name = name;\n    this.email = email;\n    this.isLoggedIn = false;\n  }\n  login() { this.isLoggedIn = true; }\n}\nconst user1 = new User(\"Alice\", \"alice@example.com\");\nconst user2 = new User(\"Bob\", \"bob@example.com\");\nuser1.login();\nconsole.log(user2.isLoggedIn);"
+        },
+        {
+          "id": "jsf62",
+          "section": "7.3 Inheritance: The extends and super Keywords",
+          "q": "What relationship does inheritance model, and which keyword creates it?",
+          "a": "An \"is-a\" relationship (a Dog IS an Animal). `class Dog extends Animal`."
+        },
+        {
+          "id": "jsf63",
+          "section": "7.3 Inheritance: The extends and super Keywords",
+          "q": "In a subclass constructor, what must you do before using `this`?",
+          "a": "Call `super(...)` to run the parent's constructor.",
+          "code": "class Dog extends Animal {\n  constructor(name, breed) {\n    super(name);       // must come first\n    this.breed = breed;\n  }\n}"
+        },
+        {
+          "id": "jsf64",
+          "section": "7.3 Inheritance: The extends and super Keywords",
+          "q": "What is method overriding?",
+          "a": "A subclass replacing a parent method with its own version. `Dog`'s `makeSound()` prints \"Buddy (a Golden Retriever) barks: Woof! Woof!\" instead of the generic noise."
+        },
+        {
+          "id": "jsf65",
+          "section": "7.4 Getters and Setters",
+          "q": "What are getters and setters for?",
+          "a": "They're accessors that control how a property is read or changed. `get` lets you read it like a normal property; `set` runs logic (like validation) whenever it's assigned."
+        },
+        {
+          "id": "jsf66",
+          "section": "7.4 Getters and Setters",
+          "q": "What happens on each line?",
+          "a": "1. The setter runs: deposits $100.\n2. The setter rejects it: \"Deposit must be a positive number!\"\n3. The getter runs: \"Your current balance is $100\".",
+          "code": "class BankAccount {\n  #balance = 0;\n  get balance() { return `Your current balance is $${this.#balance}`; }\n  set balance(amount) {\n    if (amount <= 0) { console.error(\"Deposit must be a positive number!\"); return; }\n    this.#balance += amount;\n  }\n}\nconst account = new BankAccount();\naccount.balance = 100;        // 1\naccount.balance = -50;        // 2\nconsole.log(account.balance); // 3"
+        },
+        {
+          "id": "jsf67",
+          "section": "7.4 Getters and Setters",
+          "q": "What does a `#` before a field name do?",
+          "a": "Makes it a private field (like `#balance`). It can't be read or changed from outside the class, giving strict encapsulation and preventing accidental state corruption."
+        },
+        {
+          "id": "jsf68",
+          "section": "8 Data Structures",
+          "q": "Besides Array, what four built-in data structures does JavaScript have?",
+          "a": "Map, Set, WeakMap, WeakSet."
+        },
+        {
+          "id": "jsf69",
+          "section": "8.1 Map",
+          "q": "What is a Map?",
+          "a": "A collection of key-value pairs where keys can be ANY value: strings, numbers, objects, even functions. It remembers insertion order and has a `.size` property."
+        },
+        {
+          "id": "jsf70",
+          "section": "8.1 Map",
+          "q": "What do Map's `set`, `get`, `has`, `delete`, and `size` do?",
+          "a": "`set(key, value)`: add or update.\n`get(key)`: read a value.\n`has(key)`: check it exists.\n`delete(key)`: remove; returns `true` if it was there.\n`size`: number of entries."
+        },
+        {
+          "id": "jsf71",
+          "section": "8.1 Map",
+          "q": "What does `visits.get({ id: 1 })` return here? Why?",
+          "a": "`undefined`. Map keys use identity, not content. `{ id: 1 }` is a different object from `user1`, so it's a different key.",
+          "code": "const user1 = { id: 1 };\nconst visits = new Map();\nvisits.set(user1, 10);\nvisits.get(user1);     // 10\nvisits.get({ id: 1 }); // ?"
+        },
+        {
+          "id": "jsf72",
+          "section": "8.2 Set",
+          "q": "What is a Set, and what happens when you add a duplicate?",
+          "a": "A collection of unique values of any type. Adding a value that's already there does nothing, which makes Set the idiomatic tool for deduplication."
+        },
+        {
+          "id": "jsf73",
+          "section": "8.2 Set",
+          "q": "What do `tags.size` and `tags.has(\"js\")` return?",
+          "a": "`2` and `true`. The second `add(\"js\")` was ignored.",
+          "code": "const tags = new Set();\ntags.add(\"js\");\ntags.add(\"js\");\ntags.add(\"node\");"
+        },
+        {
+          "id": "jsf74",
+          "section": "8.2 Set",
+          "q": "How do you remove duplicates from an array in one line?",
+          "a": "Turn it into a Set, then spread it back into an array.",
+          "code": "const unique = [...new Set([1, 2, 2, 3, 3, 3])]; // [1, 2, 3]"
+        },
+        {
+          "id": "jsf75",
+          "section": "8.3 WeakMap and WeakSet",
+          "q": "What makes WeakMap and WeakSet \"weak\"?",
+          "a": "Their keys must be objects, and they hold only weak references. When nothing else references a key object, its entry is garbage-collected, so they can't leak memory."
+        },
+        {
+          "id": "jsf76",
+          "section": "8.3 WeakMap and WeakSet",
+          "q": "Why can't you loop over a WeakMap or check its size? What are they for?",
+          "a": "Entries can disappear at any moment through garbage collection, so they're not iterable and have no `.size`. Use them for caches and tracking which objects you've seen, never for data you need to list."
+        },
+        {
+          "id": "jsf77",
+          "section": "8.4 Map vs. Object",
+          "q": "Map vs Object: key types, order, and size?",
+          "a": "Key types: Object allows strings and Symbols only; Map allows any value.\nOrder: Object keeps insertion order for string keys (mostly); Map guarantees insertion order.\nSize: Object needs `Object.keys(obj).length`; Map has `.size`."
+        },
+        {
+          "id": "jsf78",
+          "section": "8.4 Map vs. Object",
+          "q": "Map vs Object: iteration, performance, and best use?",
+          "a": "Iteration: Object uses `for...in` or `Object.entries()`; Map works directly with `for...of`.\nPerformance: Object is general-purpose; Map is optimized for frequent add/delete.\nBest for: Object for fixed-shape records and JSON; Map for dynamic key-value data and non-string keys."
+        },
+        {
+          "id": "jsf79",
+          "section": "8.4 Map vs. Object",
+          "q": "When should you reach for a Map instead of an Object?",
+          "a": "When keys are dynamic or not strings, or you're constantly adding and removing entries. Use an Object for a fixed record that will be serialized to JSON."
+        },
+        {
+          "id": "jsf41",
+          "section": "8.5 Iterating: for...of and for...in",
+          "q": "How does `for...of` loop over an array?",
+          "a": "It iterates the VALUES of any iterable, with no index bookkeeping. It also works on Map, Set, and strings.",
+          "code": "for (const fruit of fruits) {\n  console.log(fruit);\n}"
+        },
+        {
+          "id": "jsf80",
+          "section": "8.5 Iterating: for...of and for...in",
+          "q": "`for...of` vs `for...in`?",
+          "a": "`for...of`: iterates VALUES of an iterable (arrays, strings, Map, Set). Can't be used on plain objects.\n`for...in`: iterates KEYS of an object. Includes inherited enumerable properties, so filter with `hasOwnProperty`."
+        },
+        {
+          "id": "jsf81",
+          "section": "8.5 Iterating: for...of and for...in",
+          "q": "How do you loop over a Map's keys and values together?",
+          "a": "`for...of` with destructuring of each `[key, value]` entry.",
+          "code": "const cart = new Map([[\"apple\", 3], [\"banana\", 5]]);\nfor (const [item, qty] of cart) {\n  console.log(`${item}: ${qty}`);\n}"
+        },
+        {
+          "id": "jsf82",
+          "section": "8.5 Iterating: for...of and for...in",
+          "q": "Why is `for...in` on an array a trap?",
+          "a": "It gives you the INDEXES as strings (`\"0\"`, `\"1\"`), not the values, and can include inherited properties. Use `for...of` for arrays."
+        },
+        {
+          "id": "jsf83",
+          "section": "8.6 Choosing the Right Structure",
+          "q": "Which structure fits: ordered values with duplicates, unique values, non-string keys?",
+          "a": "Ordered list, duplicates allowed: Array.\nUnique values or deduplication: Set.\nKey-value pairs with non-string keys: Map."
+        },
+        {
+          "id": "jsf84",
+          "section": "8.6 Choosing the Right Structure",
+          "q": "Which structure fits: a fixed JSON record, cached data tied to objects, tracking which objects you've seen?",
+          "a": "Fixed-shape record for JSON: Object.\nCache or private data tied to objects: WeakMap.\nMembership tracking of objects: WeakSet."
+        },
+        {
+          "id": "jsf85",
+          "section": "9.1 Property Shorthand and Computed Keys",
+          "q": "What is property shorthand?",
+          "a": "When a variable's name matches the key, write it once.",
+          "code": "const name = \"Alice\";\nconst age = 30;\nconst user = { name, age }; // { name: \"Alice\", age: 30 }"
+        },
+        {
+          "id": "jsf86",
+          "section": "9.1 Property Shorthand and Computed Keys",
+          "q": "What are computed keys?",
+          "a": "Property names built at runtime with `[expression]`.",
+          "code": "const key = \"role\";\nconst employee = { [key]: \"Admin\" }; // { role: \"Admin\" }"
+        },
+        {
+          "id": "jsf39",
+          "section": "9.2 Destructuring",
+          "q": "With `colors = [\"red\", \"green\", \"blue\", \"green\"]`, what do these return?",
+          "a": "`1`, `true`, `\"blue\"`.",
+          "code": "colors.indexOf(\"green\")\ncolors.includes(\"blue\")\ncolors.find(color => color.startsWith(\"b\"))"
+        },
+        {
+          "id": "jsf87",
+          "section": "9.2 Destructuring",
+          "q": "What is destructuring?",
+          "a": "Unpacking values from an object or array into separate variables in one statement. The modern replacement for repeated `obj.prop` and `arr[0]` access.",
+          "code": "const { name, age } = user; // Alice 30"
+        },
+        {
+          "id": "jsf88",
+          "section": "9.2 Destructuring",
+          "q": "How do you rename a property while destructuring it?",
+          "a": "Use `:`.",
+          "code": "const { name: fullName } = user; // fullName is \"Alice\""
+        },
+        {
+          "id": "jsf89",
+          "section": "9.2 Destructuring",
+          "q": "What are `city` and `country` here?",
+          "a": "`city` is \"London\" (it exists, so the default is ignored). `country` is \"Unknown\". Defaults are only used when the property is `undefined`.",
+          "code": "const user = { name: \"Alice\", age: 30, city: \"London\" };\nconst { city = \"Unknown\", country = \"Unknown\" } = user;"
+        },
+        {
+          "id": "jsf90",
+          "section": "9.2 Destructuring",
+          "q": "How do you destructure a nested property?",
+          "a": "Mirror the nesting in the pattern.",
+          "code": "const profile = { user: { name: \"Bob\" } };\nconst { user: { name: userName } } = profile; // \"Bob\""
+        },
+        {
+          "id": "jsf91",
+          "section": "9.2 Destructuring",
+          "q": "How do you take the first two items of an array, or skip to the third?",
+          "a": "Array destructuring is positional; empty slots skip elements.",
+          "code": "const [first, second] = colors; // red green\nconst [, , third] = colors;     // blue"
+        },
+        {
+          "id": "jsf92",
+          "section": "9.2 Destructuring",
+          "q": "How do you swap two variables without a temp variable?",
+          "a": "Array destructuring.",
+          "code": "let a = 1, b = 2;\n[a, b] = [b, a]; // a is 2, b is 1"
+        },
+        {
+          "id": "jsf93",
+          "section": "9.2 Destructuring",
+          "q": "How do you destructure in a function's parameters?",
+          "a": "Put the pattern right in the parameter list.",
+          "code": "function greet({ name, age }) {\n  return `Hello, ${name}! You are ${age}.`;\n}\ngreet({ name: \"Alice\", age: 30 });"
+        },
+        {
+          "id": "jsf94",
+          "section": "9.3 Object.keys, values, and entries",
+          "q": "What do `Object.keys`, `Object.values`, and `Object.entries` return for `{ name: \"Alice\", age: 30 }`?",
+          "a": "`keys`: `[\"name\", \"age\"]`\n`values`: `[\"Alice\", 30]`\n`entries`: `[[\"name\", \"Alice\"], [\"age\", 30]]`\nThey turn object data into arrays, unlocking `.map`, `.filter`, and `for...of`."
+        },
+        {
+          "id": "jsf95",
+          "section": "9.3 Object.keys, values, and entries",
+          "q": "What's the idiomatic way to loop over an object's keys and values?",
+          "a": "`Object.entries` with `for...of` and destructuring.",
+          "code": "for (const [key, value] of Object.entries(user)) {\n  console.log(`${key}: ${value}`);\n}"
+        },
+        {
+          "id": "jsf96",
+          "section": "9.4 Copying and Merging Objects",
+          "q": "How do you merge objects with `Object.assign` vs spread?",
+          "a": "`Object.assign(target, ...sources)` copies sources into the first argument. Spread does the same with cleaner syntax. Both make SHALLOW copies.",
+          "code": "const merged = Object.assign({}, base, permissions);\nconst merged2 = { ...base, ...permissions };"
+        },
+        {
+          "id": "jsf97",
+          "section": "9.4 Copying and Merging Objects",
+          "q": "What does `original.nested.count` print? Why?",
+          "a": "`99`. Spread copies only one level deep, so `nested` is shared between the copy and the original.",
+          "code": "const original = { nested: { count: 1 } };\nconst copy = { ...original };\ncopy.nested.count = 99;\nconsole.log(original.nested.count);"
+        },
+        {
+          "id": "jsf98",
+          "section": "9.5 Checking for Properties",
+          "q": "`in` vs `hasOwnProperty()`?",
+          "a": "`in` finds a property anywhere in the prototype chain.\n`hasOwnProperty()` only checks the object's own properties.",
+          "code": "const proto = { inherited: true };\nconst obj = Object.create(proto);\n\"inherited\" in obj;              // true\nobj.hasOwnProperty(\"inherited\"); // false"
+        },
+        {
+          "id": "jsf99",
+          "section": "9.5 Checking for Properties",
+          "q": "Why prefer `Object.hasOwn(obj, key)` over `obj.hasOwnProperty(key)`?",
+          "a": "It's the ES2022 version and works even when the object has no prototype or overrides `hasOwnProperty`."
+        },
+        {
+          "id": "jsf100",
+          "section": "9.6 Optional Chaining and Nullish Coalescing",
+          "q": "What does optional chaining (`?.`) do?",
+          "a": "If the value before it is `null` or `undefined`, it short-circuits to `undefined` instead of throwing a `TypeError`.",
+          "code": "user.address?.city; // undefined, no error\nuser.address.city;  // TypeError: Cannot read properties of undefined"
+        },
+        {
+          "id": "jsf101",
+          "section": "9.6 Optional Chaining and Nullish Coalescing",
+          "q": "Does `?.` work on method calls?",
+          "a": "Yes. `obj.method?.()` calls it if it exists, and returns `undefined` if it doesn't.",
+          "code": "formatter.format?.(\"hi\"); // \"HI\"\nformatter.missing?.();    // undefined, no error"
+        },
+        {
+          "id": "jsf102",
+          "section": "9.6 Optional Chaining and Nullish Coalescing",
+          "q": "With `config = { retries: 0 }`, what do these return?",
+          "a": "`0`, `10`, `10`. `??` only falls back for `null`/`undefined`, so `0` is kept. `||` falls back for ANY falsy value, so `0` gets replaced.",
+          "code": "config.retries ?? 10\nconfig.missing ?? 10\nconfig.retries || 10"
+        },
+        {
+          "id": "jsf103",
+          "section": "9.6 Optional Chaining and Nullish Coalescing",
+          "q": "When should you use `??` vs `||`?",
+          "a": "`??` when `0`, `\"\"`, or `false` are legitimate values. `||` only when you want a fallback for every falsy value."
+        },
+        {
+          "id": "jsf104",
+          "section": "9.6 Optional Chaining and Nullish Coalescing",
+          "q": "Is `a ?? b || c` valid?",
+          "a": "No, it's a `SyntaxError`. `??` can't be mixed with `&&` or `||` without parentheses: write `(a ?? b) || c`.",
+          "disclaimer": "The study guide says `?.` also can't be mixed with `&&`/`||`. That rule only applies to `??`; `a?.b || c` is fine."
+        },
+        {
+          "id": "jsf105",
+          "section": "10 Common Pitfalls (Gotchas)",
+          "q": "What four root causes are behind most JavaScript pitfalls?",
+          "a": "Coercion, scope, `this`, and mutation."
+        },
+        {
+          "id": "jsf106",
+          "section": "10.1 The Pitfall Catalog",
+          "q": "What's the fix for each: implicit coercion, `var` leaking, losing `this`, `NaN` comparisons?",
+          "a": "Implicit coercion (`5 + \"5\"` is `\"55\"`): use explicit `Number()` / `String()`.\n`var` leaking out of blocks: use `let` / `const`.\nLosing `this` in callbacks: arrow function or `.bind()`.\n`NaN === NaN` is `false`: use `Number.isNaN()`."
+        },
+        {
+          "id": "jsf107",
+          "section": "10.1 The Pitfall Catalog",
+          "q": "What's the fix for each: truthy/falsy surprises, floating-point drift, mutating shared state?",
+          "a": "Truthy/falsy surprises (`0 == \"\"` is `true`, `[]` is truthy): use `===` and know the falsy list.\nFloating-point drift: round explicitly or use integers.\nMutating shared state: spread or `.map()` instead of `.push()`."
+        },
+        {
+          "id": "jsf108",
+          "section": "10.2 Floating-Point Precision",
+          "q": "What does `0.1 + 0.2` give, and why?",
+          "a": "`0.30000000000000004`, so `0.1 + 0.2 === 0.3` is `false`. JavaScript numbers are IEEE-754 doubles, and most decimal fractions can't be stored exactly."
+        },
+        {
+          "id": "jsf109",
+          "section": "10.2 Floating-Point Precision",
+          "q": "What are the two fixes for floating-point drift?",
+          "a": "1. Round when displaying: `(0.1 + 0.2).toFixed(2)` gives the string `\"0.30\"`.\n2. Work in integer units (cents, not dollars): `Math.round((0.1 + 0.2) * 100) / 100` gives `0.3`."
+        },
+        {
+          "id": "jsf110",
+          "section": "10.2 Floating-Point Precision",
+          "q": "How should you compare two floats?",
+          "a": "Never with `===`. Compare rounded values, or check they're within a tiny epsilon: `Math.abs(a - b) < 1e-9`."
+        },
+        {
+          "id": "jsf40",
+          "section": "10.3 Mutation Side-Effects",
+          "q": "Why avoid `.push()` or `.splice()` on arrays used as state (like in React)?",
+          "a": "Mutation side-effects make data flow unpredictable. Use non-mutating methods instead, like spread or `.map()`."
+        },
+        {
+          "id": "jsf44",
+          "section": "10.3 Mutation Side-Effects",
+          "q": "What does `original` contain afterward? Why?",
+          "a": "`[1, 2, 3]`. `[...original]` makes a new array (a shallow copy), so pushing to `copy` doesn't touch `original`.",
+          "code": "const original = [1, 2, 3];\nconst copy = [...original];\ncopy.push(4);"
+        },
+        {
+          "id": "jsf111",
+          "section": "10.3 Mutation Side-Effects",
+          "q": "What does `original` contain afterward? How do you make a real copy?",
+          "a": "`[1, 2, 3, 4]`. `copy = original` copies the reference, not the array, so both names point at the same data. For a real copy: `const safe = [...original];`.",
+          "code": "const original = [1, 2, 3];\nconst copy = original;\ncopy.push(4);"
+        },
+        {
+          "id": "jsf112",
+          "section": "10.3 Mutation Side-Effects",
+          "q": "When data flows through functions or state, which array methods should you prefer?",
+          "a": "Non-mutating ones (`.map()`, `.filter()`, spread) over mutating ones (`.push()`, `.splice()`)."
+        }
+      ]
+    }
+  ]
+}

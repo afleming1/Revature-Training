@@ -1,0 +1,260 @@
+{
+  "decks": [
+    {
+      "id": "ai",
+      "name": "AI Introduction",
+      "color": "#0f8b8d",
+      "week": 6,
+      "cards": [
+        {
+          "id": "ai0",
+          "section": "1 High-Level Overview",
+          "q": "What is an AI agent?",
+          "a": "Software that uses a language model to decide what to do and then actually does it: acting on your system, browsing the web, reading and editing files, and chaining actions toward a goal."
+        },
+        {
+          "id": "ai1",
+          "section": "1 High-Level Overview",
+          "q": "What is an agent harness?",
+          "a": "The runtime that connects the model to what it acts on. It puts the model in a loop with tools, memory, and a way for a human to direct it."
+        },
+        {
+          "id": "ai2",
+          "section": "2 What Is an Agent Harness?",
+          "q": "Why does a model need a harness?",
+          "a": "On its own, a model can only produce text. The harness connects that output to real actions."
+        },
+        {
+          "id": "ai3",
+          "section": "2 What Is an Agent Harness?",
+          "q": "What are the four parts a harness provides?",
+          "a": "Model: the reasoning engine that decides what to do next.\nTools: the actions the agent can take.\nMemory / context: what the agent knows.\nOversight: where a human confirms or redirects the agent."
+        },
+        {
+          "id": "ai4",
+          "section": "2 What Is an Agent Harness?",
+          "q": "What four forms can a harness take, and what's each best for?",
+          "a": "Embedded library: adding agent behavior to an existing app.\nCLI (Command-Line Interface): scripted, headless, or server-side work.\nIDE / editor plugin: coding alongside you.\nDesktop app: interactive sessions with a visible chat and preview."
+        },
+        {
+          "id": "ai5",
+          "section": "2 What Is an Agent Harness?",
+          "q": "What do all harness forms have in common?",
+          "a": "The same job: give the model real capabilities and keep it pointed at the user's goal."
+        },
+        {
+          "id": "ai6",
+          "section": "3 The Agentic Loop",
+          "q": "What are the four stages of the agentic loop?",
+          "a": "Perceive, Decide, Act, Observe. Then back to Decide."
+        },
+        {
+          "id": "ai7",
+          "section": "3 The Agentic Loop",
+          "q": "What happens in each stage of the agentic loop?",
+          "a": "Perceive: read the task and context (conversation, files, prior results).\nDecide: the model picks the next action (which tool, which arguments).\nAct: the tool runs.\nObserve: the result feeds back in, and the loop repeats."
+        },
+        {
+          "id": "ai8",
+          "section": "3 The Agentic Loop",
+          "q": "How is an agent different from plain chat?",
+          "a": "Chat gives one final answer. An agent iterates: it acts, sees the results, and adjusts until the goal is met."
+        },
+        {
+          "id": "ai9",
+          "section": "3 The Agentic Loop",
+          "q": "Walk through the \"make the failing test pass\" loop.",
+          "a": "1. Run `mvn test`: 3 tests fail, `LoginTest` times out.\n2. Read `LoginTest.java` and `LoginService.java`: the service never sends a response.\n3. Edit `LoginService.java` to fix the missing response path.\n4. Re-run `mvn test`: all pass, goal met, loop ends."
+        },
+        {
+          "id": "ai10",
+          "section": "3 The Agentic Loop",
+          "q": "What are the four ways an agentic loop can end?",
+          "a": "1. Goal met: the agent reports completion.\n2. Max iterations: the harness stops it after a set limit.\n3. Human interrupt: the user stops it.\n4. Unrecoverable error: a tool fails in a way the agent can't work around."
+        },
+        {
+          "id": "ai11",
+          "section": "3 The Agentic Loop",
+          "q": "Who decides the action, and who controls the loop?",
+          "a": "The MODEL decides what action to take. The HARNESS decides which tools exist, when the loop can stop, and what the model can and can't do."
+        },
+        {
+          "id": "ai12",
+          "section": "3 The Agentic Loop",
+          "q": "Whose job is it to make sure the loop ends?",
+          "a": "The harness guarantees the loop ends (like an iteration cap). Making it end WELL is the model's job."
+        },
+        {
+          "id": "ai13",
+          "section": "4.1 The Tool Catalog",
+          "q": "What are the five universal tool categories?",
+          "a": "1. Command / terminal: shell commands, builds, tests.\n2. File read and edit.\n3. Retrieval / search: inside your own codebase or docs.\n4. Web / external: pages, APIs, external services.\n5. System / harness: sessions, scheduling, coordinating resources."
+        },
+        {
+          "id": "ai14",
+          "section": "4.2 Anatomy of a Tool Call",
+          "q": "What is a tool call? Show one.",
+          "a": "The model's decision as a structured request: a tool name plus argument values. The harness runs it and returns the result.",
+          "code": "{\n  \"name\": \"run_command\",\n  \"arguments\": {\n    \"command\": \"mvn test\",\n    \"timeout\": 120\n  }\n}"
+        },
+        {
+          "id": "ai15",
+          "section": "4.2 Anatomy of a Tool Call",
+          "q": "What are the three parts of using a tool?",
+          "a": "Tool definition: the schema the model sees (name, description, accepted arguments).\nTool call: the model's request with a chosen tool and concrete values.\nResult: what the harness returns (output, exit code, or error)."
+        },
+        {
+          "id": "ai16",
+          "section": "4.2 Anatomy of a Tool Call",
+          "q": "Is a tool call an action?",
+          "a": "No, it's a request. The model writes it; the harness decides whether to run it, with what permissions, and what to return. That separation is what makes oversight possible."
+        },
+        {
+          "id": "ai17",
+          "section": "4.3 Tools Make a Model an Agent",
+          "q": "What turns a model into an agent?",
+          "a": "Tools. Without them a model only produces text from what it already knows. With them it can verify answers, act on your system, and use up-to-date information."
+        },
+        {
+          "id": "ai18",
+          "section": "4.3 Tools Make a Model an Agent",
+          "q": "Are more tools always better?",
+          "a": "No. Every tool is also an attack surface and a source of errors. Good harnesses scope which tools exist and gate dangerous ones."
+        },
+        {
+          "id": "ai19",
+          "section": "5 Agent Memory",
+          "q": "What are the two kinds of agent memory?",
+          "a": "Context window: the model's working set for the current task.\nPersistent memory: knowledge stored across sessions."
+        },
+        {
+          "id": "ai20",
+          "section": "5 Agent Memory",
+          "q": "What is in the context window, and how does the model see it?",
+          "a": "The conversation, files read, tool results, and anything loaded for the task. The model sees it directly; every token it reasons over lives here."
+        },
+        {
+          "id": "ai21",
+          "section": "5 Agent Memory",
+          "q": "What is persistent memory, and how does the model see it?",
+          "a": "Facts and preferences about the user and project, stored across sessions. The model only sees it indirectly, once it's retrieved and loaded into the context window."
+        },
+        {
+          "id": "ai22",
+          "section": "5 Agent Memory",
+          "q": "Is persistent memory a second view the model consults alongside the context window?",
+          "a": "No. It's a SOURCE that helps fill the context window. It only matters once retrieved into the window."
+        },
+        {
+          "id": "ai23",
+          "section": "5 Agent Memory",
+          "q": "What does persistent memory let an agent do?",
+          "a": "Remember your preferences, your project's conventions, and past decisions without being re-taught."
+        },
+        {
+          "id": "ai24",
+          "section": "5 Agent Memory",
+          "q": "Why is the context window a scarce resource, and how do you manage it?",
+          "a": "Everything (files, tool results, memories, conversation) competes for the same finite space, and when it fills, the oldest material drops. Search for the relevant slice instead of loading everything, and summarize before moving on."
+        },
+        {
+          "id": "ai25",
+          "section": "6 Agent Skills",
+          "q": "What is an agent skill?",
+          "a": "A named, reusable definition of HOW to do a task, loaded into a session on demand. Where a tool is one atomic action, a skill bundles a sequence of steps."
+        },
+        {
+          "id": "ai26",
+          "section": "6 Agent Skills",
+          "q": "What are the three parts of a skill?",
+          "a": "Name: how the agent invokes it.\nDescription: what it's for and when to use it; the harness matches requests against this.\nBody: the steps or instructions to follow."
+        },
+        {
+          "id": "ai27",
+          "section": "6 Agent Skills",
+          "q": "Show a minimal skill definition.",
+          "a": "A name, a description, and steps:",
+          "code": "name: run-tests\ndescription: Run the project's test suite and summarize any failures.\nsteps:\n  1. Run the test command for the project.\n  2. Read the output and identify the failing tests.\n  3. Report each failure with its cause."
+        },
+        {
+          "id": "ai28",
+          "section": "6 Agent Skills",
+          "q": "How does a harness know when to use a skill?",
+          "a": "It matches the request against the skill's description, then offers or loads the skill."
+        },
+        {
+          "id": "ai29",
+          "section": "6 Agent Skills",
+          "q": "Compare skills, tools, and memory.",
+          "a": "Skill: the how-to, a named procedure loaded on demand.\nTool: a single atomic action the model calls during the loop.\nMemory: facts, preferences, and context, consulted across sessions."
+        },
+        {
+          "id": "ai30",
+          "section": "6 Agent Skills",
+          "q": "Does every harness have skills?",
+          "a": "No. Skills are a harness feature. Where they exist, they make an agent faster and more consistent."
+        },
+        {
+          "id": "ai31",
+          "section": "7 Oversight & Safety",
+          "q": "Why does an agent need oversight?",
+          "a": "It acts on real systems, so a wrong action can corrupt files, run destructive commands, or leak data."
+        },
+        {
+          "id": "ai32",
+          "section": "7 Oversight & Safety",
+          "q": "What are the five oversight mechanisms?",
+          "a": "1. Human confirmation: pause and ask before risky actions.\n2. Tool scoping: expose only the tools the task needs.\n3. Permission gating: dangerous operations need explicit approval.\n4. Least privilege: run with the minimum access needed.\n5. Audit trail: log every tool call and result so mistakes can be traced and reverted."
+        },
+        {
+          "id": "ai33",
+          "section": "7 Oversight & Safety",
+          "q": "Can you count on the model to police itself?",
+          "a": "No. If a task seems to call for a destructive command, the model will propose it. Safety comes from what the harness exposes, gates, and logs."
+        },
+        {
+          "id": "ai34",
+          "section": "8 Troubleshooting & Common Gotchas",
+          "q": "The agent keeps calling the wrong tool. Why, and what's the fix?",
+          "a": "Tool descriptions are vague or overlap, so the model can't tell them apart. Write precise descriptions and give each tool a distinct, narrow purpose."
+        },
+        {
+          "id": "ai35",
+          "section": "8 Troubleshooting & Common Gotchas",
+          "q": "The agent loops without finishing. Why, and what's the fix?",
+          "a": "There's no clear success criterion or iteration cap. Define what \"done\" looks like and set a max-iteration limit."
+        },
+        {
+          "id": "ai36",
+          "section": "8 Troubleshooting & Common Gotchas",
+          "q": "The agent forgets earlier context. Why, and what's the fix?",
+          "a": "The context window filled and older material dropped. Summarize or retrieve the relevant slice instead of re-reading everything."
+        },
+        {
+          "id": "ai37",
+          "section": "8 Troubleshooting & Common Gotchas",
+          "q": "Tool output floods the conversation. What's the fix?",
+          "a": "Cap the output size, or have the tool return a summary or a pointer to the full result."
+        },
+        {
+          "id": "ai38",
+          "section": "8 Troubleshooting & Common Gotchas",
+          "q": "The agent invents tool arguments. Why, and what's the fix?",
+          "a": "It guessed values it couldn't know. Give it a way to look up the real values before calling."
+        },
+        {
+          "id": "ai39",
+          "section": "8 Troubleshooting & Common Gotchas",
+          "q": "A skill never gets used. Why, and what's the fix?",
+          "a": "Its description doesn't match how requests are phrased. Rewrite it around the trigger phrases people actually use."
+        },
+        {
+          "id": "ai40",
+          "section": "8 Troubleshooting & Common Gotchas",
+          "q": "Should you trust an agent's report that it succeeded?",
+          "a": "Not when the stakes are real. A tool can fail silently, an edit might not land, or a test might not run. Check the result directly: read the file, check the exit code."
+        }
+      ]
+    }
+  ]
+}

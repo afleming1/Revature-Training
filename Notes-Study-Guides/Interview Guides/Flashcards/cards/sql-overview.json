@@ -1,0 +1,197 @@
+{
+  "decks": [
+    {
+      "id": "so",
+      "name": "SQL Overview",
+      "color": "#2471a3",
+      "week": 1,
+      "tags": [
+        "required"
+      ],
+      "cards": [
+        {
+          "id": "so0",
+          "section": "1 High-Level Overview",
+          "q": "What is SQL?",
+          "a": "Structured Query Language: the standard language for talking to Relational Database Management Systems (RDBMS)."
+        },
+        {
+          "id": "so1",
+          "section": "2.1 Classification Overview",
+          "q": "What are SQL's five sublanguages?",
+          "a": "DDL, DML, DQL, DCL, TCL."
+        },
+        {
+          "id": "so7",
+          "section": "2.1 Classification Overview",
+          "q": "Is `SELECT` part of DML or DQL?",
+          "a": "Older textbooks sometimes lump it under DML, but modern practice separates them: DML CHANGES data, DQL READS data. `SELECT` is DQL."
+        },
+        {
+          "id": "so2",
+          "section": "3 Data Definition Language (DDL)",
+          "q": "What does DDL stand for, what is it for, and what are its commands?",
+          "a": "Data Definition Language. Defines or changes the STRUCTURE (schema).\n`CREATE`, `ALTER`, `DROP`, `TRUNCATE`."
+        },
+        {
+          "id": "so8",
+          "section": "3 Data Definition Language (DDL)",
+          "q": "What does DDL work on: data or containers?",
+          "a": "Containers: tables, indexes, views, databases. Not the data inside them."
+        },
+        {
+          "id": "so9",
+          "section": "3 Data Definition Language (DDL)",
+          "q": "What does it mean that DDL is auto-committed?",
+          "a": "Once a DDL command runs, the change is permanent and, in most RDBMS, can't be rolled back."
+        },
+        {
+          "id": "so10",
+          "section": "3 Core DDL Commands",
+          "q": "What does `CREATE` do? Give an example.",
+          "a": "Creates a new object, like a table, database, or index.",
+          "code": "CREATE TABLE Users (\n    UserID INT PRIMARY KEY,\n    Username VARCHAR(50),\n    Email VARCHAR(100)\n);"
+        },
+        {
+          "id": "so11",
+          "section": "3 Core DDL Commands",
+          "q": "What does `ALTER` do? Give an example.",
+          "a": "Changes the structure of an existing object, like adding a column.",
+          "code": "ALTER TABLE Users ADD Age INT;"
+        },
+        {
+          "id": "so12",
+          "section": "3 Core DDL Commands",
+          "q": "What does `DROP` do? Give an example.",
+          "a": "Deletes an entire object, structure and all.",
+          "code": "DROP TABLE Users;"
+        },
+        {
+          "id": "so13",
+          "section": "3 Core DDL Commands",
+          "q": "What does `TRUNCATE` do, and why is it faster than `DELETE`?",
+          "a": "Removes every row but keeps the table structure. It's faster because it doesn't log each row deletion."
+        },
+        {
+          "id": "so14",
+          "section": "3 Core DDL Commands",
+          "q": "Why are `DROP` and `TRUNCATE` so dangerous?",
+          "a": "They skip per-row transaction logging, so undoing them is nearly impossible without a full database backup."
+        },
+        {
+          "id": "so3",
+          "section": "4 Data Manipulation Language (DML)",
+          "q": "What does DML stand for, what is it for, and what are its commands?",
+          "a": "Data Manipulation Language. Manages the CONTENT (rows) inside the structures.\n`INSERT`, `UPDATE`, `DELETE`."
+        },
+        {
+          "id": "so15",
+          "section": "4 Data Manipulation Language (DML)",
+          "q": "DDL builds the house. What does DML do in that analogy?",
+          "a": "DML manages the furniture: the rows of data inside the house."
+        },
+        {
+          "id": "so16",
+          "section": "4 Core DML Commands",
+          "q": "Show an `INSERT`, an `UPDATE`, and a `DELETE`.",
+          "a": "`INSERT INTO ... VALUES`, `UPDATE ... SET ... WHERE`, and `DELETE FROM ... WHERE`.",
+          "code": "INSERT INTO Users (UserID, Username, Email)\nVALUES (1, 'jdoe', 'jdoe@example.com');\n\nUPDATE Users SET Email = 'john.doe@newmail.com' WHERE UserID = 1;\n\nDELETE FROM Users WHERE UserID = 1;"
+        },
+        {
+          "id": "so17",
+          "section": "4 Core DML Commands",
+          "q": "What happens if you run `DELETE FROM Users;` with no `WHERE`?",
+          "a": "It deletes every single row in the table. Always double-check the `WHERE` on `UPDATE` and `DELETE`."
+        },
+        {
+          "id": "so4",
+          "section": "5 Data Query Language (DQL)",
+          "q": "What does DQL stand for, what is it for, and what is its command?",
+          "a": "Data Query Language. Retrieves (fetches) data.\n`SELECT`."
+        },
+        {
+          "id": "so18",
+          "section": "5 Core DQL Command: SELECT",
+          "q": "What is the basic structure of a `SELECT` query?",
+          "a": "`SELECT` columns, `FROM` a table, `WHERE` a condition, `ORDER BY` a column.",
+          "code": "SELECT column1, column2\nFROM table_name\nWHERE condition\nORDER BY column1 ASC;"
+        },
+        {
+          "id": "so19",
+          "section": "5 Core DQL Command: SELECT",
+          "q": "What do `SELECT`, `FROM`, `WHERE`, `GROUP BY`, and `ORDER BY` each do?",
+          "a": "`SELECT`: which columns.\n`FROM`: which table(s).\n`WHERE`: filters rows.\n`GROUP BY`: groups rows for aggregates like `COUNT`, `SUM`, `AVG`.\n`ORDER BY`: sorts the result."
+        },
+        {
+          "id": "so20",
+          "section": "5 Core DQL Command: SELECT",
+          "q": "Compare DQL and DML: action, effect on data, and typical user.",
+          "a": "DQL (`SELECT`): reading. No change to data. Used by data analysts and app UIs.\nDML (`INSERT`/`UPDATE`/`DELETE`): writing. Directly changes stored values. Used by backend services and data entry."
+        },
+        {
+          "id": "so5",
+          "section": "6 Data Control Language (DCL)",
+          "q": "What does DCL stand for, what is it for, and what are its commands?",
+          "a": "Data Control Language. Manages permissions and security.\n`GRANT`, `REVOKE`."
+        },
+        {
+          "id": "so21",
+          "section": "6 Core DCL Commands",
+          "q": "What does `GRANT` do? Give an example.",
+          "a": "Gives a user permission to do specific things.",
+          "code": "GRANT SELECT, INSERT ON Users TO 'analyst_user';"
+        },
+        {
+          "id": "so22",
+          "section": "6 Core DCL Commands",
+          "q": "What does `REVOKE` do? Give an example.",
+          "a": "Takes back a permission that was granted.",
+          "code": "REVOKE INSERT ON Users FROM 'analyst_user';"
+        },
+        {
+          "id": "so23",
+          "section": "6 Core DCL Commands",
+          "q": "What is the principle of least privilege?",
+          "a": "Give each user only the minimum access they need. An app that only reads data shouldn't get `DROP` or `DELETE`."
+        },
+        {
+          "id": "so6",
+          "section": "7 Transaction Control Language (TCL)",
+          "q": "What does TCL stand for, what is it for, and what are its commands?",
+          "a": "Transaction Control Language. Manages database transactions.\n`COMMIT`, `ROLLBACK`, `SAVEPOINT`."
+        },
+        {
+          "id": "so24",
+          "section": "7 Transaction Control Language (TCL)",
+          "q": "What is a transaction?",
+          "a": "A logical unit of work made of one or more DML statements. TCL manages it."
+        },
+        {
+          "id": "so25",
+          "section": "7 Transaction Control Language (TCL)",
+          "q": "What do the ACID letters stand for?",
+          "a": "Atomicity, Consistency, Isolation, Durability."
+        },
+        {
+          "id": "so26",
+          "section": "7 Core TCL Commands",
+          "q": "What do `COMMIT` and `ROLLBACK` do?",
+          "a": "`COMMIT`: saves all changes in the current transaction permanently.\n`ROLLBACK`: undoes all changes in the current transaction, back to the previous state."
+        },
+        {
+          "id": "so27",
+          "section": "7 Core TCL Commands",
+          "q": "What does `SAVEPOINT` do? Show how to use it.",
+          "a": "Creates a checkpoint inside a transaction, so you can roll back to that point instead of all the way to the start.",
+          "code": "SAVEPOINT point1;\n-- ... some operations ...\nROLLBACK TO point1; -- undoes only what came after point1"
+        },
+        {
+          "id": "so28",
+          "section": "7 Core TCL Commands",
+          "q": "Explain the bank transfer example for transactions.",
+          "a": "Moving $100 from A to B is two steps: subtract from A, add to B. If the system crashes between them, the money vanishes. Wrapping both in one transaction means a failure triggers `ROLLBACK`, so the money stays in A."
+        }
+      ]
+    }
+  ]
+}

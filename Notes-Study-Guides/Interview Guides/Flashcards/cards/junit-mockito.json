@@ -1,0 +1,619 @@
+{
+  "decks": [
+    {
+      "id": "jm",
+      "name": "Junit & Mockito",
+      "color": "#2e86ab",
+      "week": 5,
+      "cards": [
+        {
+          "id": "jm0",
+          "section": "1 High-Level Overview",
+          "q": "What is unit testing?",
+          "a": "Testing the individual components of a program in isolation to confirm they work correctly. The focus is the smallest units of code, usually individual methods.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm1",
+          "section": "1 High-Level Overview",
+          "q": "When should unit testing start, and why?",
+          "a": "Early in the development cycle, so defects show up while they're cheapest to fix.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm3",
+          "section": "2.1 What Unit Testing Is",
+          "q": "Why do unit tests give high-precision defect detection?",
+          "a": "Each test runs directly against one unit of code, so when it fails you usually know exactly which component and behavior is at fault.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm4",
+          "section": "2.2 Test Driven Development",
+          "q": "What is TDD?",
+          "a": "Test Driven Development: the tests are written FIRST, then the code is written to make them pass. Developers get a clear, concrete goal instead of a fuzzy feature.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm5",
+          "section": "2.2 Test Driven Development",
+          "q": "What are the three steps of TDD?",
+          "a": "1. Create tests: write failing tests that describe the desired behavior.\n2. Write code to pass the tests: just enough to make them green.\n3. Refactor: clean up the code while keeping the tests green.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm6",
+          "section": "2.2 Test Driven Development",
+          "q": "Why does a new TDD test fail at first?",
+          "a": "Because the feature it describes doesn't exist yet.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm7",
+          "section": "2.2 Test Driven Development",
+          "q": "What does the refactor step of TDD mean?",
+          "a": "Improving the code's structure without changing its behavior, so the tests stay green.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm8",
+          "section": "2.2 Test Driven Development",
+          "q": "How does TDD keep testers and developers on the same page?",
+          "a": "Testers make sure the core requirements are covered by test cases, and developers write code to meet those requirements.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm9",
+          "section": "2.3 Regression Testing",
+          "q": "What is regression testing?",
+          "a": "Re-running the test suite after new code is added, to check the new code hasn't broken old functionality.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm10",
+          "section": "2.4 Retesting",
+          "q": "What is retesting?",
+          "a": "Running tests after fixes are made, to check that previously found defects are now fixed.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm11",
+          "section": "2.4 Retesting",
+          "q": "Regression testing vs retesting: when do you run each, and what are you looking for?",
+          "a": "Regression: after NEW CODE is added. Looking for new code breaking old working code.\nRetesting: after FIXES are made. Looking for confirmation that known defects are fixed.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm12",
+          "section": "2.4 Retesting",
+          "q": "How do defects found by regression testing differ from those found by retesting?",
+          "a": "Regression: usually novel, caused by new code. They need investigation to set severity and priority.\nRetesting: previously discovered and likely already categorized.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm13",
+          "section": "2.4 Retesting",
+          "q": "Are unit tests the only level that can support regression testing and retesting?",
+          "a": "No, but because they run directly on the code, they give more precise defect detection than other levels.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm14",
+          "section": "2.5 Typical Defects Found by Unit Tests",
+          "q": "What five kinds of defects do unit tests catch well?",
+          "a": "1. Flow control failures: operations don't happen in the intended order.\n2. Improper logic: flawed conditions or branches.\n3. Wrong variables: using an unintended variable.\n4. Malformed environment variables: broken configuration.\n5. Incorrectly configured properties: settings that only fail at runtime.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm2",
+          "section": "3.1 Framework Overview",
+          "q": "What drives a unit test, and what isolates the unit when it has dependencies?",
+          "a": "A test framework like JUnit drives it. A mocking framework like Mockito isolates the unit from the objects it depends on.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm15",
+          "section": "3.1 Framework Overview",
+          "q": "What is JUnit, and what does it use to manage testing?",
+          "a": "A widely used testing framework for enterprise applications, supporting tests at all levels of the back end. It uses annotations.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm16",
+          "section": "3.1 Framework Overview",
+          "q": "Which tools does JUnit work well with?",
+          "a": "Maven for builds, Cucumber for BDD (Behavior Driven Development), REST Assured for RESTful web services, and Mockito for mocking.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm17",
+          "section": "3.1 Framework Overview",
+          "q": "What dependencies do you need for JUnit 5?",
+          "a": "`junit-jupiter`: the Jupiter test engine and API.\n`junit-jupiter-params`: parameterized tests.\n`junit-platform-suite`: suites.\n`mockito-junit-jupiter`: Mockito integration (`@ExtendWith(MockitoExtension.class)`).",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm18",
+          "section": "3.2 Validating Functionality",
+          "q": "How do you mark a method as a JUnit test?",
+          "a": "Annotate it with `@Test`.",
+          "code": "import org.junit.jupiter.api.Test;\n\n@Test\nvoid myTest() {\n    // testable code goes here\n}",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm19",
+          "section": "3.2 Validating Functionality",
+          "q": "By default, when does a JUnit test pass?",
+          "a": "When the test method throws no unhandled exception. So an empty test method passes.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm20",
+          "section": "3.2 Validating Functionality",
+          "q": "Why isn't \"no exception thrown\" enough to prove a method works?",
+          "a": "It doesn't check the result. You need to check the returned value with assertions.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm21",
+          "section": "3.2 Validating Functionality",
+          "q": "How do you check a method's return value in JUnit 5?",
+          "a": "With the `Assertions` class, like `assertEquals`. If the values aren't equal, it throws an error and the test fails.",
+          "code": "@Test\nvoid myTest() {\n    String result = greeting(\"Horus\");\n    Assertions.assertEquals(\"Hello Horus\", result);\n}",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm22",
+          "section": "3.2 Validating Functionality",
+          "q": "In `assertEquals`, which argument comes first, and why does the order matter?",
+          "a": "The EXPECTED value first, the ACTUAL value second. If you swap them, a failing test still fails, but the failure message points at the wrong value and confuses the reader.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm23",
+          "section": "3.2 Validating Functionality",
+          "q": "How many results should one test method validate, ideally?",
+          "a": "One. That's not always possible for complex methods, but keeping each test focused is the goal.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm24",
+          "section": "3.3 Testing Exceptions",
+          "q": "How do you test that a method throws an exception using try/catch?",
+          "a": "Call the method in the `try`, put `fail()` at the end of the `try` so the test fails if no exception happens, and check the exception in the `catch`.",
+          "code": "@Test\nvoid exceptionTesting() {\n    try {\n        new ArrayList<Integer>().add(1, 1);\n        fail(\"this should not happen\");\n    } catch (IndexOutOfBoundsException e) {\n        assertEquals(\"Index: 1, Size: 0\", e.getMessage());\n    }\n}",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm25",
+          "section": "3.3 Testing Exceptions",
+          "q": "In a try/catch exception test, where does `fail()` go, and why?",
+          "a": "At the END of the `try` block. If the expected exception never gets thrown, `fail()` runs and the test fails.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm26",
+          "section": "3.3 Testing Exceptions",
+          "q": "How does `assertThrows` work?",
+          "a": "It takes the expected exception type and a lambda that should throw it. If that exception is thrown, it's returned so you can check it further.",
+          "code": "@Test\nvoid exceptionTestingWithLambda() {\n    IndexOutOfBoundsException e = assertThrows(IndexOutOfBoundsException.class, () -> {\n        new ArrayList<Integer>().add(1, 1);\n    });\n    assertEquals(\"Index: 1, Size: 0\", e.getMessage());\n}",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm27",
+          "section": "3.4 Setup & Teardown",
+          "q": "What are the JUnit 5 names for JUnit 4's `@BeforeClass`, `@Before`, `@After`, and `@AfterClass`?",
+          "a": "`@BeforeClass` became `@BeforeAll`.\n`@Before` became `@BeforeEach`.\n`@After` became `@AfterEach`.\n`@AfterClass` became `@AfterAll`.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm28",
+          "section": "3.4 Setup & Teardown",
+          "q": "When do `@BeforeAll` and `@AfterAll` run, and what must the methods be?",
+          "a": "Once, before or after ALL the tests in the class. The methods must be STATIC.",
+          "code": "@BeforeAll\nstatic void oneTimeSetup() { }\n\n@AfterAll\nstatic void oneTimeTearDown() { }",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm29",
+          "section": "3.4 Setup & Teardown",
+          "q": "What are `@BeforeAll` and `@AfterAll` used for?",
+          "a": "Complex one-time operations that prepare the test environment, or static resources shared between tests. Still, keep tests as independent of each other as you can.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm30",
+          "section": "3.4 Setup & Teardown",
+          "q": "When do `@BeforeEach` and `@AfterEach` run, and what are they used for?",
+          "a": "Before and after EACH test case. Good for initializing test objects and test data.",
+          "code": "@BeforeEach\nvoid setup() { }\n\n@AfterEach\nvoid tearDown() { }",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm31",
+          "section": "3.4 Setup & Teardown",
+          "q": "Do test classes inherit lifecycle methods from parent classes? In what order do they run?",
+          "a": "Yes. Unless overridden, the PARENT's methods run first, then the child's.",
+          "disclaimer": "The study guide says the parent's methods always run first. That's true for the \"before\" methods. For `@AfterEach` and `@AfterAll`, JUnit runs the child's method first, then the parent's.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm32",
+          "section": "3.5 Disabling Tests",
+          "q": "Why would you disable a test instead of deleting it?",
+          "a": "Refactoring isn't finished, the test is broken, or a feature change made it obsolete, but you still want the test to exist.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm33",
+          "section": "3.5 Disabling Tests",
+          "q": "How do you disable a test in JUnit 4 vs JUnit 5?",
+          "a": "JUnit 4: `@Ignore`.\nJUnit 5: `@Disabled`, which can take a message explaining why.",
+          "code": "@Disabled(\"refactoring of this test is not finished\")\n@Test\nvoid notReadyYetTest() { }",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm34",
+          "section": "3.5 Disabling Tests",
+          "q": "How do you disable every test in a class?",
+          "a": "Put `@Disabled` on the class itself.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm35",
+          "section": "4.1 Parameterized Tests",
+          "q": "How do you run one test several times with different data in JUnit 5?",
+          "a": "Use `@ParameterizedTest`. The inputs are method parameters, fed by a source annotation.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm36",
+          "section": "4.1 Parameterized Tests",
+          "q": "How did parameterized tests change from JUnit 4 to JUnit 5?",
+          "a": "`@RunWith(Parameterized.class)` became `@ParameterizedTest`.\nA static `@Parameters` method became a source annotation (`@ValueSource`, `@MethodSource`, `@CsvSource`).\n`@Parameter` fields became method parameters in the test signature.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm37",
+          "section": "4.1 Parameterized Tests",
+          "q": "How does `@CsvSource` work? Show an example.",
+          "a": "Each string is one row; the comma-separated columns map left to right onto the method's parameters.",
+          "code": "@ParameterizedTest\n@CsvSource({\n    \"10,true\",\n    \"9,false\"\n})\nvoid isEvenPositiveAndNegative(int number, boolean isEven) {\n    assertEquals(isEven, number % 2 == 0);\n}",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm38",
+          "section": "4.1 Parameterized Tests",
+          "q": "A `@CsvSource` has two rows. How many times does the test run?",
+          "a": "Twice: once per row, here `(10, true)` and `(9, false)`.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm39",
+          "section": "4.1 Parameterized Tests",
+          "q": "What are `@ValueSource` and `@MethodSource` for?",
+          "a": "`@ValueSource`: feeds a single argument from simple values.\n`@MethodSource`: points at a factory method that returns the data (the closest match to JUnit 4's `@Parameters`).",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm40",
+          "section": "4.1 Parameterized Tests",
+          "q": "Why are parameterized tests good for data-driven testing?",
+          "a": "The test data can live in an external source, and JUnit loads it at run time to decide how many times to run the test.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm41",
+          "section": "4.2 Test Suites",
+          "q": "What is a test suite?",
+          "a": "A class that groups test classes so related tests run together.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm42",
+          "section": "4.2 Test Suites",
+          "q": "Write a JUnit 5 test suite.",
+          "a": "Use `@Suite` and list the classes in `@SelectClasses`.",
+          "code": "@Suite\n@SelectClasses({\n    TestSuiteOne.class,\n    TestSuiteTwo.class\n})\npublic class TestSuite {\n}",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm43",
+          "section": "4.2 Test Suites",
+          "q": "How did suites change from JUnit 4 to JUnit 5?",
+          "a": "`@RunWith(Suite.class)` became `@Suite`.\n`@Suite.SuiteClasses({...})` became `@SelectClasses({...})`.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm44",
+          "section": "4.2 Test Suites",
+          "q": "What dependency do JUnit 5 suites need?",
+          "a": "`junit-platform-suite`.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm45",
+          "section": "4.2 Test Suites",
+          "q": "Can a test class run twice when you use suites? How do you avoid it?",
+          "a": "Yes. If a class is matched both on its own and through a suite (like \"run all tests in package\", or Surefire's default `*Test`/`*Tests` scan), it runs twice. Run the suite OR its members, not both.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "jm46",
+          "section": "5.1 Mock vs Stub",
+          "q": "Why is a layered app (API, service, repository) hard to unit test?",
+          "a": "Each layer depends on data from another layer. Great for integration testing, but for unit testing you need to isolate each layer.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "jm47",
+          "section": "5.1 Mock vs Stub",
+          "q": "What does each layer do in the API, service, repository example?",
+          "a": "API layer: exposes endpoints and calls the service.\nService layer: applies business logic and calls the repository.\nRepository layer: saves and loads data from the database.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "jm48",
+          "section": "5.1 Mock vs Stub",
+          "q": "What is a stub?",
+          "a": "Code, usually methods, that returns predefined (canned) results.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "jm49",
+          "section": "5.1 Mock vs Stub",
+          "q": "What is a mock?",
+          "a": "An object that can call stubs AND record and verify how it was used (how many times, with what arguments).",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "jm50",
+          "section": "5.1 Mock vs Stub",
+          "q": "Mock vs stub: what's the key difference?",
+          "a": "A stub just supplies canned return values. A mock also records and verifies its interactions. Mockito's mocks can do both.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "jm51",
+          "section": "5.2 Mocking Classes",
+          "q": "How do you create a mock manually with Mockito?",
+          "a": "Call `Mockito.mock()` and pass the mock into the object you're testing.",
+          "code": "@BeforeEach\nvoid setup() {\n    dependency = Mockito.mock(Dependency.class);\n    testable = new Testable(dependency);\n}",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "jm52",
+          "section": "5.2 Mocking Classes",
+          "q": "How do you create mocks with Mockito annotations?",
+          "a": "Mark dependencies with `@Mock`, the object under test with `@InjectMocks`, and call `MockitoAnnotations.openMocks(this)` in setup.",
+          "code": "@Mock\nprivate Dependency dependency;\n@InjectMocks\nprivate Testable testable;\n\n@BeforeEach\nvoid setup() {\n    MockitoAnnotations.openMocks(this);\n}",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "jm53",
+          "section": "5.2 Mocking Classes",
+          "q": "In what order does `@InjectMocks` try to inject mocks?",
+          "a": "1. Constructor injection.\n2. Property (setter) injection.\n3. Field injection.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "jm54",
+          "section": "5.2 Mocking Classes",
+          "q": "What is a spy?",
+          "a": "A partial mock. It supports the same stubbing and verification as a mock, but it can also call its REAL methods.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "jm55",
+          "section": "5.2 Mocking Classes",
+          "q": "Mock vs spy: which ones stub, verify, and call real methods?",
+          "a": "Mock: stubs yes, verifies yes, calls real methods no.\nSpy: stubs yes, verifies yes, calls real methods yes, when not stubbed.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "jm56",
+          "section": "5.3 Stubbing Methods",
+          "q": "What is the pattern for stubbing a method in Mockito?",
+          "a": "`when/then`: `Mockito.when(mockObject.method(args)).thenReturn(value);`",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "jm57",
+          "section": "5.3 Stubbing Methods",
+          "q": "What happens if you call a stubbed method with different arguments?",
+          "a": "You don't get the stubbed value. Stubs are argument-sensitive; Mockito returns the default for the return type (`0`, `false`, `null`).",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "jm58",
+          "section": "5.3 Stubbing Methods",
+          "q": "Does `thenReturn` run the real method?",
+          "a": "No. The real method body is never invoked, and it doesn't even need to be implemented. Mockito just returns the value you set.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "jm59",
+          "section": "5.3 Stubbing Methods",
+          "q": "What makes a good vs a poor stub?",
+          "a": "Return realistic values that simulate the real behavior.\nGood: `when(greeter.greet(\"Ted\")).thenReturn(\"Hello Ted\");`\nPoor: `when(greeter.greet(\"Ted\")).thenReturn(\"Hello world\");`",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "jm60",
+          "section": "5.3 Stubbing Methods",
+          "q": "After stubbing all a dependency's methods, what can you conclude from the test results?",
+          "a": "That the results come from the object under test itself, not from its dependencies.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "jm61",
+          "section": "5.3 Stubbing Methods",
+          "q": "How do you make a stub throw an exception?",
+          "a": "Use `thenThrow` instead of `thenReturn`.",
+          "code": "Mockito.when(greeter.greet(\"Horus\"))\n       .thenThrow(new RuntimeException(\"No greeting for traitors!\"));",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "jm62",
+          "section": "5.4 Verifying Method Calls",
+          "q": "Why verify method calls, not just results?",
+          "a": "The path to the result matters too. For example, valid input should still go through validation, so you check that the validation method was actually called.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "jm63",
+          "section": "5.4 Verifying Method Calls",
+          "q": "How do you check that a method was called exactly twice with `(5, 5)`?",
+          "a": "`Mockito.verify(main, Mockito.times(2)).addContent(5, 5);`",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "jm64",
+          "section": "5.4 Verifying Method Calls",
+          "q": "What do the verification modes `times(n)`, `atLeast(n)`, and `atMost(n)` check?",
+          "a": "`times(n)`: called exactly n times.\n`atLeast(n)`: called at least n times.\n`atMost(n)`: called no more than n times.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "jm65",
+          "section": "5.4 Verifying Method Calls",
+          "q": "How can JUnit 5 set up Mockito annotations without calling `openMocks`?",
+          "a": "Annotate the test class with `@ExtendWith(MockitoExtension.class)` (from `mockito-junit-jupiter`). It initializes `@Mock` and `@InjectMocks` fields automatically.",
+          "tags": [
+            "preferred"
+          ]
+        }
+      ]
+    }
+  ]
+}

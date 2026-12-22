@@ -1,0 +1,625 @@
+{
+  "decks": [
+    {
+      "id": "cu",
+      "name": "BDD Cucumber Gherkin",
+      "color": "#8a9a00",
+      "week": 4,
+      "cards": [
+        {
+          "id": "cu0",
+          "section": "1 High-Level Overview",
+          "q": "What is BDD?",
+          "a": "Behavior Driven Development. You build software starting from how the end user experiences it, then work backward.\nDevelopers, testers, and non-technical stakeholders work together so everyone agrees on how the app should behave.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "cu1",
+          "section": "1 High-Level Overview",
+          "q": "What are the steps of the BDD journey, in order?",
+          "a": "1. User Story: the goal, in the user's words.\n2. Acceptance Criteria: the conditions that prove it's done.\n3. E2E Test Scenarios: tests for each criterion.\n4. Feature Files + Step Definitions: the plain-language tests and the code behind them.\n5. Cucumber Execution: the automated run that passes or fails.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "cu49",
+          "section": "1 High-Level Overview",
+          "q": "What kind of specifications does BDD aim for?",
+          "a": "Clear, concise ones written in natural language, so everyone on the team (technical or not) can read them.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "cu50",
+          "section": "2.1 BDD from the User's Perspective",
+          "q": "What is the \"source of truth\" in BDD?",
+          "a": "The user's experience. Writing from the user's point of view makes the team think about WHY a feature matters and HOW a real person will use it.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "cu2",
+          "section": "2.2 User Stories",
+          "q": "What is the three-part format of a user story?",
+          "a": "As a [actor: who],\nI want [action: what they want to do],\nso that [benefit: why].",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "cu3",
+          "section": "2.2 User Stories",
+          "q": "How should you write the \"I want\" part of a user story?",
+          "a": "As specific as you can. \"I want to add this item to my shopping cart\" is better than \"I want to shop\".",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "cu51",
+          "section": "2.2 User Stories",
+          "q": "Why keep user stories in easy-to-edit tools?",
+          "a": "Because stories change as requirements evolve. They're documentation, so they have to stay accurate.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "cu52",
+          "section": "2.2 User Stories",
+          "q": "Give an example of a user story.",
+          "a": "As a long-time customer, I want to register an account with my local coffee shop, so that I can earn rewards on my coffee purchases.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "cu4",
+          "section": "2.3 Acceptance Criteria",
+          "q": "What are acceptance criteria?",
+          "a": "A list of specific, clear actions and conditions that must all be true before a user story counts as done.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "cu5",
+          "section": "2.3 Acceptance Criteria",
+          "q": "What two purposes do acceptance criteria serve?",
+          "a": "1. They give the whole team one shared definition of \"complete\".\n2. They're the starting point for test cases: each criterion is something you can check.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "cu53",
+          "section": "2.3 Acceptance Criteria",
+          "q": "Give example acceptance criteria for registering a coffee-shop account.",
+          "a": "- The customer can reach the registration page from the website or app.\n- The form has name, email, password, and phone number.\n- A confirmation email is sent after registering.\n- The customer can log in with email and password.\n- After logging in, they can see their rewards balance and history.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "cu54",
+          "section": "2.4 Putting It Together: Story + Criteria",
+          "q": "What makes an acceptance criterion ready to become a test?",
+          "a": "It describes one separate behavior you can check (pass or fail). Each criterion turns into a Scenario in a feature file.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "cu6",
+          "section": "3.1 From User Stories to E2E Tests",
+          "q": "What does E2E testing validate?",
+          "a": "That a real user can actually complete each user story by meeting its acceptance criteria. Unlike component tests, it checks the whole system working together.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "cu7",
+          "section": "3.2 The Cucumber Framework & Gherkin",
+          "q": "What are Cucumber's two core jobs?",
+          "a": "1. Read (parse) feature files to find the test scenarios.\n2. Connect each step in those scenarios to the code that runs it.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "cu8",
+          "section": "3.2 The Cucumber Framework & Gherkin",
+          "q": "What is Gherkin?",
+          "a": "The plain-text language you write Cucumber feature files in (Feature, Scenario, Given, When, Then...).",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "cu55",
+          "section": "3.2 The Cucumber Framework & Gherkin",
+          "q": "Who should be able to read Cucumber scenarios?",
+          "a": "Anyone on the project: testers, developers, stakeholders, business analysts, even marketing. That's why they're plain language.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "cu9",
+          "section": "3.3 Feature Files",
+          "q": "What does the `Feature` keyword do in a feature file?",
+          "a": "It labels the file and gives a high-level description of the user story (or group of related stories) being tested. A short description can follow on the next line.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "cu57",
+          "section": "3.3 Feature Files",
+          "q": "Can one feature file cover more than one user story?",
+          "a": "Yes. A feature file describes one user story or a group of related ones.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "cu10",
+          "section": "3.4 Scenarios",
+          "q": "What does the `Scenario` keyword do in a feature file?",
+          "a": "It starts one concrete, runnable test: one way the story can play out. Use scenarios for both the happy path and things going wrong. A file can have many.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "cu56",
+          "section": "3.4 Scenarios",
+          "q": "What analogy do the notes use for `Feature` vs `Scenario`?",
+          "a": "Feature is the chapter title. Each Scenario is a paragraph with steps.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "cu11",
+          "section": "3.5 Step Syntax",
+          "q": "What does each step keyword mean: `Given`, `When`, `Then`?",
+          "a": "Given: the starting point or precondition (\"the user is on the register page\").\nWhen: the action the user takes (\"the user enters valid credentials\").\nThen: the expected outcome (\"the user should be registered\").",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "cu12",
+          "section": "3.5 Step Syntax",
+          "q": "What do the `And`, `But`, and `*` step keywords do?",
+          "a": "And / But: add another step of the same kind as the one before it.\n`*`: a generic step marker you can use in place of any keyword.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "cu13",
+          "section": "3.5 Step Syntax",
+          "q": "Does Cucumber care which step keyword you use?",
+          "a": "No. The keywords are there for people reading the file. Cucumber matches steps to code by the step's TEXT; the keyword just tells it a new step has started.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "cu14",
+          "section": "3.5 Step Syntax",
+          "q": "Does the Java annotation (`@Given`/`@When`/`@Then`/`@And`) have to match the step's keyword?",
+          "a": "No. Any of them will match, because Cucumber matches by the step's text. Using the matching annotation just makes the code easier to read.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu15",
+          "section": "3.5 Step Syntax",
+          "q": "How do you pass data from a step into the step definition method?",
+          "a": "Put the data in quotes in the step, write `{string}` in the annotation where that data goes, and add a String parameter to the method. Cucumber fills it in at run time.",
+          "code": "# feature file\nWhen the user enters username \"Javal1fe\" and password \"soSecur3\"\n\n// step definition\n@When(\"the user enters username {string} and password {string}\")\npublic void action_step(String username, String password) { }",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu58",
+          "section": "3.5 Step Syntax",
+          "q": "Why make steps modular and parameterized?",
+          "a": "So one step definition can be reused across many scenarios, with different data passed in each time. You write far fewer step methods.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu16",
+          "section": "3.6 Parameter Types",
+          "q": "How many parameter types does Cucumber have by default?",
+          "a": "11:\n`{int}`: integers like 71 or -19 (32-bit)\n`{float}`: decimals like 3.6, .8 or -9.2 (32-bit)\n`{word}`: one word with no spaces (banana, not banana split)\n`{string}`: text in single or double quotes; quotes are dropped\n`{}` (anonymous): matches anything\n`{bigdecimal}`: like float, converts to BigDecimal\n`{double}`: like float, converts to a 64-bit float\n`{biginteger}`: like int, converts to BigInteger\n`{byte}`: like int, converts to an 8-bit integer\n`{short}`: like int, converts to a 16-bit integer\n`{long}`: like int, converts to a 64-bit integer",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu17",
+          "section": "3.6 Parameter Types",
+          "q": "What do the `{int}` and `{float}` parameter types match?",
+          "a": "`{int}`: whole numbers like 71 or -19 (becomes a 32-bit integer).\n`{float}`: decimals like 3.6, .8 or -9.2 (becomes a 32-bit float).",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu18",
+          "section": "3.6 Parameter Types",
+          "q": "What does the `{word}` parameter type match?",
+          "a": "One word with no spaces. It matches banana, but not banana split.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu19",
+          "section": "3.6 Parameter Types",
+          "q": "What does the `{string}` parameter type match?",
+          "a": "Text inside single or double quotes, like \"banana split\". The quotes are required and get dropped; the spaces inside are kept. Empty quotes give an empty string.\nUnquoted text won't match.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu20",
+          "section": "3.6 Parameter Types",
+          "q": "What does the anonymous `{}` parameter type match?",
+          "a": "Anything at all (the regex `/.*/`).",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu21",
+          "section": "3.6 Parameter Types",
+          "q": "What do `{double}` and `{bigdecimal}` match, and what do they convert to?",
+          "a": "Both match the same text as `{float}` (decimals).\n`{double}` converts it to a 64-bit float; `{bigdecimal}` converts it to a BigDecimal.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu22",
+          "section": "3.6 Parameter Types",
+          "q": "What do `{long}`, `{short}`, `{byte}` and `{biginteger}` match, and what do they convert to?",
+          "a": "All match the same text as `{int}` (whole numbers). They just convert to a different size:\n`{long}`: 64-bit, `{short}`: 16-bit, `{byte}`: 8-bit, `{biginteger}`: BigInteger.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu23",
+          "section": "3.7 Cucumber Options",
+          "q": "What does the `features` option set, and what happens if you leave it out?",
+          "a": "Where your feature files are (folders or single files). Leave it out and Cucumber searches the whole project for them.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu24",
+          "section": "3.7 Cucumber Options",
+          "q": "What does the `glue` option set, and what happens if you leave it out?",
+          "a": "Where your step definition code is (packages or classes). Leave it out and Cucumber searches the whole project for it.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu26",
+          "section": "3.8 Executing Tests",
+          "q": "What are three ways to run Cucumber tests?",
+          "a": "1. A Cucumber/Gherkin plugin in your IDE: run the feature files directly.\n2. A test runner class.\n3. The Maven `test` or `verify` command.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu27",
+          "section": "3.8 Executing Tests",
+          "q": "What does Cucumber do when a step has no implementation yet?",
+          "a": "It prints suggested step definition methods (stubs) you can copy in and fill out. A head start on writing the code.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu28",
+          "section": "4.1 Scenario Outline & Examples",
+          "q": "What is a Scenario Outline, and how does it use an Examples table?",
+          "a": "A scenario you want to run several times with different data. Cucumber runs it once per row of the Examples table, swapping each `<column>` placeholder for that row's value.",
+          "code": "Scenario Outline: user registration should enforce business rules\n    Given the user is on the registration page\n    When  the user enters \"<username>\"\n    When  the user enters \"<password>\"\n    Then  the user should receive \"<result>\" message\n\nExamples:\n|username|password|result |\n|valid   |valid   |success|\n|invalid |valid   |failure|",
+          "disclaimer": "The study guide writes the keyword without a colon. Real Gherkin needs `Examples:`.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu29",
+          "section": "4.1 Scenario Outline & Examples",
+          "q": "A Scenario Outline has 2 data rows in its Examples table. How many times does it run?",
+          "a": "2",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu30",
+          "section": "4.2 Background",
+          "q": "What is a `Background`, and when should you use one?",
+          "a": "Steps Cucumber runs before EVERY scenario in the file, usually a shared `Given` like logging in.\nOnly use it if the steps apply to ALL the scenarios; otherwise they'd sneak into tests that don't need them.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu59",
+          "section": "4.2 Background",
+          "q": "Give an example of a `Background` step.",
+          "a": "Given the user is logged in to their coffee house account\n(Runs before every scenario, like checking rewards or checking order status.)",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu31",
+          "section": "4.3 Rule",
+          "q": "What does the `Rule` keyword do, and when was it added?",
+          "a": "It groups the scenarios that test one specific business rule (like \"usernames must be unique\"). Added in Cucumber version 6.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu32",
+          "section": "4.4 Scenario vs Example",
+          "q": "What's the difference between the `Scenario` and `Example` keywords?",
+          "a": "Nothing to Cucumber: they mean exactly the same thing.\nThe convention is for readers: use Scenario when all rules are followed, and Example when you're showing a rule being broken (often under a Rule).",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu33",
+          "section": "4.5 Hooks",
+          "q": "Why would you use hooks instead of `Given` steps?",
+          "a": "For setup or cleanup that doesn't belong in the scenario's story. Examples: making sure a test account exists before a login test, or taking a screenshot when a step fails.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu34",
+          "section": "4.5 Hooks",
+          "q": "What are the three categories of Cucumber hooks?",
+          "a": "1. Global: once before or after the whole test run.\n2. Scenario: before or after each scenario.\n3. Step: before or after each step.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu35",
+          "section": "4.5 Hooks",
+          "q": "What are global hooks, and how do you write them?",
+          "a": "They run ONCE, before or after all scenarios. Good for expensive setup or final logging. The methods must be STATIC:",
+          "code": "@BeforeAll\npublic static void beforeAll() { }\n\n@AfterAll\npublic static void afterAll() { }",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu36",
+          "section": "4.5 Hooks",
+          "q": "What are scenario hooks, and how do you write them?",
+          "a": "They run once per scenario (so twice for two scenarios). Good for resetting test data or screenshotting a failure. Instance methods; `@After` can take a `Scenario` to check its status and errors:",
+          "code": "@Before\npublic void doSomethingBefore() { }\n\n@After\npublic void doSomethingAfter(Scenario scenario) { }",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu37",
+          "section": "4.5 Hooks",
+          "q": "What are step hooks, and how do you write them?",
+          "a": "They run before and after every single step. Instance methods; both can take a `Scenario`:",
+          "code": "@BeforeStep\npublic void doSomethingBeforeStep(Scenario scenario) { }\n\n@AfterStep\npublic void doSomethingAfterStep(Scenario scenario) { }",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu38",
+          "section": "4.6 Tags",
+          "q": "Which Gherkin keywords can have tags?",
+          "a": "Five: Feature, Rule, Scenario, Scenario Outline, Examples.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu39",
+          "section": "4.6 Tags",
+          "q": "How do you write a hook that only runs for tagged scenarios?",
+          "a": "Put the tag inside the hook annotation. This one only runs after scenarios tagged `@someTag`:",
+          "code": "@After(\"@someTag\")\npublic void doSomethingAfter(Scenario scenario) { }",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu40",
+          "section": "4.6 Tags",
+          "q": "How does tag inheritance work?",
+          "a": "Tags pass down to everything underneath. Tag a Feature `@registration` and all its Rules, Scenarios, Scenario Outlines, and Examples get it too. Tags on a Scenario Outline pass down to its Examples.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu60",
+          "section": "4.6 Tags",
+          "q": "What are tags for?",
+          "a": "Organizing and labeling feature files, choosing which tests to run, and making hooks that only run for certain scenarios (conditional hooks).",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu41",
+          "section": "5.1 JUnit Integration",
+          "q": "Why not run Cucumber standalone in Java?",
+          "a": "You can, using its `Main` class, but it takes a lot of setup. It's easier to let JUnit or TestNG drive the tests and run Cucumber through them.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu42",
+          "section": "5.1 JUnit Integration",
+          "q": "Which Cucumber dependency do you need for JUnit 4 vs JUnit 5?",
+          "a": "JUnit 4: `cucumber-junit`.\nJUnit 5: `cucumber-junit-platform-engine` (shown below).",
+          "code": "<dependency>\n    <groupId>io.cucumber</groupId>\n    <artifactId>cucumber-junit-platform-engine</artifactId>\n    <version>${cucumber.version}</version>\n    <scope>test</scope>\n</dependency>",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu43",
+          "section": "5.1 JUnit Integration",
+          "q": "Which annotations make a Cucumber test runner in JUnit 5?",
+          "a": "`@Suite` marks the class, `@IncludeEngines(\"cucumber\")` uses Cucumber, `@SelectClasspathResource` points at the feature files, and `@ConfigurationParameter` sets the glue:",
+          "code": "@Suite\n@IncludeEngines(\"cucumber\")\n@SelectClasspathResource(\"features/location/here\")\n@ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = \"package.path.to.steps\")\npublic class CucumberTestRunner {\n}",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu44",
+          "section": "5.1 JUnit Integration",
+          "q": "Do you use `@CucumberOptions` with JUnit 5?",
+          "a": "No. In JUnit 5, Cucumber runs as a platform engine, so settings go on the `@Suite` class using `@ConfigurationParameter` instead.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu61",
+          "section": "5.1 JUnit Integration",
+          "q": "Why pair Cucumber with JUnit?",
+          "a": "Each brings something: JUnit has strong integrations with other tools (like Maven), and Cucumber runs tests from feature files and step definitions.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu62",
+          "section": "5.1 JUnit Integration",
+          "q": "What goes in the test runner, and how do you run tests?",
+          "a": "Any shared resources your steps need can be set up in the runner. To run the tests, you run (target) the runner class.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu25",
+          "section": "5.2 Test Reports",
+          "q": "What's the difference between the `pretty` and `html` plugins?",
+          "a": "`pretty`: makes the results in the terminal (CLI) easier to read. Good for quick, one-off runs.\n`html`: writes an HTML report to a path you choose. Good for keeping and sharing results.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu45",
+          "section": "5.2 Test Reports",
+          "q": "How do you add plugins (like `pretty` and `html`) to a JUnit 5 runner?",
+          "a": "Add a `@ConfigurationParameter` with the key `PLUGIN_PROPERTY_NAME` and list the plugins separated by commas:",
+          "code": "@ConfigurationParameter(\n    key = PLUGIN_PROPERTY_NAME,\n    value = \"pretty, html:path/to/report.html\"\n)\npublic class CucumberTestRunner {\n}",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu46",
+          "section": "5.3 Maven Integration",
+          "q": "What does the Maven Surefire Plugin do?",
+          "a": "It runs your JUnit tests (and Cucumber, when JUnit drives it) when you use Maven's `test` command.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu47",
+          "section": "5.3 Maven Integration",
+          "q": "What does the Maven Surefire Report Plugin do?",
+          "a": "It publishes test reports. By default it reads results from the `surefire-reports` folder, but you can point it elsewhere.\nVersions 2.8 and newer need the Maven Site Plugin to work. It goes in the reporting section of the POM.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu48",
+          "section": "5.3 Maven Integration",
+          "q": "What does the Maven Site Plugin do?",
+          "a": "It generates web pages about your project, including the test results Surefire produced.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu63",
+          "section": "5.3 Maven Integration",
+          "q": "What does `<includes>` do in the Surefire Plugin configuration?",
+          "a": "It limits which test classes Surefire runs. In the notes' example, only `com.revature.example.TestSuite`.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu64",
+          "section": "5.3 Maven Integration",
+          "q": "In the Surefire Report Plugin, what do `reportsDirectories` and `outputName` set?",
+          "a": "`reportsDirectories`: the folders to read test results from (default `target/surefire-reports`).\n`outputName`: the name of the report it creates.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu65",
+          "section": "5.3 Maven Integration",
+          "q": "Which section of the Maven POM does each plugin go in?",
+          "a": "Surefire and Site: the `build` section.\nSurefire Report: the `reporting` section.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "cu66",
+          "section": "5.3 Maven Integration",
+          "q": "What do the three Maven plugins (Surefire, Surefire Report, Site) do together?",
+          "a": "Run, report, publish:\nSurefire runs the tests, Surefire Report builds detailed reports, and Site publishes them as easy-to-read web pages.",
+          "tags": [
+            "preferred"
+          ]
+        }
+      ]
+    }
+  ]
+}

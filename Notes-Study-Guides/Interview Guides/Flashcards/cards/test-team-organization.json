@@ -1,0 +1,581 @@
+{
+  "decks": [
+    {
+      "id": "tto",
+      "name": "Test Team Organization",
+      "color": "#b5651d",
+      "week": 2,
+      "cards": [
+        {
+          "id": "tto0",
+          "section": "1 High-Level Overview",
+          "q": "What is test team organization?",
+          "a": "The framework of people, processes, and artifacts that makes sure a product meets its quality standards: the roles who own testing, the STLC (Software Testing Life Cycle) that sequences the work, and the documentation that records decisions, scope, and results.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto1",
+          "section": "1 High-Level Overview",
+          "q": "What does each part of test team organization define?",
+          "a": "Team structure: WHO does what.\nSTLC: WHAT happens when.\nDefect life cycle: HOW bugs travel from discovery to closure.\nArtifacts: tie it together and keep stakeholders aligned.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto2",
+          "section": "2 The Roles in a Testing Team",
+          "q": "What are the four roles in a testing team?",
+          "a": "Test Manager, Tester, Business Analyst, Stakeholder.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto3",
+          "section": "2 The Roles in a Testing Team",
+          "q": "What is the Test Manager's core responsibility and key deliverables?",
+          "a": "Owns the overall testing process and strategy. Delivers the test strategy, the test plan, and resource and team management.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto5",
+          "section": "2 The Roles in a Testing Team",
+          "q": "Who does the Test Manager interface with?",
+          "a": "Development, business, stakeholders, and all testers.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto6",
+          "section": "2 The Roles in a Testing Team",
+          "q": "What is a Tester's core responsibility and key deliverables?",
+          "a": "Executes tests and validates behavior against requirements. Delivers test cases, bug reports, and verification results.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto10",
+          "section": "2 The Roles in a Testing Team",
+          "q": "What are a Business Analyst's key deliverables?",
+          "a": "Clarified requirements, resolved ambiguities, and analysis.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto13",
+          "section": "2 The Roles in a Testing Team",
+          "q": "Are testing roles job titles?",
+          "a": "No, they're functions. In a small team one person may wear several hats; in a large organization each function may be a department.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto60",
+          "section": "2 The Roles in a Testing Team",
+          "q": "What role does the SRS play for testers?",
+          "a": "It's the test basis: the reference the team designs and validates tests against.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "tto4",
+          "section": "2.1 Test Manager",
+          "q": "What does a Test Manager do day to day?",
+          "a": "Oversees the whole testing process so it matches project goals and quality standards, develops the test strategy, manages the team, coordinates with other departments, and makes sure resources are used effectively.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto7",
+          "section": "2.2 Tester",
+          "q": "What are a Tester's key tasks?",
+          "a": "Writing and executing test cases, reporting bugs, and verifying fixes. They often work closely with developers to understand the software and where it might fail.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto8",
+          "section": "2.3 Business Analyst",
+          "q": "What is a Business Analyst's core responsibility?",
+          "a": "Bridging business intent and technical implementation. They combine business understanding with technical knowledge to analyze documentation and requests from both sides.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto9",
+          "section": "2.3 Business Analyst",
+          "q": "When a blocker comes up between business intent and technical delivery, whose job is it to clear it?",
+          "a": "The Business Analyst's.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto11",
+          "section": "2.4 Stakeholder",
+          "q": "Who do stakeholders represent, and what do they deliver?",
+          "a": "Customers, users, or management. They provide requirements input, feedback, and go/no-go decisions.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto12",
+          "section": "2.4 Stakeholder",
+          "q": "What are a stakeholder's responsibilities in testing?",
+          "a": "Reviewing test results, giving feedback, and making decisions based on testing outcomes, so the software meets its users' needs.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto14",
+          "section": "2.4 Stakeholder",
+          "q": "How do the roles change in Agile?",
+          "a": "The Business Analyst and Stakeholder tend to merge into an active Product Owner, and the Tester is embedded in the development team instead of a separate test department.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto15",
+          "section": "3 The Software Testing Life Cycle (STLC)",
+          "q": "What is the STLC?",
+          "a": "The Software Testing Life Cycle: the sequence of phases a testing effort follows, from understanding requirements to closing out the cycle. Each phase has concrete inputs and outputs.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto16",
+          "section": "3 The Software Testing Life Cycle (STLC)",
+          "q": "What are the six phases of the STLC, in order?",
+          "a": "1. Requirement Analysis\n2. Test Planning\n3. Test Case Design\n4. Test Environment Setup\n5. Test Execution\n6. Test Cycle Closure",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto17",
+          "section": "3 The Software Testing Life Cycle (STLC)",
+          "q": "Which two STLC phases can run in parallel, and why?",
+          "a": "Test Case Design and Test Environment Setup. Both come after planning and both must finish before execution, so they can be done at the same time.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto18",
+          "section": "3.1 Phase 1: Requirement Analysis",
+          "q": "What is the purpose of the Requirement Analysis phase?",
+          "a": "Examining the requirements to work out the scope of testing, including both functional and non-functional requirements.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto19",
+          "section": "3.1 Phase 1: Requirement Analysis",
+          "q": "What are the four key activities of Requirement Analysis?",
+          "a": "1. Requirement review\n2. Stakeholder discussions (with BAs, developers, clients) to clear up ambiguities\n3. Feasibility study from a testing perspective\n4. Building the RTM (Requirements Traceability Matrix)",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto20",
+          "section": "3.1 Phase 1: Requirement Analysis",
+          "q": "What should the team have at the end of Requirement Analysis?",
+          "a": "A clear understanding of WHAT needs testing and a strategy for HOW to approach it.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto21",
+          "section": "3.2 Phase 2: Test Planning",
+          "q": "Who drafts the test plan, and what does it cover?",
+          "a": "A Test Manager or senior team member. It covers strategy, objectives, resources, schedule, and scope.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto22",
+          "section": "3.2 Phase 2: Test Planning",
+          "q": "What are the five key activities of Test Planning?",
+          "a": "1. Test plan development (approach, test types, levels, environment)\n2. Effort and cost estimation\n3. Resource planning (tools, hardware, software, people)\n4. Risk analysis and mitigation\n5. Scheduling (timelines, milestones, deadlines)",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto23",
+          "section": "3.2 Phase 2: Test Planning",
+          "q": "Why is the test plan called the \"contract\" of testing?",
+          "a": "Scope, cost, and schedule are all defined there before any test is written. Skip it and every later phase loses its foundation.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto24",
+          "section": "3.3 Phase 3: Test Case Design",
+          "q": "What are the key activities of Test Case Design?",
+          "a": "Test case creation (steps, expected results, acceptance criteria), test script development for automation, test data preparation, and review and refinement through peer reviews or walkthroughs. It runs in parallel with environment setup.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto25",
+          "section": "3.3 Phase 3: Test Case Design",
+          "q": "What should the team have at the end of Test Case Design?",
+          "a": "A robust set of test cases and scripts ready to execute.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto26",
+          "section": "3.4 Phase 4: Test Environment Setup",
+          "q": "What is the goal of the Test Environment Setup phase?",
+          "a": "Setting up software and hardware that closely replicate production conditions.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto27",
+          "section": "3.4 Phase 4: Test Environment Setup",
+          "q": "What are the key activities of Test Environment Setup?",
+          "a": "Environment configuration (software, hardware, network that mirror production), environment validation, tool installation, and data setup. It runs in parallel with test case design.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto28",
+          "section": "3.5 Phase 5: Test Execution",
+          "q": "What are the six key activities of Test Execution?",
+          "a": "1. Test script execution (automated and manual)\n2. Script maintenance\n3. Bug reporting\n4. Retesting\n5. Regression testing\n6. Report generation",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto29",
+          "section": "3.5 Phase 5: Test Execution",
+          "q": "What should a bug report include?",
+          "a": "Reproduction steps, expected and actual results, and screenshots or logs.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto30",
+          "section": "3.5 Phase 5: Test Execution",
+          "q": "What's the difference between retesting and regression testing?",
+          "a": "Retesting verifies the SPECIFIC FIX: re-running previously failed cases.\nRegression testing checks that changes didn't BREAK ANYTHING ELSE.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto31",
+          "section": "3.5 Phase 5: Test Execution",
+          "q": "What should the team have at the end of Test Execution?",
+          "a": "A clear picture of software quality and release readiness, based on the results and issues found.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto32",
+          "section": "3.6 Phase 6: Test Cycle Closure",
+          "q": "What are the six key activities of Test Cycle Closure?",
+          "a": "1. Test cycle review meeting\n2. Metrics and reporting (coverage, defect density, execution status)\n3. Lessons learned\n4. Archiving test artifacts\n5. Environment teardown\n6. Formal stakeholder sign-off for release",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto33",
+          "section": "3.6 Phase 6: Test Cycle Closure",
+          "q": "Why does the Test Cycle Closure phase matter for the future?",
+          "a": "It's what makes testing improve over time. Skip lessons learned and the same mistakes repeat; archived metrics become the baseline for next time.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto34",
+          "section": "4 The Defect Life Cycle",
+          "q": "What is the defect life cycle?",
+          "a": "The states one defect moves through from discovery to closure. Each transition has an owner, a decision, and a paper trail; a stuck defect usually means a skipped transition.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto36",
+          "section": "4.1 Defect Identification",
+          "q": "What happens during defect identification?",
+          "a": "The defect is detected (in code reviews, testing, or by users), documented with steps to reproduce, screenshots, and logs, and entered into a defect tracking system.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto37",
+          "section": "4.2 Categorization & Prioritization",
+          "q": "What happens during categorization and prioritization?",
+          "a": "The defect's severity (critical, major, minor) and priority (high, medium, low) are set based on user impact, frequency, and business importance.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto38",
+          "section": "4.2 Categorization & Prioritization",
+          "q": "What's the difference between severity and priority?",
+          "a": "Severity: technical impact, how broken it is.\nPriority: business urgency, how fast it must be fixed.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto39",
+          "section": "4.2 Categorization & Prioritization",
+          "q": "Give an example of high priority but low severity, and the reverse.",
+          "a": "High priority, low severity: a cosmetic typo on the homepage.\nHigh severity, low priority: a rare crash deep in a little-used feature.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto40",
+          "section": "4.3 Assignment",
+          "q": "Who assigns a defect, and what comes with the assignment?",
+          "a": "A project manager or lead developer assigns it to the person or team with the right expertise, with a tentative timeline.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto41",
+          "section": "4.4 Analysis & Planning",
+          "q": "What happens during defect analysis and planning?",
+          "a": "Finding the root cause (reviewing code, reproducing the defect), planning the fix, estimating effort, and working out the impact on other parts of the system.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto42",
+          "section": "4.5 Fixing",
+          "q": "What happens during fixing?",
+          "a": "The actual code change: modifying code, running unit tests, and making sure the fix doesn't create new defects.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto43",
+          "section": "4.5 Fixing",
+          "q": "When can a defect be rejected?",
+          "a": "When the assignee can't fix it, a tester can't reproduce it, or another blocker comes up. It goes back to the backlog or is removed. It can also be rejected when the behavior turns out to be intended.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto44",
+          "section": "4.5 Fixing",
+          "q": "What's the danger of \"it's not a bug, it's a feature\"?",
+          "a": "Rejecting a defect without confirming with a stakeholder can erase a real issue and hurt the tracking system's credibility (the \"won't fix\" bias).",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto45",
+          "section": "4.6 Verification",
+          "q": "What happens during defect verification?",
+          "a": "The fix is retested in the SAME environment where it was found, plus regression testing to make sure nothing new broke.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto47",
+          "section": "4.7 Closure",
+          "q": "What happens during defect closure?",
+          "a": "The tracking system is updated, stakeholders are informed, and lessons learned are documented.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto35",
+          "section": "4 Defect Life Cycle Flowchart",
+          "q": "What are the seven phases of the defect life cycle?",
+          "a": "1. Identification\n2. Categorization and prioritization\n3. Assignment\n4. Analysis and planning\n5. Fixing\n6. Verification\n7. Closure",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto46",
+          "section": "4 Defect Life Cycle Flowchart",
+          "q": "What happens if verification fails?",
+          "a": "The defect goes back to fixing.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tto48",
+          "section": "5 Test Documentation",
+          "q": "What are the six key test documents?",
+          "a": "Test Plan, Test Schedule, RTM (Requirements Traceability Matrix), SRS (Software Requirements Specification), Test Progress Report, Test Summary Report.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "tto49",
+          "section": "5 Test Documentation",
+          "q": "What is a test plan, and when is it produced?",
+          "a": "The master strategy for the whole testing effort: objectives, schedule, estimates, deliverables, and references to other documents (like the test cases and the RTM). Produced in Phase 2, planning.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "tto50",
+          "section": "5.1 Test Plan",
+          "q": "What other names does a test plan go by?",
+          "a": "Master test plan, level test plan, or test scope.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "tto51",
+          "section": "5.2 Test Schedule",
+          "q": "What is a test schedule, and how is it treated in Agile?",
+          "a": "The timeline for testing activities: when each part of the software is tested. In Agile it's a living document, updated continuously, not a fixed promise.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "tto52",
+          "section": "5.3 Requirement Traceability Matrix",
+          "q": "What is the RTM?",
+          "a": "The Requirements Traceability Matrix: a living cross-reference linking every requirement to the test cases that validate it and the defects those tests find.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "tto53",
+          "section": "5.3 Requirement Traceability Matrix",
+          "q": "What is forward traceability in an RTM, and what gap does it catch?",
+          "a": "Requirement to test case to defect. It answers \"which tests cover this requirement?\" and catches requirements with NO coverage.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "tto54",
+          "section": "5.3 Requirement Traceability Matrix",
+          "q": "What is backward traceability in an RTM, and what gap does it catch?",
+          "a": "Test case to requirement. It answers \"which requirement does this test validate?\" and catches orphan tests (scope creep).",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "tto55",
+          "section": "5.3 Requirement Traceability Matrix",
+          "q": "Why must an RTM be bidirectional?",
+          "a": "A one-way matrix (requirement to test) proves coverage, but only the backward direction shows that every test is justified by a requirement.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "tto56",
+          "section": "5.3 Requirement Traceability Matrix",
+          "q": "What are the typical columns in an RTM?",
+          "a": "Requirement ID, description or user story, acceptance criteria, linked test case ID(s), execution status, and defect IDs.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "tto57",
+          "section": "5.3 Requirement Traceability Matrix",
+          "q": "What four uses justify keeping the RTM up to date?",
+          "a": "1. Coverage proof\n2. Impact analysis when a requirement changes\n3. Gap and orphan detection\n4. Audit and compliance records",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "tto58",
+          "section": "5.3 Requirement Traceability Matrix",
+          "q": "When is the RTM created and maintained?",
+          "a": "Started in Requirement Analysis (Phase 1) and updated across every phase as requirements, tests, and defects change.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "tto59",
+          "section": "5.4 Software Requirements Specification",
+          "q": "What is an SRS, and what does it contain?",
+          "a": "Software Requirements Specification: a detailed, structured description of the software to build. Functional requirements at its core, plus non-functional requirements, external interface requirements, and design constraints.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "tto61",
+          "section": "5.5 Test Progress Report",
+          "q": "What is a test progress report?",
+          "a": "Tracks tests designed and executed during the cycle: cases run, passed, failed, defects found, and status against the schedule. Kept current to spot bottlenecks early. Produced throughout Phase 5.",
+          "tags": [
+            "preferred",
+            "stretch"
+          ]
+        },
+        {
+          "id": "tto62",
+          "section": "5.6 Test Summary Report",
+          "q": "What is a test summary report, and how is it different from a progress report?",
+          "a": "It aggregates the FULL results, organized by test run or cycle, at a milestone-level view. Used to decide whether development and testing should move forward. A progress report only shows partial, in-progress results.",
+          "tags": [
+            "preferred",
+            "stretch"
+          ]
+        }
+      ]
+    }
+  ]
+}

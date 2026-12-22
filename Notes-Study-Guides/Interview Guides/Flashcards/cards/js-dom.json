@@ -1,0 +1,209 @@
+{
+  "decks": [
+    {
+      "id": "dom",
+      "name": "JavaScript DOM",
+      "color": "#a83279",
+      "week": 7,
+      "cards": [
+        {
+          "id": "dom0",
+          "section": "1 High-Level Overview",
+          "q": "What is the DOM?",
+          "a": "The Document Object Model: a programming interface for web documents. It represents the page so programs like JavaScript can change its structure, style, and content."
+        },
+        {
+          "id": "dom1",
+          "section": "2 DOM Structure",
+          "q": "How does the DOM represent an HTML document?",
+          "a": "As a tree. Every element, attribute, and piece of text becomes a node in it."
+        },
+        {
+          "id": "dom2",
+          "section": "2 The Node Hierarchy",
+          "q": "Is every node an element?",
+          "a": "No. Everything in the DOM is a node, but only HTML tags are element nodes. Text and comments are nodes too."
+        },
+        {
+          "id": "dom3",
+          "section": "2 Visualizing the Tree",
+          "q": "What are the five DOM node types?",
+          "a": "Document: the root of the tree (`document`).\nElement: an HTML tag like `<div>`.\nText: the text inside an element.\nAttribute: an element's attributes, like `class=\"container\"`.\nComment: an HTML comment."
+        },
+        {
+          "id": "dom4",
+          "section": "2 Visualizing the Tree",
+          "q": "In this HTML, what are the children of `div#parent` and of `p.text`?",
+          "a": "`div#parent`: a comment node and `p.text`.\n`p.text`: the text node \"Hello \" and a `span`, whose child is the text node \"World\".",
+          "code": "<div id=\"parent\">\n  <!-- A comment -->\n  <p class=\"text\">Hello <span>World</span></p>\n</div>"
+        },
+        {
+          "id": "dom5",
+          "section": "3 Selection Methods Comparison",
+          "q": "What does each selection method return?",
+          "a": "`getElementById()`: one element.\n`getElementsByClassName()`: a live `HTMLCollection`.\n`getElementsByTagName()`: a live `HTMLCollection`.\n`querySelector()`: the FIRST element matching a CSS selector.\n`querySelectorAll()`: a static `NodeList` of all matches."
+        },
+        {
+          "id": "dom6",
+          "section": "3 Selection Methods Comparison",
+          "q": "Rank the selection methods by speed.",
+          "a": "Fastest: `getElementById()`.\nVery fast: `getElementsByClassName()` and `getElementsByTagName()`.\nSlower: `querySelector()` and `querySelectorAll()`."
+        },
+        {
+          "id": "dom7",
+          "section": "3 Selection Methods Comparison",
+          "q": "What does this print?",
+          "a": "\"First description\". The collection is indexed like an array.",
+          "code": "const descriptions = document.getElementsByClassName('description');\nconsole.log(descriptions[0].textContent);"
+        },
+        {
+          "id": "dom8",
+          "section": "3 Live vs. Static Collections",
+          "q": "Live vs static collections: what happens when the page changes?",
+          "a": "Live (`HTMLCollection`): updates automatically, so a newly added `.item` shows up in it.\nStatic (`NodeList` from `querySelectorAll`): a snapshot that stays the same."
+        },
+        {
+          "id": "dom9",
+          "section": "3 Live vs. Static Collections",
+          "q": "`HTMLCollection` vs `NodeList`?",
+          "a": "`HTMLCollection`: element nodes only, and always live.\n`NodeList`: can hold any node type (text, comments), and is usually static. The exception is the one from `childNodes`, which is live."
+        },
+        {
+          "id": "dom10",
+          "section": "4 Core Manipulation Tasks",
+          "q": "What are the three ways to change an element's content?",
+          "a": "`textContent`: raw text, ignores HTML tags. Safe.\n`innerText`: like `textContent` but respects CSS (won't show hidden text). Safe.\n`innerHTML`: parses the string as HTML and can create elements. Unsafe (XSS risk)."
+        },
+        {
+          "id": "dom11",
+          "section": "4 Core Manipulation Tasks",
+          "q": "Why is `innerHTML` dangerous with user data?",
+          "a": "XSS: a malicious user could inject `<script>` tags that run in other users' browsers. Never use it with user data like usernames or comments; prefer `textContent`."
+        },
+        {
+          "id": "dom12",
+          "section": "4 Core Manipulation Tasks",
+          "q": "How do you read and set an attribute?",
+          "a": "`element.getAttribute('name')` and `element.setAttribute('name', 'value')`."
+        },
+        {
+          "id": "dom13",
+          "section": "4 Core Manipulation Tasks",
+          "q": "How should you add, remove, or toggle a class?",
+          "a": "`element.classList.add('name')`, `.remove('name')`, and `.toggle('name')`. This is preferred over overwriting `className`."
+        },
+        {
+          "id": "dom14",
+          "section": "4 Core Manipulation Tasks",
+          "q": "How do you set an inline style?",
+          "a": "`element.style.propertyName = 'value'`, with the CSS property in camelCase, like `element.style.backgroundColor = 'red'`."
+        },
+        {
+          "id": "dom15",
+          "section": "4 Core Manipulation Tasks",
+          "q": "What are the four steps to add or remove an element?",
+          "a": "1. Create: `const newDiv = document.createElement('div');`\n2. Configure: `newDiv.textContent = 'I am new!';`\n3. Inject: `parentElement.appendChild(newDiv);` (end) or `parentElement.prepend(newDiv);` (start)\n4. Remove: `element.remove();`"
+        },
+        {
+          "id": "dom16",
+          "section": "5 Traversing the DOM",
+          "q": "What is traversing the DOM?",
+          "a": "Moving from one node to another by their relationship in the tree: parent, child, or sibling."
+        },
+        {
+          "id": "dom17",
+          "section": "5 Traversal Directions",
+          "q": "How do you move UP the DOM tree?",
+          "a": "`parentElement`: the immediate parent.\n`closest(selector)`: the nearest ancestor matching the selector."
+        },
+        {
+          "id": "dom18",
+          "section": "5 Traversal Directions",
+          "q": "How do you move DOWN the DOM tree?",
+          "a": "`children`: a live `HTMLCollection` of child elements.\n`firstElementChild` / `lastElementChild`: the first or last child element."
+        },
+        {
+          "id": "dom19",
+          "section": "5 Traversal Directions",
+          "q": "How do you move SIDEWAYS in the DOM tree?",
+          "a": "`nextElementSibling` and `previousElementSibling`: the next or previous element at the same level."
+        },
+        {
+          "id": "dom20",
+          "section": "5 Traversal Directions",
+          "q": "Why prefer `children` over `childNodes`, and `nextElementSibling` over `nextSibling`?",
+          "a": "The non-\"Element\" versions include text nodes, like the whitespace and line breaks between tags. That often causes bugs when you only want actual HTML elements."
+        },
+        {
+          "id": "dom21",
+          "section": "6 Events and Listeners",
+          "q": "What are events and event listeners?",
+          "a": "Events are signals that something happened in the browser (a click, a keypress, a scroll). Event listeners are functions that run in response."
+        },
+        {
+          "id": "dom22",
+          "section": "6 The addEventListener Pattern",
+          "q": "What is the modern way to handle an event? Show the syntax.",
+          "a": "`addEventListener(event, function, options)`.",
+          "code": "const btn = document.querySelector('#myButton');\nbtn.addEventListener('click', handleClick);"
+        },
+        {
+          "id": "dom23",
+          "section": "6 Common Event Types",
+          "q": "Name common mouse, keyboard, form, and window events.",
+          "a": "Mouse: `click`, `dblclick`, `mouseenter`, `mouseleave`, `mousemove`.\nKeyboard: `keydown`, `keyup`, `keypress`.\nForm: `submit`, `change`, `input`, `focus`, `blur`.\nWindow: `load`, `resize`, `scroll`.",
+          "disclaimer": "`keypress` is deprecated. Use `keydown` (or `keyup`) instead."
+        },
+        {
+          "id": "dom24",
+          "section": "6 The Event Object (e)",
+          "q": "What's in the event object passed to a handler?",
+          "a": "`e.target`: the element that triggered the event.\n`e.currentTarget`: the element the listener is attached to.\n`e.type`: the event name, like 'click'.\n`e.key`: for keyboard events, the key pressed."
+        },
+        {
+          "id": "dom25",
+          "section": "6 The Event Object (e)",
+          "q": "`e.target` vs `e.currentTarget`?",
+          "a": "`target`: the element that actually triggered the event (what was clicked).\n`currentTarget`: the element the listener is attached to. They differ when the event bubbled up from a child."
+        },
+        {
+          "id": "dom26",
+          "section": "7 The Two Phases",
+          "q": "What are the three phases an event travels through?",
+          "a": "1. Capturing (trickle down): from `window` down through the ancestors to the target.\n2. Target: the event reaches the target element.\n3. Bubbling (bubble up): from the target back up through the ancestors to `window`."
+        },
+        {
+          "id": "dom27",
+          "section": "7 The Two Phases",
+          "q": "By default, which phase does `addEventListener` fire in?",
+          "a": "The bubbling phase."
+        },
+        {
+          "id": "dom28",
+          "section": "7 Event Delegation: A Powerful Pattern",
+          "q": "What is event delegation, and why does it work?",
+          "a": "Adding ONE listener to a common parent instead of one to every child. It works because events bubble up, so the parent catches events from its children."
+        },
+        {
+          "id": "dom29",
+          "section": "7 Event Delegation: A Powerful Pattern",
+          "q": "Write a delegated click handler for a list's `<li>` items.",
+          "a": "Listen on the list and check what was actually clicked.",
+          "code": "const list = document.querySelector('#itemList');\nlist.addEventListener('click', (e) => {\n  if (e.target.tagName === 'LI') {\n    console.log('You clicked item:', e.target.textContent);\n  }\n});"
+        },
+        {
+          "id": "dom30",
+          "section": "7 Event Delegation: A Powerful Pattern",
+          "q": "What are the two benefits of event delegation?",
+          "a": "Memory efficiency: fewer listeners in memory.\nDynamic elements: it automatically covers items added after the listener was set."
+        },
+        {
+          "id": "dom31",
+          "section": "7 Stopping the Flow",
+          "q": "`e.stopPropagation()` vs `e.preventDefault()`?",
+          "a": "`stopPropagation()`: stops the event moving further up (or down) the tree.\n`preventDefault()`: stops the browser's default behavior, like a link navigating or a form submitting."
+        }
+      ]
+    }
+  ]
+}

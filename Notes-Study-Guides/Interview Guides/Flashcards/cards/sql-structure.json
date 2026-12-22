@@ -1,0 +1,210 @@
+{
+  "decks": [
+    {
+      "id": "ss",
+      "name": "SQL Structure",
+      "color": "#1f8a70",
+      "week": 1,
+      "tags": [
+        "required"
+      ],
+      "cards": [
+        {
+          "id": "ss0",
+          "section": "1 High-Level Overview: Data Modeling & ERD",
+          "q": "What is data modeling?",
+          "a": "Designing the database before writing SQL: defining the data requirements, the relationships between data, and the constraints on it."
+        },
+        {
+          "id": "ss1",
+          "section": "1 High-Level Overview: Data Modeling & ERD",
+          "q": "What is an ERD?",
+          "a": "Entity-Relationship Diagram: a visual map of the database structure, used to plan a system before building it."
+        },
+        {
+          "id": "ss2",
+          "section": "1 Core ERD Components",
+          "q": "What are the three ERD components, and what does each become in SQL?",
+          "a": "Entity (a real-world thing, like Customer): becomes a table.\nAttribute (a characteristic, like Customer Name): becomes a column.\nRelationship (how entities interact, like Customer places Order): becomes a foreign key."
+        },
+        {
+          "id": "ss6",
+          "section": "1 ERD Visual Example: E-Commerce Relationship",
+          "q": "In the e-commerce ERD, why does `ORDER_ITEM` exist?",
+          "a": "It's the junction table between orders and products (a many-to-many). Its key is `order_id` + `product_id`, both foreign keys, plus a `quantity`."
+        },
+        {
+          "id": "ss3",
+          "section": "1 Visualizing Relationships (Multiplicity)",
+          "q": "What is multiplicity (cardinality)?",
+          "a": "How many instances of one entity can relate to instances of another."
+        },
+        {
+          "id": "ss4",
+          "section": "1 Visualizing Relationships (Multiplicity)",
+          "q": "What are the three kinds of multiplicity? Give an example of each.",
+          "a": "One-to-One (1:1): User and User Profile.\nOne-to-Many (1:N): Customer and Orders.\nMany-to-Many (M:N): Students and Courses."
+        },
+        {
+          "id": "ss5",
+          "section": "1 Visualizing Relationships (Multiplicity)",
+          "q": "How do you implement a many-to-many relationship in a relational database?",
+          "a": "You can't directly. Create a junction table (also called an associative table) that holds the foreign keys of both entities."
+        },
+        {
+          "id": "ss7",
+          "section": "2 The Schema",
+          "q": "What is a schema?",
+          "a": "The logical container for the whole database structure: its tables, views, and constraints. In big systems, schemas group things and set security boundaries (like a `sales` schema vs an `inventory` schema)."
+        },
+        {
+          "id": "ss8",
+          "section": "2 Table Structure",
+          "q": "What is a table, and what are its columns and rows?",
+          "a": "The basic unit of storage.\nColumns (fields): the vertical parts that define a category of data, like `email`.\nRows (records): the horizontal parts, each one a single instance, like one user."
+        },
+        {
+          "id": "ss9",
+          "section": "3 The Rules of Organization: Normalization & Multiplicity",
+          "q": "What is normalization?",
+          "a": "Organizing data to reduce redundancy and improve data integrity, so every piece of data is stored in exactly one place."
+        },
+        {
+          "id": "ss10",
+          "section": "3 The Rules of Organization: Normalization & Multiplicity",
+          "q": "What is an update anomaly?",
+          "a": "When the same value is stored in several places and you change only one, leaving old values behind. Normalization prevents it."
+        },
+        {
+          "id": "ss11",
+          "section": "3 The Goal of Normalization",
+          "q": "What are the two goals of normalization?",
+          "a": "1. Eliminate redundant data (don't store a customer's address in multiple tables).\n2. Store data logically (a product's price belongs in `Products`, not `Orders`)."
+        },
+        {
+          "id": "ss12",
+          "section": "3 Normal Forms (The Progression)",
+          "q": "What does First Normal Form (1NF) require?",
+          "a": "Atomicity: every cell holds a single, indivisible value, and there are no duplicate columns."
+        },
+        {
+          "id": "ss13",
+          "section": "3 Normal Forms (The Progression)",
+          "q": "What does Second Normal Form (2NF) require?",
+          "a": "It meets 1NF, and every non-key column depends on the ENTIRE primary key (no partial dependencies). This is full functional dependency."
+        },
+        {
+          "id": "ss14",
+          "section": "3 Normal Forms (The Progression)",
+          "q": "What does Third Normal Form (3NF) require?",
+          "a": "It meets 2NF, and no non-key column depends on another non-key column (no transitive dependencies)."
+        },
+        {
+          "id": "ss15",
+          "section": "3 Normal Forms (The Progression)",
+          "q": "Which normal form do most business apps aim for?",
+          "a": "3NF. Higher forms like BCNF exist but usually add complexity typical apps don't need."
+        },
+        {
+          "id": "ss16",
+          "section": "4 The Building Blocks: SQL Data Types",
+          "q": "What three things does a column's data type tell the database?",
+          "a": "How much storage to set aside, what operations are allowed (you can't multiply a string), and how to sort it."
+        },
+        {
+          "id": "ss17",
+          "section": "4 Common SQL Data Types",
+          "q": "What are `INT`, `DECIMAL(p,s)`, and `FLOAT` for?",
+          "a": "`INT`: whole numbers (`42`).\n`DECIMAL(p,s)`: precise fixed-point numbers, used for money (`19.99`).\n`FLOAT`: approximate floating-point numbers (`3.14159`)."
+        },
+        {
+          "id": "ss18",
+          "section": "4 Common SQL Data Types",
+          "q": "Which numeric type should you use for money, and why?",
+          "a": "`DECIMAL(p,s)`, because it's precise. `FLOAT` is approximate."
+        },
+        {
+          "id": "ss19",
+          "section": "4 Common SQL Data Types",
+          "q": "What's the difference between `VARCHAR(n)` and `TEXT`?",
+          "a": "`VARCHAR(n)`: variable-length text up to `n` characters.\n`TEXT`: long-form text, like paragraphs."
+        },
+        {
+          "id": "ss20",
+          "section": "4 Common SQL Data Types",
+          "q": "What are `DATE`, `TIMESTAMP`, and `BOOLEAN` for?",
+          "a": "`DATE`: a calendar date, YYYY-MM-DD.\n`TIMESTAMP`: a precise moment in time.\n`BOOLEAN`: `TRUE` or `FALSE`.",
+          "disclaimer": "The study guide says `TIMESTAMP` includes a timezone. In standard SQL that's `TIMESTAMP WITH TIME ZONE`; plain `TIMESTAMP` usually doesn't."
+        },
+        {
+          "id": "ss21",
+          "section": "5 The Connectors: Keys",
+          "q": "What are keys for?",
+          "a": "Identifying rows and linking tables together."
+        },
+        {
+          "id": "ss22",
+          "section": "5 Primary Key (PK)",
+          "q": "What two rules must a primary key follow?",
+          "a": "1. Unique: no two rows share it.\n2. Not NULL: every row must have one."
+        },
+        {
+          "id": "ss23",
+          "section": "5 Composite Key",
+          "q": "What is a composite key? Show one.",
+          "a": "A primary key made of two or more columns, used when no single column is unique but the combination is.",
+          "code": "CREATE TABLE order_items (\n    order_id INT,\n    product_id INT,\n    quantity INT,\n    PRIMARY KEY (order_id, product_id)\n);"
+        },
+        {
+          "id": "ss24",
+          "section": "5 Unique Key",
+          "q": "What is a unique key?",
+          "a": "A constraint that makes every value in a column different."
+        },
+        {
+          "id": "ss25",
+          "section": "5 Unique Key",
+          "q": "Primary key vs unique key: purpose, NULLs, and how many per table?",
+          "a": "Primary key: the official row identifier. Never NULL. Only one per table.\nUnique key: an extra rule to stop duplicates. Allows NULL (in most SQL dialects). You can have several."
+        },
+        {
+          "id": "ss26",
+          "section": "5 Foreign Key (FK)",
+          "q": "What is a foreign key?",
+          "a": "A column that links two tables by pointing to the primary key of another table. It enforces referential integrity."
+        },
+        {
+          "id": "ss27",
+          "section": "5 Foreign Key (FK)",
+          "q": "What is referential integrity?",
+          "a": "The guarantee that a child table can't have a record pointing to a parent record that doesn't exist."
+        },
+        {
+          "id": "ss28",
+          "section": "5 Foreign Key (FK)",
+          "q": "Write a table with a foreign key to `customers`.",
+          "a": "Name the constraint, then `FOREIGN KEY (column) REFERENCES other_table(column)`.",
+          "code": "CREATE TABLE orders (\n    order_id INT PRIMARY KEY,\n    customer_id INT,\n    order_date DATE,\n    CONSTRAINT fk_customer\n        FOREIGN KEY (customer_id)\n        REFERENCES customers(customer_id)\n);"
+        },
+        {
+          "id": "ss29",
+          "section": "5.3 Advanced: Surrogate vs. Natural Keys",
+          "q": "What is a natural key? Pros and cons?",
+          "a": "A key made from real-world data that already exists (SSN, email).\nPros: real-world meaning, no extra column.\nCons: it can change (someone changes their email), and it can be long or complex."
+        },
+        {
+          "id": "ss30",
+          "section": "5.3 Advanced: Surrogate vs. Natural Keys",
+          "q": "What is a surrogate key? Pros and cons?",
+          "a": "An artificial, system-generated value (auto-incrementing `INT` or a `UUID`).\nPros: never changes, small and fast to index, separate from business logic.\nCons: an extra column with no real-world meaning."
+        },
+        {
+          "id": "ss31",
+          "section": "5.3 Advanced: Surrogate vs. Natural Keys",
+          "q": "Which kind of primary key is the industry standard, and why?",
+          "a": "Surrogate keys (`BIGINT` auto-increment or `UUID`). They're guaranteed not to change, so relationships don't break when, say, a user changes their email."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "decks": [
+    {
+      "id": "oop",
+      "name": "OOP",
+      "color": "#2c3e50",
+      "week": 1,
+      "tags": [
+        "required"
+      ],
+      "cards": [
+        {
+          "id": "oop0",
+          "section": "1 High-Level Overview",
+          "q": "What is Object-Oriented Programming?",
+          "a": "A programming paradigm built around objects, which hold data (fields) and code (methods). You design a system of interacting entities instead of one long list of instructions (procedural programming)."
+        },
+        {
+          "id": "oop1",
+          "section": "2 The OOP Ecosystem: How the Pillars Interact",
+          "q": "What are the four pillars of OOP?",
+          "a": "Encapsulation, Inheritance, Abstraction, Polymorphism."
+        },
+        {
+          "id": "oop2",
+          "section": "2 The OOP Ecosystem: How the Pillars Interact",
+          "q": "What is the primary role of each OOP pillar?",
+          "a": "Encapsulation: data integrity.\nAbstraction: interface (the contract).\nInheritance: hierarchy.\nPolymorphism: flexibility."
+        },
+        {
+          "id": "oop3",
+          "section": "2 The OOP Ecosystem: How the Pillars Interact",
+          "q": "How do the four pillars relate to each other?",
+          "a": "Encapsulation is the shell protecting the data the others use.\nAbstraction defines the \"what\" (the contract) that inheritance and polymorphism implement.\nInheritance uses abstraction to build specialized versions of general ideas.\nPolymorphism uses inheritance and interfaces so different objects can be treated as one general type."
+        },
+        {
+          "id": "oop4",
+          "section": "2 The OOP Ecosystem: How the Pillars Interact",
+          "q": "What's the house analogy for the four pillars?",
+          "a": "Abstraction provides the blueprint, Encapsulation builds the walls, Inheritance lets you build different models of the house, and Polymorphism lets you control any house with a universal remote."
+        },
+        {
+          "id": "oop5",
+          "section": "3.1 Encapsulation (Data Protection)",
+          "q": "What is encapsulation?",
+          "a": "Bundling data (fields) and methods into one unit (a class) and restricting direct access to some of its parts."
+        },
+        {
+          "id": "oop6",
+          "section": "3.1 Encapsulation (Data Protection)",
+          "q": "How is encapsulation usually implemented?",
+          "a": "1. Make the fields `private`.\n2. Provide public getter and setter methods that control how the data is read or changed."
+        },
+        {
+          "id": "oop7",
+          "section": "3.1 Encapsulation (Data Protection)",
+          "q": "Why use encapsulation?",
+          "a": "It prevents corrupt data (like setting `age` to -5), and lets you change the inside of a class without breaking code that uses it."
+        },
+        {
+          "id": "oop8",
+          "section": "3.1 Encapsulation (Data Protection)",
+          "q": "Show encapsulation with a bank account.",
+          "a": "`balance` is private, and `deposit` refuses bad amounts:",
+          "code": "public class BankAccount {\n    private double balance;\n\n    public void deposit(double amount) {\n        if (amount > 0) {\n            balance += amount;\n        }\n    }\n\n    public double getBalance() {\n        return balance;\n    }\n}"
+        },
+        {
+          "id": "oop9",
+          "section": "3.2 Inheritance (The \"Is-A\" Relationship)",
+          "q": "What is inheritance?",
+          "a": "A new class (subclass/child) takes on the properties and methods of an existing class (superclass/parent)."
+        },
+        {
+          "id": "oop10",
+          "section": "3.2 Inheritance (The \"Is-A\" Relationship)",
+          "q": "Which keyword creates inheritance, and what's the main benefit?",
+          "a": "`extends`. The benefit is code reuse: you don't rewrite shared logic for every new type."
+        },
+        {
+          "id": "oop11",
+          "section": "3.2 Inheritance (The \"Is-A\" Relationship)",
+          "q": "What relationship does inheritance model? Give the example.",
+          "a": "\"Is-a\". A `Dog` is an `Animal`: it inherits `eat()` and adds its own `bark()`.",
+          "code": "class Animal {\n    void eat() { System.out.println(\"Eating...\"); }\n}\n\nclass Dog extends Animal {\n    void bark() { System.out.println(\"Barking!\"); }\n}\n\nDog myDog = new Dog();\nmyDog.eat();  // inherited\nmyDog.bark(); // Dog's own"
+        },
+        {
+          "id": "oop12",
+          "section": "3.3 Abstraction (Complexity Hiding)",
+          "q": "What is abstraction in OOP?",
+          "a": "Focusing on an object's essential qualities instead of its implementation details. You define a contract (what it can do) without saying how."
+        },
+        {
+          "id": "oop13",
+          "section": "3.3 Abstraction (Complexity Hiding)",
+          "q": "How is abstraction achieved in Java, and what's the goal?",
+          "a": "With abstract classes and interfaces. The goal is to reduce complexity so you can think about high-level interactions."
+        },
+        {
+          "id": "oop14",
+          "section": "3.3 Abstraction (Complexity Hiding)",
+          "q": "Show abstraction with the remote control example.",
+          "a": "The interface is the contract; each remote decides how:",
+          "code": "interface RemoteControl {\n    void pressPowerButton();\n}\n\nclass TVRemote implements RemoteControl {\n    @Override\n    public void pressPowerButton() {\n        System.out.println(\"TV: Powering on/off...\");\n    }\n}"
+        },
+        {
+          "id": "oop15",
+          "section": "3.4 Polymorphism (Many Forms)",
+          "q": "What is polymorphism?",
+          "a": "\"Many forms\": a parent-type reference can point to a child object, and Java automatically runs the child's specialized behavior at runtime."
+        },
+        {
+          "id": "oop16",
+          "section": "3.4 Polymorphism (Many Forms)",
+          "q": "Show polymorphism with the remote control example.",
+          "a": "Same reference type, different objects, different behavior:",
+          "code": "RemoteControl myRemote = new TVRemote();\nmyRemote.pressPowerButton(); // TV version\n\nmyRemote = new ACRemote();\nmyRemote.pressPowerButton(); // AC version"
+        },
+        {
+          "id": "oop17",
+          "section": "4 Overloading vs. Overriding",
+          "q": "What is method overloading?",
+          "a": "Several methods in the SAME class with the same name but different parameters. Like `print(int)` and `print(String)`."
+        },
+        {
+          "id": "oop18",
+          "section": "4 Overloading vs. Overriding",
+          "q": "What is method overriding?",
+          "a": "A subclass method with the same name and parameters as a method in its superclass, giving it more specific behavior."
+        },
+        {
+          "id": "oop19",
+          "section": "4 Overloading vs. Overriding",
+          "q": "Overloading vs overriding: where does each happen?",
+          "a": "Overloading: within a single class.\nOverriding: between a parent and child class."
+        },
+        {
+          "id": "oop20",
+          "section": "4 Overloading vs. Overriding",
+          "q": "Overloading vs overriding: what must the method signature do?",
+          "a": "Overloading: the parameters MUST change.\nOverriding: the signature (name and parameter list) must stay the same, the return type must be compatible, and visibility can't be reduced."
+        },
+        {
+          "id": "oop21",
+          "section": "4 Overloading vs. Overriding",
+          "q": "Overloading vs overriding: when is each one bound?",
+          "a": "Overloading: compile time (static binding).\nOverriding: runtime (dynamic binding)."
+        },
+        {
+          "id": "oop22",
+          "section": "4 Overloading vs. Overriding",
+          "q": "What's the one-word idea behind overloading vs overriding?",
+          "a": "Overloading is about variety (one name, many uses). Overriding is about specialization (making an inherited action more specific)."
+        },
+        {
+          "id": "oop23",
+          "section": "4 Overloading vs. Overriding",
+          "q": "Show overloading and overriding in one example.",
+          "a": "Two `add` methods with different parameter types in one class (overloading), and a subclass that redefines `add(int, int)` with `@Override` (overriding).",
+          "code": "class Calculator {\n    // overloading: same name, different parameters\n    int add(int a, int b) { return a + b; }\n    double add(double a, double b) { return a + b; }\n}\n\nclass SpecialCalculator extends Calculator {\n    // overriding: same name and parameters, new behavior\n    @Override\n    int add(int a, int b) { return (a + b) * 2; }\n}"
+        },
+        {
+          "id": "oop24",
+          "section": "5 The Object Class",
+          "q": "What is the `Object` class?",
+          "a": "`java.lang.Object` is the root of the whole class hierarchy. Every class, yours and Java's, automatically inherits from it."
+        },
+        {
+          "id": "oop25",
+          "section": "5 The Object Class",
+          "q": "Which four methods does every class inherit from `Object`?",
+          "a": "`toString()`: a string version of the object (often overridden).\n`equals(Object obj)`: compares two objects for equality.\n`hashCode()`: an integer hash used by `HashMap` and `HashSet`.\n`getClass()`: the object's runtime class."
+        },
+        {
+          "id": "oop26",
+          "section": "5 The Object Class",
+          "q": "Can two different objects have the same hash code?",
+          "a": "Yes. Different objects may produce the same hash code. (The contract only goes one way: equal objects must have equal hash codes.)"
+        }
+      ]
+    }
+  ]
+}

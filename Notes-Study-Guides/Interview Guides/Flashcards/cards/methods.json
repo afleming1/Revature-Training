@@ -1,0 +1,106 @@
+{
+  "decks": [
+    {
+      "id": "me",
+      "name": "Methods",
+      "color": "#8e44ad",
+      "week": 1,
+      "tags": [
+        "required"
+      ],
+      "cards": [
+        {
+          "id": "me0",
+          "section": "1 High-Level Overview",
+          "q": "What is a method?",
+          "a": "A block of code that only runs when it's called. Methods are the building blocks of an object's behavior in Java."
+        },
+        {
+          "id": "me1",
+          "section": "1 High-Level Overview",
+          "q": "What two benefits do methods give you?",
+          "a": "Abstraction: hiding complex logic behind a simple name.\nReusability: writing code once and calling it many times."
+        },
+        {
+          "id": "me2",
+          "section": "2.1 Method Declaration and Syntax",
+          "q": "What's the anatomy of a method declaration?",
+          "a": "`[Modifier] [Return Type] [Method Name] ([Parameters]) { body }`",
+          "code": "public int addNumbers(int a, int b) {\n    return a + b;\n}"
+        },
+        {
+          "id": "me3",
+          "section": "2.1 Method Declaration and Syntax",
+          "q": "What are method parameters?",
+          "a": "The variables listed in the method declaration: the method's inputs. In `addNumbers(int a, int b)`, they're `a` and `b`."
+        },
+        {
+          "id": "me4",
+          "section": "2.1 Method Declaration and Syntax",
+          "q": "What is a return type, and what do you use when there's nothing to return?",
+          "a": "The type of value the method sends back to the caller. Use `void` if it returns nothing."
+        },
+        {
+          "id": "me5",
+          "section": "2.1 Method Declaration and Syntax",
+          "q": "What is method invocation?",
+          "a": "Calling (running) a method, like `int sum = addNumbers(5, 10);`"
+        },
+        {
+          "id": "me6",
+          "section": "2.2 Method Scope and Visibility",
+          "q": "What is method scope?",
+          "a": "Variables declared inside a method are local to it. They exist while the method runs and are gone once it returns."
+        },
+        {
+          "id": "me7",
+          "section": "2.2 Method Scope and Visibility",
+          "q": "What controls method visibility?",
+          "a": "Access modifiers like `public` and `private`. They decide which other classes can see and call the method."
+        },
+        {
+          "id": "me8",
+          "section": "3.1 The Equality Problem: Solving the == vs. .equals() Dilemma",
+          "q": "What does `==` check when comparing objects?",
+          "a": "Identity: whether both references point to the SAME object instance in memory."
+        },
+        {
+          "id": "me9",
+          "section": "3.1 The Equality Problem: Solving the == vs. .equals() Dilemma",
+          "q": "What does `.equals()` check?",
+          "a": "Equality of content: it runs a method with comparison logic to see if the objects hold the same data."
+        },
+        {
+          "id": "me10",
+          "section": "3.1 The Equality Problem: Solving the == vs. .equals() Dilemma",
+          "q": "When should you use `==` vs `.equals()`?",
+          "a": "`==`: comparing primitives (`int`, `boolean`) or checking for `null`.\n`.equals()`: comparing objects like `String`, `Date`, or your own classes."
+        },
+        {
+          "id": "me11",
+          "section": "3.1 The Equality Problem: Solving the == vs. .equals() Dilemma",
+          "q": "`String s1 = new String(\"Java\"); String s2 = new String(\"Java\");` What do `s1 == s2` and `s1.equals(s2)` return?",
+          "a": "`s1 == s2` is `false`: they're two different objects in memory.\n`s1.equals(s2)` is `true`: the content is the same."
+        },
+        {
+          "id": "me12",
+          "section": "3.2 The equals() and hashCode() Contract",
+          "q": "What does `hashCode()` return, and what uses it?",
+          "a": "An integer \"fingerprint\" of the object, used by hash-based collections like `HashMap` and `HashSet`."
+        },
+        {
+          "id": "me13",
+          "section": "3.2 The equals() and hashCode() Contract",
+          "q": "What is the `equals()` and `hashCode()` contract?",
+          "a": "If `objA.equals(objB)` is `true`, then `objA.hashCode()` and `objB.hashCode()` MUST return the same integer."
+        },
+        {
+          "id": "me14",
+          "section": "3.2 The equals() and hashCode() Contract",
+          "q": "What happens if you override `equals()` but break the `hashCode()` contract?",
+          "a": "Equality checks can fail when the object is used in a `HashMap` or `HashSet`, because those look things up by hash code first."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,343 @@
+{
+  "decks": [
+    {
+      "id": "jb",
+      "name": "Java Basics",
+      "color": "#d35400",
+      "week": 1,
+      "tags": [
+        "required"
+      ],
+      "cards": [
+        {
+          "id": "jb0",
+          "section": "1 High-Level Overview",
+          "q": "What does it mean that Java is statically typed?",
+          "a": "Every variable must have a declared type before you can use it. That lets the compiler catch type errors before the program ever runs."
+        },
+        {
+          "id": "jb1",
+          "section": "2.1 Primitive vs. Reference Types",
+          "q": "What's the difference between primitive and reference types?",
+          "a": "Primitive: basic built-in types (`int`, `double`, `boolean`, `char`). Stored directly on the Stack. Can't be `null`.\nReference: objects made from classes (`String`, arrays, `Scanner`, your own classes). The reference sits on the Stack; the object lives on the Heap. Can be `null`.",
+          "note": "Strictly, primitives sit on the Stack when they're local variables. A primitive field inside an object lives on the Heap with that object."
+        },
+        {
+          "id": "jb2",
+          "section": "2.1 Primitive vs. Reference Types",
+          "q": "Where does a reference type's data live in memory?",
+          "a": "The reference (the address) is on the Stack, and it points to the actual object on the Heap."
+        },
+        {
+          "id": "jb3",
+          "section": "2.2 Primitive Data Types",
+          "q": "How many primitive types does Java have? Name them.",
+          "a": "Eight:\nInteger: `byte`, `short`, `int`, `long`\nFloating point: `float`, `double`\nCharacter: `char`\nLogical: `boolean`"
+        },
+        {
+          "id": "jb4",
+          "section": "2.2 Primitive Data Types",
+          "q": "What are the four categories of primitive types?",
+          "a": "Integer (whole numbers), floating point (numbers with fractions), character (`char`, one Unicode character, 2 bytes), and logical (`boolean`, true or false)."
+        },
+        {
+          "id": "jb5",
+          "section": "2.2 Primitive Data Types",
+          "q": "How big is a `char`, and what does it hold?",
+          "a": "2 bytes. One Unicode character."
+        },
+        {
+          "id": "jb6",
+          "section": "2.3 Wrapper Classes",
+          "q": "Why do wrapper classes exist?",
+          "a": "Primitives aren't objects, so they can't go where an object is required (like Collections and Generics). Wrapper classes wrap a primitive in an object."
+        },
+        {
+          "id": "jb7",
+          "section": "2.3 Wrapper Classes",
+          "q": "Name the wrapper classes for `int`, `double`, `char`, and `boolean`.",
+          "a": "`int`: `Integer`\n`double`: `Double`\n`char`: `Character`\n`boolean`: `Boolean`"
+        },
+        {
+          "id": "jb8",
+          "section": "2.3 Wrapper Classes",
+          "q": "What is autoboxing?",
+          "a": "The compiler automatically converting between a primitive and its wrapper class, like `int` to `Integer` and back."
+        },
+        {
+          "id": "jb9",
+          "section": "3.1 Casting (Type Conversion)",
+          "q": "What is casting?",
+          "a": "Converting a value from one data type to another."
+        },
+        {
+          "id": "jb10",
+          "section": "3.1 Casting (Type Conversion)",
+          "q": "What is widening casting? Give the order.",
+          "a": "Going from a smaller type to a larger one. It's automatic (implicit) and loses no data.\n`byte` to `short` to `int` to `long` to `float` to `double`",
+          "code": "int myInt = 9;\ndouble myDouble = myInt; // 9.0"
+        },
+        {
+          "id": "jb11",
+          "section": "3.1 Casting (Type Conversion)",
+          "q": "What is narrowing casting?",
+          "a": "Going from a larger type to a smaller one. You must do it manually (explicit), and you can lose data.",
+          "code": "double myDouble = 9.78d;\nint myInt = (int) myDouble; // 9, the decimal is lost"
+        },
+        {
+          "id": "jb12",
+          "section": "3.2 Variables and Memory: Value vs. Reference",
+          "q": "What happens when you assign one primitive variable to another and then change it?",
+          "a": "The value is copied. Changing one doesn't affect the other.",
+          "code": "int a = 10;\nint b = a;  // b gets a copy\nb = 20;\nSystem.out.println(a); // 10"
+        },
+        {
+          "id": "jb13",
+          "section": "3.2 Variables and Memory: Value vs. Reference",
+          "q": "What happens when you assign one reference variable to another and then change the object?",
+          "a": "Both variables point to the SAME object, so a change through one shows up through the other.",
+          "code": "int[] arr1 = {1, 2, 3};\nint[] arr2 = arr1;\narr2[0] = 99;\nSystem.out.println(arr1[0]); // 99"
+        },
+        {
+          "id": "jb14",
+          "section": "3.2 Variables and Memory: Value vs. Reference",
+          "q": "What is \"the reference trap\"?",
+          "a": "When two reference variables point to the same object, changing the object through one is visible through the other. Easy to cause bugs if you think you have a copy."
+        },
+        {
+          "id": "jb15",
+          "section": "4.1 String Basics",
+          "q": "What does it mean that Strings are immutable?",
+          "a": "Once a `String` is created, its content can't change. Anything that looks like a change (like `.toUpperCase()`) creates a brand-new `String` object."
+        },
+        {
+          "id": "jb16",
+          "section": "4.2 String Manipulation: StringBuilder vs. StringBuffer",
+          "q": "Why is building a String with `+` in a loop a bad idea?",
+          "a": "Strings are immutable, so every concatenation makes a new object. In a loop that's very inefficient. Use `StringBuilder` instead."
+        },
+        {
+          "id": "jb17",
+          "section": "4.2 String Manipulation: StringBuilder vs. StringBuffer",
+          "q": "Compare `String`, `StringBuilder`, and `StringBuffer`.",
+          "a": "`String`: immutable, thread-safe (because it can't change), slow for frequent changes. Use for constant text.\n`StringBuilder`: mutable, NOT thread-safe, fastest. Use in single-threaded code and loops.\n`StringBuffer`: mutable, thread-safe, slower than StringBuilder. Use when multiple threads share it."
+        },
+        {
+          "id": "jb18",
+          "section": "4.2 String Manipulation: StringBuilder vs. StringBuffer",
+          "q": "Which is fastest: `String`, `StringBuilder`, or `StringBuffer`?",
+          "a": "`StringBuilder`. It's mutable and skips the thread-safety overhead that `StringBuffer` has."
+        },
+        {
+          "id": "jb19",
+          "section": "4.2 String Manipulation: StringBuilder vs. StringBuffer",
+          "q": "Show how to build a String with `StringBuilder`.",
+          "a": "Create it, call `append()` for each piece, then `toString()` at the end.",
+          "code": "StringBuilder sb = new StringBuilder(\"Hello\");\nsb.append(\" World\");\nsb.append(\"!\");\nString result = sb.toString(); // \"Hello World!\""
+        },
+        {
+          "id": "jb20",
+          "section": "5 Control Flow: Logic & Decision Making",
+          "q": "What is control flow?",
+          "a": "The order in which statements, instructions, or method calls are executed."
+        },
+        {
+          "id": "jb21",
+          "section": "5.1 Mathematical & Comparison Operators",
+          "q": "What are Java's five arithmetic operators?",
+          "a": "`+` addition, `-` subtraction, `*` multiplication, `/` division, `%` modulo (remainder)."
+        },
+        {
+          "id": "jb22",
+          "section": "5.1 Mathematical & Comparison Operators",
+          "q": "With `int a = 10, b = 3`, what are `a / b` and `a % b`?",
+          "a": "`a / b` is `3` (integer division drops the decimal).\n`a % b` is `1` (the remainder)."
+        },
+        {
+          "id": "jb23",
+          "section": "5.1 Mathematical & Comparison Operators",
+          "q": "What are the comparison operators in your notes?",
+          "a": "`==` equal to, `!=` not equal to, `>` greater than, `<` less than. Each returns a boolean."
+        },
+        {
+          "id": "jb24",
+          "section": "5.2 Logical Operators",
+          "q": "What do `&&`, `||`, and `!` do?",
+          "a": "`&&` (AND): true only if BOTH sides are true.\n`||` (OR): true if AT LEAST ONE side is true.\n`!` (NOT): flips true to false and false to true."
+        },
+        {
+          "id": "jb25",
+          "section": "5.2 Logical Operators",
+          "q": "What do these print: `(5 > 3 && 2 < 4)`, `(5 > 3 || 2 > 4)`, `!(5 > 3)`?",
+          "a": "`true`, `true`, `false`."
+        },
+        {
+          "id": "jb26",
+          "section": "5.3 Conditional Statements",
+          "q": "Write an if / else if / else that prints Adult, Teenager, or Child.",
+          "a": "Check `age >= 18` first, then `age > 12`, and let `else` catch the rest.",
+          "code": "int age = 18;\nif (age >= 18) {\n    System.out.println(\"Adult\");\n} else if (age > 12) {\n    System.out.println(\"Teenager\");\n} else {\n    System.out.println(\"Child\");\n}"
+        },
+        {
+          "id": "jb27",
+          "section": "5.3 Conditional Statements",
+          "q": "Write a switch statement for days of the week. What does `break` and `default` do?",
+          "a": "`break` stops it from falling through to the next case. `default` runs when no case matches.",
+          "code": "int day = 2;\nswitch (day) {\n    case 1: System.out.println(\"Monday\"); break;\n    case 2: System.out.println(\"Tuesday\"); break;\n    default: System.out.println(\"Invalid day\");\n}"
+        },
+        {
+          "id": "jb28",
+          "section": "6.1 Control Flow Loops",
+          "q": "When do you use a `for` loop?",
+          "a": "When you know exactly how many times to loop. The number of iterations is set up front."
+        },
+        {
+          "id": "jb29",
+          "section": "6.1 Control Flow Loops",
+          "q": "When do you use a `while` loop?",
+          "a": "When you loop until a condition changes and don't know the count ahead of time. It checks the condition BEFORE each run."
+        },
+        {
+          "id": "jb30",
+          "section": "6.1 Control Flow Loops",
+          "q": "When do you use a `do-while` loop?",
+          "a": "When the code must run at least once. It checks the condition AFTER each run."
+        },
+        {
+          "id": "jb31",
+          "section": "6.1 Control Flow Loops",
+          "q": "When do you use an enhanced `for` loop?",
+          "a": "When you want to visit every item in an array or list.",
+          "code": "for (int num : numbers) {\n    System.out.print(num + \" \");\n}"
+        },
+        {
+          "id": "jb32",
+          "section": "6.1 Control Flow Loops",
+          "q": "What's the difference between `while` and `do-while`?",
+          "a": "`while` checks the condition first, so it might run zero times. `do-while` checks after, so it always runs at least once."
+        },
+        {
+          "id": "jb33",
+          "section": "6.2 Arrays",
+          "q": "What is an array?",
+          "a": "A container object that holds a fixed number of values, all of the same type."
+        },
+        {
+          "id": "jb34",
+          "section": "6.2 Arrays",
+          "q": "Can an array change size after it's created?",
+          "a": "No. Arrays are fixed size. There's no automatic growth."
+        },
+        {
+          "id": "jb35",
+          "section": "6.2 Arrays",
+          "q": "What index does the first array element have?",
+          "a": "`0`. Arrays are zero-indexed."
+        },
+        {
+          "id": "jb36",
+          "section": "6.2 Arrays",
+          "q": "Show how to declare, read, and change an array.",
+          "a": "Declare with `{}` values, read and write with `[index]` (starting at 0).",
+          "code": "int[] numbers = {10, 20, 30, 40, 50};\nSystem.out.println(numbers[0]); // 10\nnumbers[1] = 25;"
+        },
+        {
+          "id": "jb37",
+          "section": "6.2 Arrays",
+          "q": "What happens if you access `numbers[5]` in an array of size 5?",
+          "a": "Java throws an `ArrayIndexOutOfBoundsException`. The valid indexes are 0 to 4."
+        },
+        {
+          "id": "jb38",
+          "section": "7.1 Commenting",
+          "q": "What are Java's three comment styles?",
+          "a": "`// comment`: single line, for brief notes.\n`/* comment */`: multi-line, for longer notes or commenting out code.\n`/** comment */`: Javadoc, used to generate API documentation."
+        },
+        {
+          "id": "jb39",
+          "section": "7.2 Packages and Imports",
+          "q": "What is a package?",
+          "a": "A group of related classes, like a folder on your computer. For example `package com.myapp.utils;`"
+        },
+        {
+          "id": "jb40",
+          "section": "7.2 Packages and Imports",
+          "q": "What does an import do?",
+          "a": "Tells the compiler you want to use a class from another package. For example `import java.util.Scanner;`"
+        },
+        {
+          "id": "jb41",
+          "section": "7.2 Packages and Imports",
+          "q": "Which package never needs to be imported, and why?",
+          "a": "`java.lang`. It's available automatically and holds basics like `String` and `System`."
+        },
+        {
+          "id": "jb42",
+          "section": "7.3 Debugging",
+          "q": "What is debugging?",
+          "a": "Finding and fixing defects (bugs) in your code."
+        },
+        {
+          "id": "jb43",
+          "section": "7.3 Debugging",
+          "q": "What are the two debugging approaches in your notes?",
+          "a": "Print debugging: `System.out.println()` to track values. Quick but messy.\nIDE debuggers: set breakpoints in IntelliJ or Eclipse. The professional way."
+        },
+        {
+          "id": "jb44",
+          "section": "7.3 Debugging",
+          "q": "What is a breakpoint?",
+          "a": "A marker that pauses the program at a specific line, so you can inspect its whole state in real time (variables, call stack, memory)."
+        },
+        {
+          "id": "jb45",
+          "section": "8.1 What is an Algorithm?",
+          "q": "What is an algorithm?",
+          "a": "A finite, step-by-step procedure for solving a problem or doing a calculation. Input, then algorithm, then output."
+        },
+        {
+          "id": "jb46",
+          "section": "8.1 What is an Algorithm?",
+          "q": "What are the three characteristics of a good algorithm?",
+          "a": "1. Finiteness: it eventually stops.\n2. Definiteness: every step is precisely defined.\n3. Efficiency: it uses minimal time and memory."
+        },
+        {
+          "id": "jb47",
+          "section": "8.2 Types of Algorithms",
+          "q": "What are sorting algorithms? Give examples.",
+          "a": "Algorithms that arrange data in order (numeric or alphabetical). Bubble Sort, Quick Sort, Merge Sort."
+        },
+        {
+          "id": "jb48",
+          "section": "8.2 Types of Algorithms",
+          "q": "What are searching algorithms? Give examples.",
+          "a": "Algorithms that find a target in a collection. Linear Search, Binary Search."
+        },
+        {
+          "id": "jb49",
+          "section": "8.2 Types of Algorithms",
+          "q": "What is a divide and conquer algorithm? Give an example.",
+          "a": "Breaks a big problem into smaller, manageable sub-problems. Merge Sort."
+        },
+        {
+          "id": "jb50",
+          "section": "8.2 Types of Algorithms",
+          "q": "What is a greedy algorithm? Give an example.",
+          "a": "Makes the best-looking (locally optimal) choice at each step, aiming for the best overall result. Dijkstra's Shortest Path."
+        },
+        {
+          "id": "jb51",
+          "section": "8.2 Types of Algorithms",
+          "q": "What is dynamic programming? Give an example.",
+          "a": "Solves a problem by splitting it into overlapping sub-problems and storing their results so they aren't recalculated. Calculating the Fibonacci sequence."
+        },
+        {
+          "id": "jb52",
+          "section": "8.2 Types of Algorithms",
+          "q": "How do data structures and algorithms relate?",
+          "a": "Data structures are how you organize data (arrays, lists). Algorithms are how you process it. An efficient algorithm often needs the right data structure to perform well."
+        }
+      ]
+    }
+  ]
+}

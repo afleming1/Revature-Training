@@ -1,0 +1,331 @@
+{
+  "decks": [
+    {
+      "id": "pra",
+      "name": "Postman & REST Assured",
+      "color": "#e06c2b",
+      "week": 5,
+      "cards": [
+        {
+          "id": "pra0",
+          "section": "1 High-Level Overview",
+          "q": "What does API testing validate, and what broader testing strategy is it part of?",
+          "a": "It validates that HTTP requests and responses behave as expected. It's one kind of integration testing.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "pra1",
+          "section": "1 High-Level Overview",
+          "q": "What is Postman, at a glance?",
+          "a": "A GUI (Graphical User Interface) based API platform with a collection runner. Tests live in the Postman UI or the `newman` CLI, and you build requests visually. Typical use: manual and interactive testing, quick probes, shared collections.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "pra2",
+          "section": "1 High-Level Overview",
+          "q": "What is REST Assured, at a glance?",
+          "a": "A Java DSL (Domain-Specific Language) framework for testing REST services. Tests live in your Java code, written as `given/when/then`. Typical use: automated tests in a build, paired with JUnit.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "pra3",
+          "section": "1 High-Level Overview",
+          "q": "Are Postman and REST Assured interchangeable?",
+          "a": "No, they're complementary. Postman automates through its UI and collection runner; REST Assured tests live in code and plug into your framework and build. Teams often explore an API in Postman, then write the same scenarios as REST Assured tests.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "pra4",
+          "section": "2.1 What Integration Testing Is",
+          "q": "What is integration testing?",
+          "a": "Testing how different modules or components of software work together. It finds defects that only show up when modules (often built by different developers with different logic) are combined.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "pra5",
+          "section": "2.1 What Integration Testing Is",
+          "q": "What are the three key objectives of integration testing?",
+          "a": "1. Build confidence in the application's interfaces.\n2. Make sure the join points other programs use are sound.\n3. Find defects before they escape into higher levels of the software.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "pra6",
+          "section": "2.2 API Testing",
+          "q": "What five questions does API testing answer?",
+          "a": "1. Is the HTTP status in the response correct?\n2. Is the structure of the response JSON correct?\n3. Are the correct headers returned?\n4. Is incorrectly formatted JSON rejected?\n5. Is the correct data returned in the response JSON?",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "pra7",
+          "section": "2.3 Typical Defects",
+          "q": "What six kinds of defects can integration testing reveal?",
+          "a": "1. Missing fields in the data.\n2. Data encoded differently than expected.\n3. Incompatible data types.\n4. Unhandled communication errors between components.\n5. Failed security measures.\n6. Unenforced business requirements.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "pra8",
+          "section": "3.1 Postman Overview",
+          "q": "What is Postman?",
+          "a": "An API platform suited to API testing. It provides workspaces with environment data, collections of tests, and a UI that makes building tests for a web API easier.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "pra9",
+          "section": "3.1 Postman Overview",
+          "q": "What are Postman's three organizing concepts?",
+          "a": "Workspaces: hold shared resources (requests, environment data, collections), used solo or with a team.\nCollections: groups of similar test requests, for tracking, sharing in bulk, and staying organized.\nEnvironments: saved common values reused across collections and tests.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "pra10",
+          "section": "3.1 Postman Overview",
+          "q": "How many collaborators does Postman's free tier allow per workspace?",
+          "a": "Up to three. Paid versions allow unlimited users.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "pra11",
+          "section": "3.2 Test Requests",
+          "q": "What are the two core components of a Postman test request?",
+          "a": "1. Method type: the request type (POST, GET, etc.).\n2. URL: the request URL, which supports variables for reused data.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "pra12",
+          "section": "3.2 Test Requests",
+          "q": "What are the six optional sections of a Postman request?",
+          "a": "Params: query parameters appended to the route.\nAuthorization: authorization header presets.\nHeaders: header key/value pairs.\nBody: the request body, in several formats.\nScripts: pre- and post-request actions.\nSettings: general request configuration.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "pra13",
+          "section": "3.3 Pre-Test Scripts",
+          "q": "What are Postman pre-test scripts, and what language are they in?",
+          "a": "JavaScript setup scripts that prepare the test environment before a request runs. Postman ships pre-made ones and supports custom packages for reusing scripts across routes.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "pra14",
+          "section": "3.3 Pre-Test Scripts",
+          "q": "When should you use a pre-test script instead of the request builder?",
+          "a": "Only for setup the request builder can't do. Postman's UI handles a lot of setup on its own; scripts are for tasks beyond its capabilities.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "pra15",
+          "section": "3.4 Post-Test Scripts",
+          "q": "What are Postman post-test scripts for?",
+          "a": "Validating the response. This is where Postman tests get automated, with pre-made checks for the status code, response body, and headers.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "pra16",
+          "section": "3.5 Environments",
+          "q": "What is a Postman environment?",
+          "a": "A saved set of reusable variables for a project. Pick the environment for the project you're on, and all its variables are available, so each project uses the right data.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "pra17",
+          "section": "3.6 Data Sets",
+          "q": "How many times does each route run in Postman's test runner by default?",
+          "a": "Once.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "pra18",
+          "section": "3.6 Data Sets",
+          "q": "What are Postman data sets, and what formats do they use?",
+          "a": "Files of data in JSON or CSV (Comma-Separated Values) format, uploaded so a collection can run with different data. For each record, ALL routes in the collection run.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "pra19",
+          "section": "3.6 Data Sets",
+          "q": "A Postman data set has three records. How many times does each test route run?",
+          "a": "Three times, once per record.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "pra20",
+          "section": "3.6 Data Sets",
+          "q": "In what order do environments and data sets load, and which one wins?",
+          "a": "1. Environment variables load first.\n2. Data set values load second.\nSo data set values override environment values for that run.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "pra21",
+          "section": "3.6 Data Sets",
+          "q": "Why is it useful that data sets override environments?",
+          "a": "You can swap one run's values without editing your stored environment variables.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "pra22",
+          "section": "3.6 Data Sets",
+          "q": "What is `newman`, and why would you use it?",
+          "a": "A CLI (Command-Line Interface) tool that runs Postman collections through Node.js. Postman's free tier limits large-scale automation, so `newman` (or a paid plan) lets you run collections without limits.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "pra23",
+          "section": "4.1 REST Assured Overview",
+          "q": "What is REST Assured?",
+          "a": "A Java framework that simplifies testing REST services from inside a Java application. It follows a `given/when/then` pattern: setup, execution, validation.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "pra24",
+          "section": "4.1 REST Assured Overview",
+          "q": "What are REST Assured's five key features?",
+          "a": "1. Serialization of Java data, so payloads are easy to process and validate.\n2. Validation of status codes, response body structure and content, and headers.\n3. Seamless integration with JUnit and TestNG.\n4. Support for both JSON and XML.\n5. Hamcrest matchers (like `equalTo`) for complex assertions.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "pra25",
+          "section": "4.2 Test Requests",
+          "q": "What are the three primary objects in a REST Assured test, and what does each handle?",
+          "a": "`RequestSpecification`: request setup and sending the request.\n`Response`: the details of the response.\nResponseValidation (`ValidatableResponse`): access to the validation features.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "pra26",
+          "section": "4.2 Test Requests",
+          "q": "Write the full REST Assured login test from the notes.",
+          "a": "Set the base URI, build the request with `given()`, send it with `when().post()`, and validate with `then()`.",
+          "code": "@Test\nvoid testAuthentication() {\n    RestAssured.baseURI = \"https://example.com/api\";\n\n    String requestBody = \"{ \\\"username\\\": \\\"testuser\\\", \\\"password\\\": \\\"testpassword\\\" }\";\n\n    Response response = given()\n            .contentType(ContentType.JSON)\n            .cookie(\"authCookie\", \"your_auth_cookie_value\")\n            .body(requestBody)\n            .when()\n            .post(\"/login\")\n            .then()\n            .statusCode(200)\n            .body(\"message\", equalTo(\"credentials accepted\"))\n            .extract().response();\n}",
+          "disclaimer": "The study guide's examples leave out `import io.restassured.RestAssured;`, so `RestAssured.baseURI` won't compile as written. Add that import.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "pra27",
+          "section": "4.2 Test Requests",
+          "q": "In the login test, what happens if the response isn't a 200 or the message isn't \"credentials accepted\"?",
+          "a": "An exception is thrown and the test fails.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "pra28",
+          "section": "4.2 Test Requests",
+          "q": "What do `.contentType()`, `.cookie()`, and `.body()` do in the `given()` section?",
+          "a": "`.contentType(ContentType.JSON)`: sets the request content type to JSON.\n`.cookie(\"authCookie\", \"...\")`: adds an authentication cookie.\n`.body(requestBody)`: attaches the JSON body.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "pra29",
+          "section": "4.2 Test Requests",
+          "q": "What do `.when()`, `.post(\"/login\")`, `.then()`, and `.extract().response()` do?",
+          "a": "`.when()`: says the request execution follows.\n`.post(\"/login\")`: sends a POST to `/login`.\n`.then()`: starts the response validation.\n`.extract().response()`: pulls out the response for further use.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "pra30",
+          "section": "4.2 Test Requests",
+          "q": "How do you split a REST Assured test into its three objects?",
+          "a": "Build a `RequestSpecification`, send it to get a `Response`, then call `then()` on the response to validate.",
+          "code": "RequestSpecification request = given()\n        .contentType(ContentType.JSON)\n        .cookie(\"authCookie\", \"your_auth_cookie_value\")\n        .body(\"{ \\\"username\\\": \\\"testuser\\\", \\\"password\\\": \\\"testpassword\\\" }\");\n\nResponse response = request.when()\n        .post(\"/login\");\n\nresponse.then()\n        .statusCode(200)\n        .body(\"message\", equalTo(\"credentials accepted\"));",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "pra31",
+          "section": "4.2 Test Requests",
+          "q": "What does each REST Assured stage produce or do: `given()`, `when()`, `then()`?",
+          "a": "`given()` (setup): a `RequestSpecification` with content type, headers, cookies, body.\n`when()` (execute): sends the request and gives you the `Response`.\n`then()` (validate): `ValidatableResponse` assertions on status, body, headers.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "pra32",
+          "section": "4.3 Setup & Teardown",
+          "q": "How does REST Assured handle setup and teardown?",
+          "a": "It uses the test framework's. With JUnit 5, `@BeforeEach` sets authorization, headers, base URI, and path resources; `@AfterEach` resets databases or releases resources.",
+          "code": "@BeforeEach\nvoid setup() {\n    RestAssured.baseURI = \"https://example.com/api\";\n    // authorization, headers, base URI, path resources\n}\n\n@AfterEach\nvoid tearDown() {\n    // reset databases, release resources\n}",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "pra33",
+          "section": "4.4 Serializing Data",
+          "q": "What library lets REST Assured turn Java objects into JSON automatically?",
+          "a": "JacksonDatabind. If it's on the classpath, Java objects are serialized to JSON for you, so you don't hand-write JSON strings.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "pra34",
+          "section": "4.4 Serializing Data",
+          "q": "When does Jackson need annotations to serialize a class?",
+          "a": "When the class is NOT a Java Bean. A proper Java Bean serializes with no extra steps; anything else needs Jackson annotations to map its fields to JSON.",
+          "tags": [
+            "preferred"
+          ]
+        }
+      ]
+    }
+  ]
+}

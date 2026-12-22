@@ -1,0 +1,645 @@
+{
+  "decks": [
+    {
+      "id": "tcd",
+      "name": "Test Case Design",
+      "color": "#1e7f5c",
+      "week": 2,
+      "cards": [
+        {
+          "id": "tcd0",
+          "section": "1 High-Level Overview",
+          "q": "What is test case design?",
+          "a": "Turning what needs to be verified into concrete, runnable tests. It sits between deciding what to test and executing the tests, and its quality largely decides how well defects are found.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd1",
+          "section": "1 High-Level Overview",
+          "q": "What are the three families of test design techniques?",
+          "a": "Black box (specification-based), white box (structure-based), and experience-based.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd2",
+          "section": "1 High-Level Overview",
+          "q": "What is each test design family designed from?",
+          "a": "Black box: requirements and behavior, ignoring the internals.\nWhite box: the internal structure of the code.\nExperience-based: the tester's knowledge and judgment.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd3",
+          "section": "1 High-Level Overview",
+          "q": "Which techniques belong to black box testing?",
+          "a": "Equivalence partitioning, boundary value analysis, decision tables, state transition testing, use case testing.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd4",
+          "section": "1 High-Level Overview",
+          "q": "Which techniques belong to white box and experience-based testing?",
+          "a": "White box: statement coverage, decision and condition testing.\nExperience-based: error guessing, exploratory testing, checklist testing.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd5",
+          "section": "1 High-Level Overview",
+          "q": "Should you pick just one technique family?",
+          "a": "No. Real testing mixes them: black box against the requirements, white box to prove the code runs, and experience-based for the spots that fool the other two.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd18",
+          "section": "1 High-Level Overview",
+          "q": "What is black box testing?",
+          "a": "Designing tests from specifications, design docs, and expected behavior, with the internal code deliberately unavailable.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd19",
+          "section": "1 High-Level Overview",
+          "q": "Which test levels suit black box testing best?",
+          "a": "System and acceptance testing, though it applies broadly.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd44",
+          "section": "1 High-Level Overview",
+          "q": "What is white box testing?",
+          "a": "Designing tests from the internal structure: source code, configuration, architecture. It aims tests at specific code paths to find defects black box can miss.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd45",
+          "section": "1 High-Level Overview",
+          "q": "Which test level is white box testing most typical of?",
+          "a": "Unit testing, written by developers.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd6",
+          "section": "2 The Anatomy of a Test Case",
+          "q": "What are the four parts of a test case?",
+          "a": "Preconditions, inputs, actions, and expected results.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd7",
+          "section": "2 The Anatomy of a Test Case",
+          "q": "What's the chain that produces a test case?",
+          "a": "Test condition, then test case, then test data.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd8",
+          "section": "2 The Anatomy of a Test Case",
+          "q": "Where do test conditions come from?",
+          "a": "From the test basis (requirements, design docs, risk analysis) through test analysis.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd9",
+          "section": "2 The Anatomy of a Test Case",
+          "q": "What three questions tell you a test case is ready?",
+          "a": "What condition am I validating? What input exercises it? What outcome proves success? If you can't answer all three, it isn't ready.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd10",
+          "section": "3 Testing Principles",
+          "q": "What are the seven testing principles?",
+          "a": "1. Testing reveals defects, not their absence.\n2. Exhaustive testing is impossible.\n3. Test early.\n4. Defects cluster.\n5. Tests wear out (the pesticide paradox).\n6. Testing is contextual.\n7. The absence-of-error fallacy.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd11",
+          "section": "3 Testing Principles",
+          "q": "What does \"testing reveals defects, not their absence\" mean in practice?",
+          "a": "Finding zero defects doesn't prove there are none. Design tests to FIND problems, not to confirm everything works.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd12",
+          "section": "3 Testing Principles",
+          "q": "What does \"exhaustive testing is impossible\" mean in practice?",
+          "a": "You can't test every combination of inputs and scenarios, so prioritize critical features and the highest-risk requirements first.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd13",
+          "section": "3 Testing Principles",
+          "q": "What does \"test early\" mean in practice?",
+          "a": "Start static testing as early as possible and dynamic testing as soon as code can run.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd14",
+          "section": "3 Testing Principles",
+          "q": "What does \"defects cluster\" mean in practice?",
+          "a": "A few modules usually hold most of the defects. Concentrate extra testing where defects already show up, and just downstream of them.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd15",
+          "section": "3 Testing Principles",
+          "q": "What is the pesticide paradox?",
+          "a": "Running the same tests over and over eventually stops finding new defects. Add new tests for new features and edge cases.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd16",
+          "section": "3 Testing Principles",
+          "q": "Should you delete old tests because of the pesticide paradox?",
+          "a": "No. Keep them as regression checks, or previously fixed defects can quietly come back. Add new tests alongside the old.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd17",
+          "section": "3 Testing Principles",
+          "q": "What do \"testing is contextual\" and the \"absence-of-error fallacy\" mean?",
+          "a": "Contextual: there's no universal recipe; tailor the approach to the system, requirements, and risks.\nAbsence-of-error fallacy: zero defects doesn't mean the product is right. Validate against requirements and user needs.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd20",
+          "section": "4.1 Black Box (Specification-Based)",
+          "q": "What is equivalence partitioning (EP)?",
+          "a": "Dividing input data into classes the software should handle the same way, then testing ONE representative value from each class.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd21",
+          "section": "4.1 Black Box (Specification-Based)",
+          "q": "When should you use equivalence partitioning?",
+          "a": "When the input space is overwhelmingly large, or the requirements don't define clear boundaries.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd22",
+          "section": "4.1 Black Box (Specification-Based)",
+          "q": "Explain equivalence partitioning with the profile picture upload.",
+          "a": "Don't try every kind of non-image file. Pick one invalid file type to represent all invalid inputs, and one valid image to represent all valid inputs.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd23",
+          "section": "4.1 Black Box (Specification-Based)",
+          "q": "What makes a partition valid?",
+          "a": "The software must truly treat everything in it the SAME way. That's the whole basis of the technique.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd24",
+          "section": "4.1 Black Box (Specification-Based)",
+          "q": "What is boundary value analysis (BVA)?",
+          "a": "Testing at the edges of the valid and invalid ranges set by the requirements, because defects cluster at boundaries.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd25",
+          "section": "4.1 Black Box (Specification-Based)",
+          "q": "Which four values does boundary value analysis pick?",
+          "a": "Lower out-of-bounds, lower inner bound, upper inner bound, upper out-of-bounds: values just outside and just inside each boundary.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd26",
+          "section": "4.1 Black Box (Specification-Based)",
+          "q": "How do equivalence partitioning and boundary value analysis relate?",
+          "a": "BVA refines EP, it doesn't replace it. EP gives you the classes; BVA zooms in on their edges. Use them together.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd27",
+          "section": "4.1 Black Box (Specification-Based)",
+          "q": "What is a decision table, and when do you use one?",
+          "a": "A table of condition combinations and the expected outcome for each. Use it when a feature depends on several inputs acting together, like a form with multiple fields.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd28",
+          "section": "4.1 Black Box (Specification-Based)",
+          "q": "Fill in the login decision table: valid/invalid username and password.",
+          "a": "Valid username + valid password: logged in.\nValid username + invalid password: rejected.\nInvalid username + valid password: rejected.\nInvalid username + invalid password: rejected.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd29",
+          "section": "4.1 Black Box (Specification-Based)",
+          "q": "In the login decision table, two combinations give the same result. Should you test both?",
+          "a": "Yes. They're rejected for different causes, so both are worth testing.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd30",
+          "section": "4.1 Black Box (Specification-Based)",
+          "q": "What's the main benefit of a decision table?",
+          "a": "It forces you through EVERY combination of conditions, not just the happy path plus one failure. Missed combinations are usually missed test cases.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd31",
+          "section": "4.1 Black Box (Specification-Based)",
+          "q": "When does state transition testing apply?",
+          "a": "When a system has several states that change in response to actions.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd32",
+          "section": "4.1 Black Box (Specification-Based)",
+          "q": "What does a state transition diagram show?",
+          "a": "The states, the transitions between them, a starting state, and one or more ending states.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd33",
+          "section": "4.1 Black Box (Specification-Based)",
+          "q": "Describe the reimbursement request state diagram.",
+          "a": "Submitted: starts in Pending.\nPending: approve goes to Accepted (the end state), reject goes to Rejected.\nRejected: resubmit goes back to Pending.\nAccepted: terminal, no outgoing transitions.",
+          "disclaimer": "The study guide's table also allows \"submit keeps it pending\" from Pending, but its diagram has no such arrow. Know both.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd34",
+          "section": "4.1 Black Box (Specification-Based)",
+          "q": "What's the real payoff of a state transition diagram?",
+          "a": "The negative tests. Every MISSING arrow is a test too: illegal transitions the software must block gracefully.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd35",
+          "section": "4.1 Black Box (Specification-Based)",
+          "q": "Give three illegal transitions from the reimbursement example.",
+          "a": "Approve from Rejected, reject from Accepted, and submit from Accepted.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd36",
+          "section": "4.1 Black Box (Specification-Based)",
+          "q": "What must a state diagram cover for testing?",
+          "a": "All valid transitions, the invalid (illegal) ones, and the start state.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd37",
+          "section": "4.1 Black Box (Specification-Based)",
+          "q": "What is use case testing?",
+          "a": "Turning the interactions a user has with the system to reach a goal into test cases that cover the system end-to-end.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd38",
+          "section": "4.1 Black Box (Specification-Based)",
+          "q": "Why use use case testing, and which levels suit it?",
+          "a": "It captures the user's perspective, building confidence the software meets both technical and user expectations. Especially good for system and acceptance testing, and for grouping related tests.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd39",
+          "section": "4.1 Black Box (Specification-Based)",
+          "q": "What are the two kinds of flows in a use case?",
+          "a": "One main flow (the happy path) and several alternate or exception flows (the ways it can go wrong).",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd40",
+          "section": "4.1 Black Box (Specification-Based)",
+          "q": "What is the main flow of the ATM withdrawal use case?",
+          "a": "Insert card, enter PIN, select withdraw, enter amount, receive cash, take card.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd41",
+          "section": "4.1 Black Box (Specification-Based)",
+          "q": "What are the alternate flows of the ATM withdrawal use case?",
+          "a": "Card rejected (invalid, expired, cancelled), wrong PIN (retry, card kept after N tries), insufficient funds, limit or amount rules (over the daily cap, wrong multiple, machine out of cash), and cancelled mid-transaction.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd42",
+          "section": "4.1 Black Box (Specification-Based)",
+          "q": "Which use case flows do testers usually skip, and why does it matter?",
+          "a": "The alternate flows, which are the negative tests. The real defects live in insufficient funds, wrong PIN, and mid-transaction cancels, not the happy path.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd43",
+          "section": "4.1 Black Box (Specification-Based)",
+          "q": "How does use case testing combine with other techniques?",
+          "a": "Use cases give the end-to-end scenarios; EP and BVA pick the values; decision tables cover condition combinations; state transitions fill in the states. Each patches a blind spot.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd46",
+          "section": "4.2 White Box (Structure-Based)",
+          "q": "What is statement (line) coverage?",
+          "a": "How many statements (lines) of code run during testing. It answers one question: \"did this line run?\"",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd47",
+          "section": "4.2 White Box (Structure-Based)",
+          "q": "What does \"80% statement coverage\" mean?",
+          "a": "The tests executed 80% of the code's statements.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd48",
+          "section": "4.2 White Box (Structure-Based)",
+          "q": "Is 100% statement coverage always the goal?",
+          "a": "No. Coverage isn't correctness. Chasing 100% for its own sake is a trap; 100% coverage with the wrong assertions proves nothing.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd49",
+          "section": "4.2 White Box (Structure-Based)",
+          "q": "Are statement coverage and line coverage the same?",
+          "a": "Often treated as the same, but strictly no: one line can hold several statements. For study, treat statement coverage as \"how much code ran.\"",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd50",
+          "section": "4.2 White Box (Structure-Based)",
+          "q": "In the `totalWithShipping` example, what coverage does each test give?",
+          "a": "`subtotal = 10` runs all four statements: 100%.\n`subtotal = 50` skips the fee line (`total += 5`): 75% on its own.",
+          "code": "public double totalWithShipping(double subtotal) {\n    double total = subtotal;          // statement 1\n    if (subtotal < 25) {              // statement 2\n        total += 5;                   // statement 3\n    }\n    return total;                     // statement 4\n}",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd51",
+          "section": "4.2 White Box (Structure-Based)",
+          "q": "Does a line running mean its logic is correct?",
+          "a": "No. Statement coverage only shows `total += 5` ran, not that the fee is right. It's a floor, not a finish line.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd52",
+          "section": "4.2 White Box (Structure-Based)",
+          "q": "What is decision and condition testing?",
+          "a": "Exercising the branches produced by conditions in the code: both the `true` and `false` outcome of each decision.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd53",
+          "section": "4.2 White Box (Structure-Based)",
+          "q": "Give the logged-in example of decision testing.",
+          "a": "\"If logged in, show user info; otherwise block access.\" Test both: the logged-in branch (info shown) and the not-logged-in branch (blocked).",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd54",
+          "section": "4.2 White Box (Structure-Based)",
+          "q": "How does decision testing go beyond statement coverage?",
+          "a": "Running a statement doesn't mean both sides of its condition ran. Decision testing forces the true AND false branches, catching branch bugs statement coverage misses.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd55",
+          "section": "4.2 White Box (Structure-Based)",
+          "q": "In the `DiscountCalculator`, what are the three decisions?",
+          "a": "D1: `amount >= 100 && isMember`\nD2: `isFirstOrder` (nested inside D1)\nD3: `amount < 0` (the else-if)",
+          "code": "if (amount >= 100 && isMember) {     // D1\n    rate = 10.0;\n    if (isFirstOrder) {              // D2\n        rate += 5.0;\n    }\n} else if (amount < 0) {             // D3\n    rate = -1.0;\n}",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd56",
+          "section": "4.2 White Box (Structure-Based)",
+          "q": "Which branches do the five `DiscountCalculator` tests take?",
+          "a": "T1 (250, member, not first): D1 true, D2 false. Returns 10.\nT2 (250, member, first): D1 true, D2 true. Returns 15.\nT3 (50, member): D1 false, D3 false. Returns 0.\nT4 (-5, member): D1 false, D3 true. Returns -1.\nT5 (250, non-member): D1 false with C1 true, C2 false. Returns 0.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd57",
+          "section": "4.2 White Box (Structure-Based)",
+          "q": "Why isn't decision coverage enough for `amount >= 100 && isMember`?",
+          "a": "`&&` short-circuits: when `amount >= 100` is false, `isMember` is never checked. T1 to T4 reach 100% decision coverage while `isMember = false` is never tested, so a bug giving non-members discounts would slip through.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd58",
+          "section": "4.2 White Box (Structure-Based)",
+          "q": "Which `DiscountCalculator` test closes the short-circuit gap?",
+          "a": "T5: `amount = 250, isMember = false`. It forces C2 (`isMember`) to be false. This is condition coverage.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd59",
+          "section": "4.3 Experience-Based",
+          "q": "What do experience-based techniques rely on, and when do they shine?",
+          "a": "The tester's knowledge, intuition, and experience. They shine when requirements are minimal or ambiguous, usually as a complement to other techniques.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd60",
+          "section": "4.3 Experience-Based",
+          "q": "What is error guessing, and when do you use it?",
+          "a": "Using experience with similar apps to guess likely failure points, then designing tests around them. Use it when requirements are sparse, to brainstorm, or to complement systematic techniques.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd61",
+          "section": "4.3 Experience-Based",
+          "q": "What is exploratory testing, and what drives it?",
+          "a": "Testing without a predefined script, letting exploration guide what to check in real time. Driven by creativity, intuition, and experience.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd62",
+          "section": "4.3 Experience-Based",
+          "q": "When should you use exploratory testing?",
+          "a": "When requirements are unclear or incomplete, for new features whose behavior is still being discovered, and as a complement to scripted suites.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd63",
+          "section": "4.3 Experience-Based",
+          "q": "Is exploratory testing undisciplined?",
+          "a": "No. It's unscripted but deliberate: a good session has a goal and a timebox. It's a skill, not random clicking.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd64",
+          "section": "4.3 Experience-Based",
+          "q": "What is checklist testing, and where is it especially useful?",
+          "a": "Following a predetermined list of actions or conditions, ticking each off (login, input fields, navigation links). Especially useful in regression testing.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd65",
+          "section": "4.3 Experience-Based",
+          "q": "Why is checklist testing grouped with experience-based techniques?",
+          "a": "The checklist's content comes from the tester's judgment of what matters, even though running it is mechanical.",
+          "tags": [
+            "required"
+          ]
+        },
+        {
+          "id": "tcd66",
+          "section": "5.1 Data-Driven Testing",
+          "q": "What is data-driven testing?",
+          "a": "Running the SAME test script against DIFFERENT sets of input data from an external source (database, spreadsheet, CSV). Each data set usually holds the inputs plus the expected result.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "tcd67",
+          "section": "5.1 Data-Driven Testing",
+          "q": "Why is data-driven testing efficient?",
+          "a": "Fewer scripts to write and maintain; you change the data, not the code, to change scope. It also covers a wide range of inputs cheaply.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "tcd68",
+          "section": "5.1 Data-Driven Testing",
+          "q": "Give an example of data-driven testing.",
+          "a": "A login script run across several credential sets: valid, wrong password, locked out, and so on.",
+          "tags": [
+            "preferred"
+          ]
+        },
+        {
+          "id": "tcd69",
+          "section": "5.1 Data-Driven Testing",
+          "q": "What's the \"happy-path-only data\" trap?",
+          "a": "Filling the data source with only valid inputs, so data-driven testing quietly becomes positive-only testing. Include negative and boundary cases.",
+          "tags": [
+            "preferred"
+          ]
+        }
+      ]
+    }
+  ]
+}

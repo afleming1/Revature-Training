@@ -1,0 +1,199 @@
+{
+  "decks": [
+    {
+      "id": "asql",
+      "name": "Advanced SQL",
+      "color": "#6c3483",
+      "week": 1,
+      "tags": [
+        "required"
+      ],
+      "cards": [
+        {
+          "id": "asql0",
+          "section": "1 High-Level Overview: Beyond Basic Queries",
+          "q": "What four things does advanced SQL aim to make your database?",
+          "a": "Fast, consistent, automated, and reusable."
+        },
+        {
+          "id": "asql1",
+          "section": "2 Performance Optimization: Indexes",
+          "q": "What is an index? Use the textbook analogy.",
+          "a": "A structure that speeds up finding rows. Like a textbook's index: instead of reading every page, you look up the page number and jump there."
+        },
+        {
+          "id": "asql2",
+          "section": "2 How it Works",
+          "q": "What is a full table scan?",
+          "a": "Without an index, the database checks every single row to see if it matches the `WHERE` clause."
+        },
+        {
+          "id": "asql3",
+          "section": "2 How it Works",
+          "q": "What data structure do indexes commonly use?",
+          "a": "B-Trees, which let the engine search efficiently instead of scanning every row."
+        },
+        {
+          "id": "asql4",
+          "section": "2 Trade-offs of Indexing",
+          "q": "What are the two costs of indexes?",
+          "a": "1. Write overhead: every `INSERT`, `UPDATE`, or `DELETE` must also update the index.\n2. Storage: indexes are separate structures that take extra disk space."
+        },
+        {
+          "id": "asql5",
+          "section": "2 Trade-offs of Indexing",
+          "q": "Which columns should you index?",
+          "a": "Columns often used in `WHERE`, `JOIN` conditions, or `ORDER BY`. Don't over-index every column, or writes get much slower."
+        },
+        {
+          "id": "asql6",
+          "section": "3 Data Transformation: Scalar Functions",
+          "q": "What is a scalar function?",
+          "a": "A function that takes one input value and returns one output value, transforming data row by row in a query."
+        },
+        {
+          "id": "asql7",
+          "section": "3 Data Transformation: Scalar Functions",
+          "q": "Name scalar functions by category from the Advanced SQL notes.",
+          "a": "String: `UPPER()`, `LOWER()`, `CONCAT()`, `SUBSTRING()`.\nNumeric: `ROUND()`, `ABS()`, `CEIL()`, `FLOOR()`.\nDate/time: `YEAR()`, `MONTH()`, `DATE_ADD()`."
+        },
+        {
+          "id": "asql8",
+          "section": "3 Data Transformation: Scalar Functions",
+          "q": "Show a query that upper-cases names and calculates a 10% raise.",
+          "a": "`UPPER(employee_name)` for the names and `salary * 1.10` for the raise, each with an alias.",
+          "code": "SELECT\n    UPPER(employee_name) AS Name,\n    salary * 1.10 AS Projected_Salary\nFROM employees;"
+        },
+        {
+          "id": "asql9",
+          "section": "4.1 Sequence",
+          "q": "What is a sequence?",
+          "a": "A database object that generates a unique series of integers, mostly to supply primary key values automatically."
+        },
+        {
+          "id": "asql10",
+          "section": "4.1 Sequence",
+          "q": "How do PostgreSQL and MySQL differ for generating IDs?",
+          "a": "PostgreSQL uses a sequence with `nextval()`. MySQL usually uses `AUTO_INCREMENT` on the column itself."
+        },
+        {
+          "id": "asql11",
+          "section": "4.1 Sequence",
+          "q": "Create a sequence in PostgreSQL and use it in an insert.",
+          "a": "`CREATE SEQUENCE` with a start and increment, then `nextval('name')` in the `VALUES`.",
+          "code": "CREATE SEQUENCE user_id_seq START WITH 1 INCREMENT BY 1;\n\nINSERT INTO Users (UserID, Username)\nVALUES (nextval('user_id_seq'), 'new_user');"
+        },
+        {
+          "id": "asql12",
+          "section": "4.2 Triggers",
+          "q": "What is a trigger?",
+          "a": "A block of code that fires (runs automatically) when a specific event happens on a table, like `INSERT`, `UPDATE`, or `DELETE`."
+        },
+        {
+          "id": "asql13",
+          "section": "4.2 Triggers",
+          "q": "What are three uses for triggers?",
+          "a": "1. Auditing: logging who changed a record and when.\n2. Data validation: enforcing complex business rules.\n3. Synchronization: updating a summary table when something happens."
+        },
+        {
+          "id": "asql14",
+          "section": "4.2 Triggers",
+          "q": "What are the two parts of the PostgreSQL stock-reduction trigger example?",
+          "a": "1. A function (`RETURNS TRIGGER`) that subtracts the ordered quantity from `Products`.\n2. The trigger itself: `AFTER INSERT ON Orders FOR EACH ROW EXECUTE FUNCTION reduce_stock_on_order();`",
+          "code": "CREATE OR REPLACE FUNCTION reduce_stock_on_order()\nRETURNS TRIGGER AS $$\nBEGIN\n    UPDATE Products\n    SET stock_quantity = stock_quantity - NEW.quantity\n    WHERE product_id = NEW.product_id;\n    RETURN NEW;\nEND;\n$$ LANGUAGE plpgsql;\n\nCREATE TRIGGER trg_after_order_insert\nAFTER INSERT ON Orders\nFOR EACH ROW\nEXECUTE FUNCTION reduce_stock_on_order();"
+        },
+        {
+          "id": "asql15",
+          "section": "4.2 Triggers",
+          "q": "In a trigger function, what does `NEW` refer to?",
+          "a": "The new row being inserted (or the updated version of the row). In the example, `NEW.quantity` and `NEW.product_id` come from the order just inserted."
+        },
+        {
+          "id": "asql16",
+          "section": "5 Abstraction & Encapsulation",
+          "q": "What three tools make up the abstraction layer between apps and raw tables?",
+          "a": "Views, stored procedures, and user-defined functions (UDFs)."
+        },
+        {
+          "id": "asql17",
+          "section": "5.1 The Abstraction Layer (Visualized)",
+          "q": "In the abstraction layer, how does the app use each tool, and what does each touch?",
+          "a": "The app CALLS stored procedures, QUERIES views, and USES UDFs.\nProcedures read and write the base tables (and write audit logs). Views and UDFs only read the base tables."
+        },
+        {
+          "id": "asql18",
+          "section": "5.2 Views",
+          "q": "What is a view?",
+          "a": "A \"virtual table.\" It stores a `SELECT` query, not data. When you query the view, the database runs that query and shows the result like a table."
+        },
+        {
+          "id": "asql19",
+          "section": "5.2 Views",
+          "q": "What are the two benefits of views?",
+          "a": "1. Security: show only certain columns and hide sensitive ones.\n2. Simplicity: hide complex joins and calculations behind one simple name."
+        },
+        {
+          "id": "asql20",
+          "section": "5.3 Stored Procedures",
+          "q": "What is a stored procedure?",
+          "a": "A saved, reusable set of SQL statements. It can take input parameters, run logic (if/else, loops), and execute several DML statements in one call."
+        },
+        {
+          "id": "asql21",
+          "section": "5.3 Stored Procedures",
+          "q": "Write a stored procedure for a bank transfer.",
+          "a": "`CREATE PROCEDURE` taking sender, receiver, and amount, with two `UPDATE`s: subtract from one account, add to the other.",
+          "code": "CREATE PROCEDURE TransferFunds(sender_id INT, receiver_id INT, amount DECIMAL)\nBEGIN\n    UPDATE Accounts SET balance = balance - amount WHERE id = sender_id;\n    UPDATE Accounts SET balance = balance + amount WHERE id = receiver_id;\nEND;"
+        },
+        {
+          "id": "asql22",
+          "section": "5.4 User-Defined Functions (UDF)",
+          "q": "What is a user-defined function (UDF)?",
+          "a": "A custom function you write to do a calculation. Unlike a procedure, it's meant to be used INSIDE a `SELECT` or `WHERE`."
+        },
+        {
+          "id": "asql23",
+          "section": "5.4 User-Defined Functions (UDF)",
+          "q": "Stored procedure vs UDF: goal and how you use it?",
+          "a": "Procedure: runs a sequence of logic or actions. Called on its own with `CALL` or `EXEC`.\nUDF: does a calculation and returns a value. Used inside `SELECT`, `WHERE`, or `HAVING`."
+        },
+        {
+          "id": "asql24",
+          "section": "5.4 User-Defined Functions (UDF)",
+          "q": "Stored procedure vs UDF: return value and side effects?",
+          "a": "Procedure: can return several values or none. Can `INSERT`, `UPDATE`, `DELETE`.\nUDF: MUST return a single value (or a table). Generally read-only."
+        },
+        {
+          "id": "asql25",
+          "section": "5.4 User-Defined Functions (UDF)",
+          "q": "What is the UDF performance trap?",
+          "a": "Using a UDF in a `SELECT` over a big dataset can run it once for every row (\"row-by-row\"), which is much slower than built-in, set-based functions."
+        },
+        {
+          "id": "asql26",
+          "section": "6 Chaos Path: When Advanced SQL Fails",
+          "q": "A query suddenly got slow. What's a likely cause and the fix?",
+          "a": "An index was dropped or a statistics update failed. Run `EXPLAIN ANALYZE` to check the execution plan."
+        },
+        {
+          "id": "asql27",
+          "section": "6 Chaos Path: When Advanced SQL Fails",
+          "q": "You're getting deadlocks during writes. What's a likely cause and the fix?",
+          "a": "Triggers causing circular dependencies or long locks. Audit the trigger logic and keep triggers lightweight."
+        },
+        {
+          "id": "asql28",
+          "section": "6 Chaos Path: When Advanced SQL Fails",
+          "q": "A view is showing stale data. What's a likely cause and the fix?",
+          "a": "The base table is being updated by a process the view doesn't account for. Check the view definition and make sure it uses the latest data sources."
+        },
+        {
+          "id": "asql29",
+          "section": "6 Chaos Path: When Advanced SQL Fails",
+          "q": "`SELECT` queries are using lots of CPU. What's a likely cause and the fix?",
+          "a": "Too many scalar UDFs in large queries. Move the logic into a `JOIN` or a built-in set-based function."
+        }
+      ]
+    }
+  ]
+}

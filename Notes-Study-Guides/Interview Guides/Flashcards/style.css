@@ -1,0 +1,584 @@
+/*
+ * Exam Card Box
+ *
+ * A recipe box of ruled index cards on a kraft-paper desk. The card face uses
+ * Kalam (handwriting), the interface uses Inter, and code uses JetBrains Mono.
+ */
+
+/* Theme ------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light dark;
+
+  --desk: light-dark(#c69a63, #2a1f16);
+  --desk-dark: light-dark(#b98a52, #20170f);
+  --ink: light-dark(#1d1712, #f4ead8);
+  --muted: light-dark(#4a3a2a, #c9b79c);
+  --chip: light-dark(#fff6e6, #3a2c20);
+
+  /* The card itself stays light in both themes. */
+  --paper: light-dark(#fffdf5, #fbf6e6);
+  --card-ink: #1d1712;
+  --card-muted: #6b5a48;
+  --header-rule: #e0475b;
+  --ruled-line: #a9c7ea;
+
+  --font-hand: Kalam, cursive;
+  --font-ui: Inter, system-ui, sans-serif;
+  --font-code: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Base -------------------------------------------------------------------- */
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--desk);
+  color: var(--ink);
+  font: 16px/1.55 var(--font-ui);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid #1240e0;
+  outline-offset: 2px;
+}
+
+code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #efe6cf;
+  color: #5a1f2a;
+  font-family: var(--font-code);
+  font-size: 0.86em;
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Page layout ------------------------------------------------------------- */
+
+.band {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(20px, 3vw, 40px) max(4vw, 14px);
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Less space between the header and the card, to keep the card high up. */
+.band.top {
+  padding-bottom: 10px;
+}
+
+.band.top + .band {
+  padding-top: 10px;
+}
+
+/* Header ------------------------------------------------------------------ */
+
+h1 {
+  font-size: clamp(30px, 4.5vw, 44px);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.subtitle {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* Deck tabs */
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 10px 10px 4px 4px;
+  background: var(--chip);
+  color: var(--ink);
+  box-shadow: inset 0 4px 0 var(--deck-color);
+  font-size: 15px;
+  font-weight: 600;
+  opacity: 0.72;
+}
+
+.tab[aria-pressed="true"] {
+  background: var(--deck-color);
+  color: #fff;
+  box-shadow: 0 3px 0 rgb(0 0 0 / 25%);
+  opacity: 1;
+}
+
+.tab small {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+
+/* Week and tag tabs: rows of their own above the deck tabs */
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.filter-tabs + .filter-tabs {
+  margin-top: 10px;
+}
+
+.filter-tabs[hidden] {
+  display: none;
+}
+
+.filter-tabs-label {
+  min-width: 64px;
+  margin-right: 4px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Deck picker: the deck tabs, folded under a one-line summary */
+
+.deck-picker {
+  margin-top: 10px;
+}
+
+.deck-picker summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.deck-picker summary::after {
+  content: "Show decks";
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.deck-picker[open] summary::after {
+  content: "Hide decks";
+}
+
+.deck-picker .tabs {
+  margin-top: 8px;
+}
+
+/* Mode and loading buttons */
+
+.modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.mode {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.mode[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--desk);
+}
+
+/* Index card -------------------------------------------------------------- */
+
+.card {
+  position: relative;
+  min-height: 340px;
+  padding: 22px clamp(18px, 3vw, 34px) 26px;
+  border-radius: 6px;
+  color: var(--card-ink);
+  /* Blank header strip, then blue ruled lines every 32px. */
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--paper) 62px, transparent 62px),
+    repeating-linear-gradient(transparent 0 31px, var(--ruled-line) 31px 32px);
+  background-position:
+    0 0,
+    0 14px;
+  box-shadow:
+    0 1px 0 rgb(0 0 0 / 13%),
+    0 14px 30px -12px rgb(0 0 0 / 47%);
+}
+
+/* Red rule under the header strip. */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 62px;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--header-rule);
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  color: var(--card-muted);
+  font-size: 13px;
+}
+
+.section-label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.deck-pill {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--deck-color);
+  color: #fff;
+  font-weight: 600;
+}
+
+.question {
+  margin: 22px 0 10px;
+  font: 700 clamp(22px, 2.8vw, 28px) / 1.3 var(--font-hand);
+  text-wrap: pretty;
+}
+
+/* Line height matches the ruled lines so the answer sits on them. */
+.answer {
+  padding-top: 10px;
+  border-top: 1px dashed #c9b79c;
+  font: 400 clamp(18px, 2.2vw, 21px) / 32px var(--font-hand);
+  white-space: pre-line;
+}
+
+.abbr-key {
+  margin: -4px 0 8px;
+  color: var(--card-muted);
+  font: 13px/1.4 var(--font-ui);
+}
+
+.code-block {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  border-radius: 6px;
+  background: #f4ecd6;
+  color: #3b2a1a;
+  font: 14px/1.55 var(--font-code);
+  white-space: pre;
+}
+
+.disclaimer {
+  margin-top: 14px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--card-muted);
+  color: var(--card-muted);
+  font: italic 13px/1.5 var(--font-ui);
+}
+
+.disclaimer b {
+  font-style: normal;
+}
+
+.note {
+  margin-top: 14px;
+  padding: 8px 12px;
+  border-left: 4px solid #e0a100;
+  border-radius: 0 6px 6px 0;
+  background: #fff1c9;
+  font: 14px/1.5 var(--font-ui);
+}
+
+.finished {
+  padding: 40px 10px;
+  text-align: center;
+}
+
+.finished b {
+  display: block;
+  font: 700 40px/1.1 var(--font-hand);
+}
+
+/* Multiple-choice options */
+
+.options {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.option {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 2px solid #d9cdb4;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--card-ink);
+  font: 16px/1.45 var(--font-ui);
+  text-align: left;
+}
+
+.option.right {
+  border-color: #2e9e5b;
+  background: #e5f6ec;
+}
+
+.option.wrong {
+  border-color: var(--header-rule);
+  background: #fde8eb;
+}
+
+/* Controls under the card ------------------------------------------------- */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.btn {
+  flex: 1 1 140px;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--desk);
+}
+
+.ratings {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+}
+
+.rating {
+  min-height: 56px;
+  padding: 6px 2px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--rating-color);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.rating span {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.92;
+}
+
+@media (max-width: 420px) {
+  .rating span {
+    display: none;
+  }
+}
+
+.shortcuts {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Sidebar: where the deck stands ------------------------------------------ */
+
+aside h2 {
+  margin-bottom: 10px;
+  font-size: 22px;
+}
+
+.slots {
+  display: grid;
+  gap: 6px;
+}
+
+.slot {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.bar {
+  height: 14px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--desk-dark);
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+}
+
+.slot-count {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress {
+  margin: 16px 0 0;
+  font-size: 15px;
+}
+
+.reset-btn {
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 8px 12px;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Browse view ------------------------------------------------------------- */
+
+.browse {
+  display: none;
+}
+
+.browsing .browse {
+  display: block;
+}
+
+.browsing .stage {
+  display: none;
+}
+
+.search {
+  width: 100%;
+  max-width: 520px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--card-ink);
+  font: 16px var(--font-ui);
+}
+
+.browse-count {
+  margin: 8px 0 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.browse-list {
+  display: grid;
+  gap: 12px;
+}
+
+.deck-heading {
+  margin: 18px 0 4px;
+  font: 700 24px/1.1 var(--font-hand);
+}
+
+.browse-card {
+  padding: 14px 18px;
+  border-top: 4px solid var(--deck-color);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--card-ink);
+  box-shadow: 0 6px 16px -10px rgb(0 0 0 / 47%);
+}
+
+.browse-card .card-meta {
+  height: auto;
+}
+
+.browse-card .question {
+  margin: 6px 0;
+  font-size: 20px;
+}
+
+.browse-card .answer {
+  font-size: 18px;
+  line-height: 28px;
+}
+
+/* Footer ------------------------------------------------------------------ */
+
+.how-it-works {
+  margin: 0;
+}

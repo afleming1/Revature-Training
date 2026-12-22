@@ -1,0 +1,310 @@
+{
+  "decks": [
+    {
+      "id": "jsi",
+      "name": "JS Intro",
+      "color": "#b7950b",
+      "week": 7,
+      "cards": [
+        {
+          "id": "jsi0",
+          "section": "1 JavaScript Introduction",
+          "q": "What is JavaScript?",
+          "a": "A high-level, interpreted (just-in-time compiled) programming language that follows the ECMAScript specification."
+        },
+        {
+          "id": "jsi1",
+          "section": "1 JavaScript Introduction",
+          "q": "Which programming styles does JavaScript support?",
+          "a": "It's multi-paradigm: event-driven, functional, and imperative."
+        },
+        {
+          "id": "jsi2",
+          "section": "1 JavaScript Introduction",
+          "q": "What role does JavaScript play in web development?",
+          "a": "It's the engine of interactivity, from simple form validation to complex single-page applications (SPAs)."
+        },
+        {
+          "id": "jsi3",
+          "section": "2 Datatypes",
+          "q": "What are JavaScript's two main groups of datatypes?",
+          "a": "Primitives and Objects."
+        },
+        {
+          "id": "jsi4",
+          "section": "2.1 Primitives",
+          "q": "Name the seven primitive types.",
+          "a": "String, Number, Boolean, Undefined, Null, Symbol, BigInt."
+        },
+        {
+          "id": "jsi5",
+          "section": "2.1 Primitives",
+          "q": "What two things are true of every primitive?",
+          "a": "It's immutable, and it represents a single value."
+        },
+        {
+          "id": "jsi6",
+          "section": "2.1 Primitives",
+          "q": "`undefined` vs `null`: what does each mean?",
+          "a": "`undefined`: a variable was declared but never assigned a value.\n`null`: the intentional absence of any object value."
+        },
+        {
+          "id": "jsi7",
+          "section": "2.1 Primitives",
+          "q": "What are `Symbol` and `BigInt` for?",
+          "a": "`Symbol`: a unique, immutable identifier.\n`BigInt`: integers larger than the Number limit."
+        },
+        {
+          "id": "jsi8",
+          "section": "2.2 Objects",
+          "q": "What are objects in JavaScript, and what counts as one?",
+          "a": "Mutable collections of properties (key-value pairs). Arrays, Functions, and Dates are all objects.",
+          "code": "let user = { name: \"Alice\", age: 30 }; // Object\nlet colors = [\"red\", \"green\", \"blue\"]; // Array (a type of Object)\nlet today = new Date(\"2026-12-15\");    // Date (a type of Object)"
+        },
+        {
+          "id": "jsi9",
+          "section": "2.3 Primitives vs. Objects",
+          "q": "Primitives vs objects: what happens when you assign one variable to another?",
+          "a": "Primitives are passed by value: the new variable gets a copy.\nObjects are passed by reference: both variables point to the same memory address."
+        },
+        {
+          "id": "jsi10",
+          "section": "2.3 Primitives vs. Objects",
+          "q": "What does it mean that primitives are immutable but objects are mutable?",
+          "a": "You can't change a primitive's value itself, only reassign the variable. You can change an object's properties or elements without changing the reference."
+        },
+        {
+          "id": "jsi11",
+          "section": "2.3 Primitives vs. Objects",
+          "q": "In the guide's table, where are primitives and objects stored, and how are they accessed?",
+          "a": "Primitives: on the Stack, direct value access.\nObjects: on the Heap, accessed through a reference (pointer)."
+        },
+        {
+          "id": "jsi12",
+          "section": "2.3 Primitives vs. Objects",
+          "q": "Is \"primitives on the stack, objects on the heap\" always true?",
+          "a": "No, it's a simplified mental model. Engines may put primitives on the heap too (large strings, or values captured by a closure). The always-true distinctions are value vs reference and immutable vs mutable."
+        },
+        {
+          "id": "jsi13",
+          "section": "3 Type Coercion",
+          "q": "What is type coercion?",
+          "a": "The automatic or implicit conversion of a value from one type to another, such as a string to a number."
+        },
+        {
+          "id": "jsi14",
+          "section": "3 Type Coercion",
+          "q": "Implicit vs explicit coercion?",
+          "a": "Implicit: JavaScript does it during an operation, like `5 + \"5\"` giving `\"55\"`.\nExplicit: you do it on purpose, like `Number(\"5\")` giving `5`."
+        },
+        {
+          "id": "jsi15",
+          "section": "3 Type Coercion",
+          "q": "Should you prefer implicit or explicit coercion? Why?",
+          "a": "Explicit. Implicit coercion causes unexpected bugs; explicit makes your intent clear and the code predictable."
+        },
+        {
+          "id": "jsi16",
+          "section": "3 Examples of Coercion",
+          "q": "What do `\"10\" - 5` and `5 + \"5\"` return, and why do they differ?",
+          "a": "`\"10\" - 5` is `5`: minus only works on numbers, so the string becomes a number.\n`5 + \"5\"` is `\"55\"`: plus with a string concatenates, so the number becomes a string."
+        },
+        {
+          "id": "jsi17",
+          "section": "3 Examples of Coercion",
+          "q": "What do these explicit conversions return?",
+          "a": "`150`, `true`, `false`.",
+          "code": "Number(\"100\") + 50 // ?\nBoolean(1)         // ?\nBoolean(0)         // ?"
+        },
+        {
+          "id": "jsi18",
+          "section": "3.1 Loose vs. Strict Equality",
+          "q": "`==` vs `===`?",
+          "a": "`==` (loose equality) coerces both sides before comparing.\n`===` (strict equality) compares type AND value, with no coercion.\nSo `5 == '5'` is `true`, but `5 === '5'` is `false`."
+        },
+        {
+          "id": "jsi19",
+          "section": "3.1 Loose vs. Strict Equality",
+          "q": "What do `5 != '5'` and `5 !== '5'` return?",
+          "a": "`5 != '5'` is `false` (loose: coerced, so they're equal).\n`5 !== '5'` is `true` (strict: different types)."
+        },
+        {
+          "id": "jsi20",
+          "section": "3.1 Loose vs. Strict Equality",
+          "q": "What do these loose comparisons return?",
+          "a": "All `true`. `''` coerces to `0`, `false` coerces to `0`, and `[]` coerces to `''`.",
+          "code": "0 == ''\n0 == false\n[] == ''"
+        },
+        {
+          "id": "jsi21",
+          "section": "3.1 Loose vs. Strict Equality",
+          "q": "`null == undefined` vs `null === undefined`?",
+          "a": "`null == undefined` is `true` (a special rule makes them loosely equal).\n`null === undefined` is `false`."
+        },
+        {
+          "id": "jsi22",
+          "section": "3.1 Loose vs. Strict Equality",
+          "q": "What does `NaN === NaN` return? How do you check for NaN?",
+          "a": "`false`. NaN is never equal to itself, even with `===`. Use `Number.isNaN()`."
+        },
+        {
+          "id": "jsi23",
+          "section": "3.1 Loose vs. Strict Equality",
+          "q": "Which equality operators should you use, and what's the one common exception?",
+          "a": "Always prefer `===` and `!==`. The exception: `value == null` is `true` for both `null` and `undefined`, so it checks both at once (`value === null` only matches `null`)."
+        },
+        {
+          "id": "jsi24",
+          "section": "3.2 Truthy and Falsy Values",
+          "q": "What is truthiness?",
+          "a": "How a value behaves in a boolean context: an `if` condition, `&&`, `||`, or `!`."
+        },
+        {
+          "id": "jsi25",
+          "section": "3.2 Truthy and Falsy Values",
+          "q": "Which values are falsy?",
+          "a": "`false`, `0`, `-0`, `0n` (BigInt zero), `\"\"` (empty string), `null`, `undefined`, `NaN`. Everything else is truthy.",
+          "disclaimer": "The study guide says there are \"exactly seven\" falsy values, but its own table lists eight (`0` and `-0` share a row). The usual count is eight."
+        },
+        {
+          "id": "jsi26",
+          "section": "3.2 Truthy and Falsy Values",
+          "q": "Are these truthy or falsy: `\"0\"`, `\"false\"`, `[]`, `{}`?",
+          "a": "All truthy. `\"0\"` and `\"false\"` are non-empty strings, and empty arrays and objects are still objects."
+        },
+        {
+          "id": "jsi27",
+          "section": "3.2 Truthy and Falsy Values",
+          "q": "`if ([])` runs its body. How do you check whether an array or object is actually empty?",
+          "a": "Check the size explicitly: `arr.length === 0`, or `Object.keys(obj).length === 0`."
+        },
+        {
+          "id": "jsi28",
+          "section": "4 Variable Scopes",
+          "q": "What is scope, and why does it matter?",
+          "a": "Where a variable is accessible (visible) in your code. It prevents variable collisions and helps manage memory."
+        },
+        {
+          "id": "jsi29",
+          "section": "4 Variable Scopes",
+          "q": "What are the three kinds of scope?",
+          "a": "Global: declared outside any function or block, accessible everywhere.\nFunction: declared in a function, only accessible inside it.\nBlock: declared in a `{}` block like an `if` or `for` (added in ES6)."
+        },
+        {
+          "id": "jsi30",
+          "section": "4.1 Let and Const Keywords",
+          "q": "`var` vs `let` vs `const`: scope, reassignable, redeclarable?",
+          "a": "`var`: function scope, reassignable, redeclarable. Hoisted, and can leak out of blocks.\n`let`: block scope, reassignable, not redeclarable.\n`const`: block scope, not reassignable, not redeclarable. Must be initialized immediately."
+        },
+        {
+          "id": "jsi31",
+          "section": "4.1 Let and Const Keywords",
+          "q": "Why did modern JavaScript move from `var` to `let` and `const`?",
+          "a": "`var` is function-scoped and its hoisting causes unpredictable behavior. `let` and `const` give predictable block-level scoping."
+        },
+        {
+          "id": "jsi32",
+          "section": "4.1 Let and Const Keywords",
+          "q": "When should you use `const` vs `let`?",
+          "a": "Use `const` by default for anything that won't be reassigned; it signals intent and prevents accidental bugs. Use `let` only when the value must change, like a loop counter or a toggle. If you later need to reassign, refactor to `let`."
+        },
+        {
+          "id": "jsi33",
+          "section": "4.2 Practical Examples",
+          "q": "Which `console.log` lines throw, and what error?",
+          "a": "Logging `blockVar` outside the `if`, and `functionVar` outside the function. Both throw `ReferenceError: ... is not defined`.",
+          "code": "function scopeDemo() {\n  const functionVar = \"inside function\";\n  if (true) {\n    let blockVar = \"inside if\";\n  }\n  console.log(functionVar); // A\n  console.log(blockVar);    // B\n}\nscopeDemo();\nconsole.log(functionVar);   // C",
+          "note": "A works. B and C throw."
+        },
+        {
+          "id": "jsi34",
+          "section": "4.2 Practical Examples",
+          "q": "What is the \"var pitfall\"? What does this print?",
+          "a": "`var` ignores block boundaries, so it \"leaks\" out of the block. `leakedVar` prints `\"I leaked out of the block!\"`, but `trappedVar` throws a `ReferenceError`.",
+          "code": "if (true) {\n  var leakedVar = \"I leaked out of the block!\";\n  let trappedVar = \"I am safely contained.\";\n}\nconsole.log(leakedVar);\nconsole.log(trappedVar);"
+        },
+        {
+          "id": "jsi35",
+          "section": "5 Hoisting",
+          "q": "What is hoisting?",
+          "a": "JavaScript moves variable and function declarations to the top of their scope during compilation, so some functions can be called before they appear in the code."
+        },
+        {
+          "id": "jsi36",
+          "section": "5.1 Hoisting Behaviors by Declaration Type",
+          "q": "How is each declaration hoisted, and what happens if you use it early?",
+          "a": "Function declaration: hoisted with the actual function. Works perfectly.\n`var`: hoisted, initialized to `undefined`. Returns `undefined` (silent bugs).\n`let` / `const`: hoisted but not initialized. `ReferenceError` (Temporal Dead Zone)."
+        },
+        {
+          "id": "jsi37",
+          "section": "5.2 The Temporal Dead Zone (TDZ)",
+          "q": "What is the Temporal Dead Zone (TDZ)?",
+          "a": "The stretch between entering a scope and the line where a `let` or `const` is declared. They're hoisted but not initialized, so touching them there throws a `ReferenceError`."
+        },
+        {
+          "id": "jsi38",
+          "section": "5.2 The Temporal Dead Zone (TDZ)",
+          "q": "Why is the TDZ a good thing?",
+          "a": "It's a safety feature: it stops you using variables before they're initialized, avoiding the silent-failure bugs common with `var`."
+        },
+        {
+          "id": "jsi39",
+          "section": "5.3 Practical Examples",
+          "q": "What does each line print or throw?",
+          "a": "`greet()` prints \"Hello!\" (whole function hoisted).\n`myVar` prints `undefined` (hoisted, not yet assigned).\n`myLet` throws `ReferenceError: Cannot access 'myLet' before initialization`.",
+          "code": "greet();\nconsole.log(myVar);\nconsole.log(myLet);\n\nfunction greet() { console.log(\"Hello!\"); }\nvar myVar = \"I am a var\";\nlet myLet = \"I am a let\";"
+        },
+        {
+          "id": "jsi40",
+          "section": "5.3 Practical Examples",
+          "q": "What happens when you call a function expression stored in a `var` before the assignment?",
+          "a": "`TypeError: sayHi is not a function`. The `var` is hoisted as `undefined`, and you can't call `undefined`. Function expressions follow their variable's hoisting rules.",
+          "code": "sayHi(); // ?\nvar sayHi = () => console.log(\"Hi!\");"
+        },
+        {
+          "id": "jsi41",
+          "section": "6 Strict Mode",
+          "q": "What is strict mode?",
+          "a": "`\"use strict\";` opts into a restricted variant of JavaScript. It's not a separate language, just a mode where the engine enforces stricter parsing and error handling."
+        },
+        {
+          "id": "jsi42",
+          "section": "6.1 Why Use Strict Mode?",
+          "q": "What are strict mode's four benefits?",
+          "a": "1. Prevents accidental globals (undeclared assignment throws `ReferenceError`).\n2. Turns silent errors into real errors (like writing to a read-only property).\n3. Secures `this`: it stays `undefined` instead of becoming the global object.\n4. Lets engines optimize more, since the code is more predictable."
+        },
+        {
+          "id": "jsi43",
+          "section": "6.2 Implementation & Examples",
+          "q": "How do you turn on strict mode?",
+          "a": "Put the `\"use strict\";` directive at the very top of a script, or at the top of a function to make just that function strict."
+        },
+        {
+          "id": "jsi44",
+          "section": "6.2 Implementation & Examples",
+          "q": "Assigning to an undeclared variable: sloppy mode vs strict mode?",
+          "a": "Sloppy: silently creates a global variable.\nStrict: throws `ReferenceError`.",
+          "code": "function sloppyFunction() {\n  leakedVar = \"I am a global variable now!\"; // no declaration\n}"
+        },
+        {
+          "id": "jsi45",
+          "section": "6.2 Implementation & Examples",
+          "q": "What is `this` in a plain function call, in sloppy vs strict mode?",
+          "a": "Sloppy: the global object (`window` in browsers, `global` in Node).\nStrict: `undefined`.\nStrictness is per function, so `\"use strict\"` must be inside the function whose `this` you're checking."
+        },
+        {
+          "id": "jsi46",
+          "section": "6.3 Comparison: Sloppy vs. Strict Mode",
+          "q": "Duplicate parameter names and deleting non-deletable properties: sloppy vs strict?",
+          "a": "Duplicate parameter names: allowed in sloppy, `SyntaxError` in strict.\nDeleting a non-deletable property: fails silently in sloppy, `TypeError` in strict."
+        },
+        {
+          "id": "jsi47",
+          "section": "6.3 Comparison: Sloppy vs. Strict Mode",
+          "q": "Do you need `\"use strict\";` in ES6 modules?",
+          "a": "No. Code in an ES6 module (using `import` / `export`) is automatically in strict mode."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "decks": [
+    {
+      "id": "hf",
+      "name": "HTML Fundamentals",
+      "color": "#e4572e",
+      "week": 3,
+      "tags": [
+        "preferred"
+      ],
+      "cards": [
+        {
+          "id": "hf0",
+          "section": "1 High-Level Overview",
+          "q": "What is HTML?",
+          "a": "HyperText Markup Language. A markup language (NOT a programming language): a system of tags and attributes that tells the browser how to display content."
+        },
+        {
+          "id": "hf1",
+          "section": "1 High-Level Overview",
+          "q": "HTML / CSS / JavaScript body analogy",
+          "a": "HTML = skeleton (structure)\nCSS = skin (style)\nJavaScript = muscles (interactivity)"
+        },
+        {
+          "id": "hf30",
+          "section": "2 HTML Tags",
+          "q": "What are tags, per your notes?",
+          "a": "The fundamental building blocks of HTML. They mark where an element begins and ends."
+        },
+        {
+          "id": "hf2",
+          "section": "2 Anatomy of a Tag",
+          "q": "The three parts of most HTML elements",
+          "a": "Opening tag, content, closing tag. The `/` marks the closing tag."
+        },
+        {
+          "id": "hf3",
+          "section": "2 Self-Closing Tags (Void Elements)",
+          "q": "What is a void (self-closing) element? Name four.",
+          "a": "An element with no closing tag because it wraps no content: `<br>`, `<img>`, `<hr>`, `<input>`."
+        },
+        {
+          "id": "hf4",
+          "section": "2 Self-Closing Tags (Void Elements)",
+          "q": "Is the trailing slash in `<br />` required in HTML5?",
+          "a": "No, it's optional. Just be consistent."
+        },
+        {
+          "id": "hf5",
+          "section": "3 HTML Document Structure",
+          "q": "What does `<!DOCTYPE html>` do?",
+          "a": "The Document Type Declaration: tells the browser this is an HTML5 document."
+        },
+        {
+          "id": "hf31",
+          "section": "3 The Boilerplate",
+          "q": "Write the HTML5 boilerplate from memory",
+          "a": "DOCTYPE, then `<html lang=\"en\">` holding a head (charset meta, viewport meta, title) and a body (a comment and an h1).",
+          "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Document Title</title>\n</head>\n<body>\n    <!-- Visible content goes here -->\n    <h1>Hello World</h1>\n</body>\n</html>"
+        },
+        {
+          "id": "hf32",
+          "section": "3 The Boilerplate",
+          "q": "The two meta tags in the boilerplate head",
+          "a": "`<meta charset=\"UTF-8\">` (character encoding) and `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">`."
+        },
+        {
+          "id": "hf33",
+          "section": "3 The Boilerplate",
+          "q": "How do you write an HTML comment?",
+          "a": "`<!-- comment goes here -->`"
+        },
+        {
+          "id": "hf35",
+          "section": "3 The Boilerplate",
+          "q": "In the boilerplate's DOM tree, what are the children of `<html>`, `<head>`, and `<body>`?",
+          "a": "`<html>` has `<head>` and `<body>`. `<head>` has `<title>` and the two `<meta>` tags. `<body>` has `<h1>` and `<p>`. Text (leaf) nodes: \"Document Title\" and \"Hello World\".",
+          "disclaimer": "The study guide's diagram has a `<p>` that its boilerplate code doesn't. This card follows the diagram."
+        },
+        {
+          "id": "hf6",
+          "section": "3 Breakdown of Components",
+          "q": "What is the root element and what does `lang` do?",
+          "a": "`<html lang=\"en\">` wraps all other content. `lang` sets the page's primary language."
+        },
+        {
+          "id": "hf7",
+          "section": "3 Breakdown of Components",
+          "q": "What goes in `<head>`?",
+          "a": "The metadata container: info ABOUT the page that isn't visible, like the title, character set, and CSS links."
+        },
+        {
+          "id": "hf8",
+          "section": "3 Breakdown of Components",
+          "q": "What does `<meta charset=\"UTF-8\">` do?",
+          "a": "Sets the character encoding. UTF-8 covers almost all characters and symbols."
+        },
+        {
+          "id": "hf9",
+          "section": "3 Breakdown of Components",
+          "q": "What does `<title>` set?",
+          "a": "The text on the browser tab."
+        },
+        {
+          "id": "hf10",
+          "section": "3 Breakdown of Components",
+          "q": "What is `<body>`?",
+          "a": "The content container: everything visible (text, images, buttons)."
+        },
+        {
+          "id": "hf11",
+          "section": "4 The Document Object Model (DOM)",
+          "q": "What is the DOM?",
+          "a": "Document Object Model: a programming interface. The browser turns the HTML text into a tree of node objects."
+        },
+        {
+          "id": "hf12",
+          "section": "4 The DOM Tree",
+          "q": "Root node of the DOM tree",
+          "a": "The `<html>` element."
+        },
+        {
+          "id": "hf13",
+          "section": "4 The DOM Tree",
+          "q": "Parent node vs child node",
+          "a": "Parent contains other elements (`<body>` is parent of `<h1>`). Child is contained inside another (`<h1>` is a child of `<body>`)."
+        },
+        {
+          "id": "hf14",
+          "section": "4 The DOM Tree",
+          "q": "What are leaf nodes (per your notes)?",
+          "a": "The actual text inside an element."
+        },
+        {
+          "id": "hf34",
+          "section": "4 The DOM Tree",
+          "q": "How does the DOM represent a document?",
+          "a": "As a tree (hierarchy) of nodes: a root node, parent nodes, child nodes, and leaf (text) nodes."
+        },
+        {
+          "id": "hf15",
+          "section": "4 Why the DOM Matters",
+          "q": "Why does the DOM matter for JavaScript?",
+          "a": "JS changes the DOM tree in the browser's memory, not the .html file itself."
+        },
+        {
+          "id": "hf16",
+          "section": "5 Elements",
+          "q": "Element vs attribute",
+          "a": "Element = the tags plus content (the whole package). Attribute = extra info about an element."
+        },
+        {
+          "id": "hf17",
+          "section": "5 Attributes",
+          "q": "Where do attributes go and what form do they take?",
+          "a": "Always inside the OPENING tag, usually as name=\"value\" pairs."
+        },
+        {
+          "id": "hf18",
+          "section": "5 Attributes",
+          "q": "`id` attribute",
+          "a": "A UNIQUE identifier. No two elements should share one. CSS selector: `#element-id`."
+        },
+        {
+          "id": "hf19",
+          "section": "5 Attributes",
+          "q": "`class` attribute",
+          "a": "Non-unique identifier that groups elements (often for CSS). CSS selector: `.element-class`."
+        },
+        {
+          "id": "hf20",
+          "section": "5 Attributes",
+          "q": "`src`, `href`, `alt`",
+          "a": "`src`: path to an external resource (used in img). `href`: URL for a link (used in a). `alt`: alternative text for images, essential for accessibility."
+        },
+        {
+          "id": "hf21",
+          "section": "6 Block-Level Elements",
+          "q": "How do block-level elements behave?",
+          "a": "Always start on a NEW LINE and take the FULL WIDTH available. Can contain block and inline elements."
+        },
+        {
+          "id": "hf22",
+          "section": "6 Block-Level Elements",
+          "q": "Examples of block elements",
+          "a": "`<div>`, `<h1>`-`<h6>`, `<p>`, `<ul>`, `<li>`, `<section>`"
+        },
+        {
+          "id": "hf23",
+          "section": "6 Inline Elements",
+          "q": "How do inline elements behave?",
+          "a": "Do NOT start a new line; only as wide as their content. Should only contain data or other inline elements (block inside inline is usually invalid)."
+        },
+        {
+          "id": "hf24",
+          "section": "6 Inline Elements",
+          "q": "Examples of inline elements",
+          "a": "`<span>`, `<a>`, `<strong>`, `<em>`, `<img>`"
+        },
+        {
+          "id": "hf37",
+          "section": "6 Inline Elements",
+          "q": "Is a block element inside an inline element valid?",
+          "a": "Usually not. Inline elements should only hold data or other inline elements."
+        },
+        {
+          "id": "hf38",
+          "section": "6 Comparison Summary",
+          "q": "Block vs inline comparison: new line, width, containment",
+          "a": "Block: new line yes, full container width, holds block and inline. Inline: no new line, only as wide as content, usually holds only inline."
+        },
+        {
+          "id": "hf25",
+          "section": "7 Text Content",
+          "q": "`<strong>` vs `<em>`",
+          "a": "strong = strong importance (usually bold). em = emphatic stress (usually italic)."
+        },
+        {
+          "id": "hf26",
+          "section": "7 Text Content",
+          "q": "`<ul>`, `<ol>`, `<li>`",
+          "a": "Unordered list (bullets), ordered list (numbers), list item."
+        },
+        {
+          "id": "hf29",
+          "section": "7 Text Content",
+          "q": "`<h1>` vs `<h6>`",
+          "a": "h1 is the most important heading, h6 the least."
+        },
+        {
+          "id": "hf36",
+          "section": "7 Links and Media",
+          "q": "Which attributes do `<a>` and `<img>` need?",
+          "a": "`<a>`: `href` (the link URL). `<img>`: `src` (image path) and `alt` (alternative text)."
+        },
+        {
+          "id": "hf27",
+          "section": "7 Structural/Container Tags",
+          "q": "`<div>` vs `<span>`",
+          "a": "div: generic BLOCK container for layout/grouping. span: generic INLINE container to style part of some text."
+        },
+        {
+          "id": "hf28",
+          "section": "7 Structural/Container Tags",
+          "q": "What are semantic tags and why use them?",
+          "a": "`<header>`, `<footer>`, `<nav>`, `<main>`, `<section>`. They say what part of the page something is: better SEO, readability, and accessibility for screen readers."
+        }
+      ]
+    }
+  ]
+}

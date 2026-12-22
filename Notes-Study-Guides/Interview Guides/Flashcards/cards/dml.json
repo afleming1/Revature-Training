@@ -1,0 +1,97 @@
+{
+  "decks": [
+    {
+      "id": "dml",
+      "name": "DML",
+      "color": "#c27c0e",
+      "week": 1,
+      "tags": [
+        "required"
+      ],
+      "cards": [
+        {
+          "id": "dml0",
+          "section": "2 High-Level Overview: What is DML?",
+          "q": "DDL builds the house. What does DML do?",
+          "a": "DML moves the furniture in and out: it manages the data inside the tables (add, change, remove records)."
+        },
+        {
+          "id": "dml1",
+          "section": "2 High-Level Overview: What is DML?",
+          "q": "What's the difference between what DDL and DML change?",
+          "a": "DDL changes the STRUCTURE of the database. DML changes the CONTENT."
+        },
+        {
+          "id": "dml2",
+          "section": "3 Standard Syntax",
+          "q": "What does `INSERT` do? Show the standard syntax.",
+          "a": "Adds new rows to a table.",
+          "code": "INSERT INTO Users (Username, Email, Age)\nVALUES ('alice', 'alice@web.com', 25);"
+        },
+        {
+          "id": "dml3",
+          "section": "3 Bulk Inserts",
+          "q": "How do you insert several rows in one command?",
+          "a": "A bulk insert: list multiple value groups, separated by commas.",
+          "code": "INSERT INTO Users (Username, Email)\nVALUES\n    ('bob', 'bob@web.com'),\n    ('charlie', 'charlie@web.com');"
+        },
+        {
+          "id": "dml4",
+          "section": "4 Standard Syntax",
+          "q": "What does `UPDATE` do? Show the standard syntax.",
+          "a": "Changes existing records.",
+          "code": "UPDATE Users\nSET Email = 'john.new@email.com'\nWHERE UserID = 1;"
+        },
+        {
+          "id": "dml5",
+          "section": "4 Standard Syntax",
+          "q": "What happens if you run an `UPDATE` with no `WHERE`?",
+          "a": "Every row gets changed. `UPDATE Users SET Status = 'Inactive';` makes EVERY user inactive."
+        },
+        {
+          "id": "dml6",
+          "section": "5 Standard Syntax",
+          "q": "What does `DELETE` do? Show the standard syntax.",
+          "a": "Removes specific rows.",
+          "code": "DELETE FROM Users\nWHERE UserID = 5;"
+        },
+        {
+          "id": "dml7",
+          "section": "5 Standard Syntax",
+          "q": "What happens if you run `DELETE FROM Users;` with no `WHERE`?",
+          "a": "Every row is wiped, leaving an empty table."
+        },
+        {
+          "id": "dml10",
+          "section": "5 Standard Syntax",
+          "q": "Everyone in the Users table suddenly has the same email. What happened?",
+          "a": "An `UPDATE` ran without a `WHERE` clause, so it changed every row. (An empty table means the same mistake with `DELETE`.)"
+        },
+        {
+          "id": "dml8",
+          "section": "5 DELETE vs. TRUNCATE",
+          "q": "`DELETE` vs `TRUNCATE`: which sublanguage, and how much can each remove?",
+          "a": "`DELETE`: DML. Can remove specific rows with `WHERE`.\n`TRUNCATE`: DDL. Removes ALL rows."
+        },
+        {
+          "id": "dml9",
+          "section": "5 DELETE vs. TRUNCATE",
+          "q": "`DELETE` vs `TRUNCATE`: speed and rollback?",
+          "a": "`DELETE`: slower (logs each row), can be rolled back.\n`TRUNCATE`: faster (deallocates data pages), often auto-commits."
+        },
+        {
+          "id": "dml11",
+          "section": "6 Scenario: The Accidental Global Update/Delete",
+          "q": "You ran an `UPDATE` or `DELETE` without `WHERE`. What are the three rescue steps?",
+          "a": "1. If you're still inside a transaction, run `ROLLBACK;` right away.\n2. If it's already committed, restore from the latest backup, or use Point-in-Time Recovery (PITR) if your database supports it.\n3. Prevention: run a `SELECT` with the same `WHERE` first to see exactly which rows will be hit."
+        },
+        {
+          "id": "dml12",
+          "section": "7 DML Summary & Comparison",
+          "q": "Compare `INSERT`, `UPDATE`, and `DELETE`: typical clause and risk level.",
+          "a": "`INSERT`: `VALUES`. Low risk.\n`UPDATE`: `SET ... WHERE`. High risk (missing `WHERE`).\n`DELETE`: `WHERE`. High risk (missing `WHERE`)."
+        }
+      ]
+    }
+  ]
+}

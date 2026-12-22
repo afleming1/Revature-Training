@@ -1,0 +1,101 @@
+{
+  "decks": [
+    {
+      "id": "node",
+      "name": "JS Node",
+      "color": "#3c873a",
+      "week": 7,
+      "cards": [
+        {
+          "id": "node0",
+          "section": "1 What Is Node.js?",
+          "q": "What is Node.js?",
+          "a": "A JavaScript runtime built on Chrome's V8 engine that runs JavaScript OUTSIDE the browser: on servers, in build tools, and in test runners. It ships with npm."
+        },
+        {
+          "id": "node1",
+          "section": "1 What Is Node.js?",
+          "q": "What four things does Node.js enable?",
+          "a": "Server-side JavaScript: backend APIs, file access, databases.\nBuild tooling: bundlers, linters, transpilers.\nTest runners: running suites like Jest or Mocha.\nThe npm ecosystem: hundreds of thousands of packages."
+        },
+        {
+          "id": "node2",
+          "section": "2 Installing and Verifying",
+          "q": "How do you install Node and check it worked?",
+          "a": "Download and run the LTS installer from the official Node.js site, then check both versions in a terminal.",
+          "code": "node --version\nnpm --version"
+        },
+        {
+          "id": "node3",
+          "section": "2 Installing and Verifying",
+          "q": "LTS or Current: which Node release should you install?",
+          "a": "LTS (Long-Term Support). It's more stable, and it's what most production tooling targets."
+        },
+        {
+          "id": "node4",
+          "section": "3 The REPL",
+          "q": "What is the REPL, and how do you open and leave it?",
+          "a": "The Read-Eval-Print Loop: an interactive prompt that evaluates each line as you type. Run `node` with no arguments to open it; type `.exit` to leave.",
+          "code": "$ node\n> 2 + 2\n4\n> const x = 10\nundefined\n> x * 3\n30\n> .exit"
+        },
+        {
+          "id": "node5",
+          "section": "4 Your First Script",
+          "q": "How do you run a JavaScript file with Node?",
+          "a": "`node` plus the file name.",
+          "code": "node hello.js\n# Hello, Node!"
+        },
+        {
+          "id": "node6",
+          "section": "5 console Methods",
+          "q": "What do `console.log`, `console.warn`, `console.error`, and `console.table` do?",
+          "a": "`log`: standard output.\n`warn`: warning styling.\n`error`: error output (stderr).\n`table`: prints data as a table, like `console.table([{ name: \"Alice\", age: 30 }])`."
+        },
+        {
+          "id": "node7",
+          "section": "6 Modules: import and export",
+          "q": "What are modules, and what do `export` and `import` do?",
+          "a": "Modules split code across files. `export` exposes values from a file; `import` brings them into another."
+        },
+        {
+          "id": "node8",
+          "section": "6 Modules: import and export",
+          "q": "How do you import a default export and a named export from `math.js` together?",
+          "a": "The default import comes first without braces; named imports go in braces.",
+          "code": "// math.js\nexport const add = (a, b) => a + b;\nexport default function multiply(a, b) { return a * b; }\n\n// main.js\nimport multiply, { add } from \"./math.js\";"
+        },
+        {
+          "id": "node9",
+          "section": "6 Modules: import and export",
+          "q": "How do you use `import`/`export` in a `.js` file in Node?",
+          "a": "Node treats `.js` as CommonJS by default. Add `\"type\": \"module\"` to `package.json`, or name the files `.mjs`.",
+          "disclaimer": "Newer Node versions detect `import`/`export` syntax and run a `.js` file as an ES module anyway. Setting `\"type\": \"module\"` is still the clear, recommended way."
+        },
+        {
+          "id": "node10",
+          "section": "6 Modules: import and export",
+          "q": "What is the older CommonJS module style?",
+          "a": "`require()` to import and `module.exports` to export. It's still widely used and works everywhere."
+        },
+        {
+          "id": "node11",
+          "section": "6 Modules: import and export",
+          "q": "Do ES modules need `\"use strict\";`?",
+          "a": "No. ES modules are automatically in strict mode."
+        },
+        {
+          "id": "node12",
+          "section": "7 npm Basics",
+          "q": "What is npm, and what do `npm init -y` and `npm install lodash` do?",
+          "a": "npm (Node Package Manager) installs and manages third-party packages.\n`npm init -y`: creates a `package.json` manifest.\n`npm install lodash`: installs the package into `node_modules/`."
+        },
+        {
+          "id": "node13",
+          "section": "7 npm Basics",
+          "q": "What are `package.json`, `node_modules/`, and `npm install <pkg>`?",
+          "a": "`package.json`: the manifest (name, version, scripts, dependencies).\n`node_modules/`: the folder where installed packages live.\n`npm install <pkg>`: adds a package and records it in `package.json`."
+        }
+      ]
+    }
+  ]
+}
