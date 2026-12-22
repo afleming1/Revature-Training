@@ -5,6 +5,8 @@ const { spawnSync } = require("node:child_process");
 const root = join(__dirname, "..");
 const filter = process.argv[2] || "Phase-";
 
+console.log("=== Running All JavaScript Files ===");
+
 function collect(dir) {
     let files = [];
 
@@ -41,10 +43,14 @@ for (const file of files) {
         failed++;
     }
 
-    console.log(`${ok ? "✅" : "❌"} ${relative(root, file)}`);
+    console.log(`\n${ok ? "✅" : "❌"} ${relative(root, file)} Ran Successfully!\n`);
 
-    if (!ok) {
-        console.log(result.stderr || result.stdout);
+    if (result.stdout) {
+        console.log(result.stdout.trim());
+    }
+
+    if (!ok && result.stderr) {
+        console.error(result.stderr.trim());
     }
 }
 
