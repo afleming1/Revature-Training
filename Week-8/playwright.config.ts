@@ -30,13 +30,19 @@ export default defineConfig({
 
         /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
         trace: 'on-first-retry',
+
+        // Action timeout is similar to the implicit wait of Selenium. It tells Playwright to wait up this amount of time for an element to be discovered and interactable
+        actionTimeout: 2000
     },
 
     /* Configure projects for major browsers */
     projects: [
         {
             name: 'chromium',
-            use: { ...devices['Desktop Chrome'] },
+
+            // Set headless mode to false if you want the browser to actually open during the testing
+            // Running your tests with the --debug flag will automatically set headless to false
+            use: { ...devices['Desktop Chrome'], headless: false },
         },
 
         {
