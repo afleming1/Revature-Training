@@ -1,4 +1,4 @@
-package com.hackerrank;
+package com.hackerrank.introduction;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;

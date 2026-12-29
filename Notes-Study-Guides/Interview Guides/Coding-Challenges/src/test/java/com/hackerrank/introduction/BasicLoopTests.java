@@ -1,4 +1,4 @@
-package com.hackerrank;
+package com.hackerrank.introduction;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.params.ParameterizedTest;

@@ -1,4 +1,4 @@
-package com.hackerrank;
+package com.hackerrank.introduction;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
@@ -37,7 +37,7 @@ public class AdvancedLoopTests {
 
     @ParameterizedTest
     @MethodSource("advancedLoopTestCases")
-    public void testInputOutput(List<String> inputLines, List<String> expectedLines) {
+    public void testAdvancedLoop(List<String> inputLines, List<String> expectedLines) {
         String input = String.join(System.lineSeparator(), inputLines);
         String expected = String.join(System.lineSeparator(), expectedLines) + System.lineSeparator();
 
@@ -62,22 +62,32 @@ public class AdvancedLoopTests {
     private void advancedLoop() {
         Scanner scanner = new Scanner(System.in);
 
-        //String lineOne = scanner.nextLine();
-        //String lineTwo = scanner.nextLine();
-        //String lineThree = scanner.nextLine();
-
         int q = scanner.nextInt();
 
-        String a = scanner.nextLine();
-        String b = scanner.nextLine();
+        for (int i = 0; i < q; i++) {
+            int a = scanner.nextInt();
+            int b = scanner.nextInt();
 
-        String[] arrOne = a.split(" ");
-        String[] arrTwo = b.split(" ");
+            int n = scanner.nextInt();
+
+            int currentSum = a;
+            int powerOfTwo = 1;
+
+            for (int j = 0; j < n; j++) {
+                currentSum += powerOfTwo * b;
+
+                if (j > 0) {
+                    System.out.print(" ");
+                }
+
+                System.out.print(currentSum);
+
+                powerOfTwo *= 2;
+            }
+
+            System.out.println();
+        }
 
         scanner.close();
-
-        System.out.println("String: " + lineThree);
-        System.out.println("Double: " + lineTwo);
-        System.out.println("Int: " + lineOne);
     }
 }
