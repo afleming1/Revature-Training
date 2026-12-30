@@ -1,0 +1,654 @@
+{
+  "decks": [
+    {
+      "id": "pwi",
+      "name": "Playwright Intro",
+      "color": "#2d8f47",
+      "week": 8,
+      "cards": [
+        {
+          "id": "pwi0",
+          "section": "1 What is Playwright",
+          "q": "What is Playwright?",
+          "a": "A modern, open-source framework for end-to-end web testing. It combines a browser automation library with a test runner, so one tool drives real browsers and asserts on real page state."
+        },
+        {
+          "id": "pwi1",
+          "section": "1 What is Playwright",
+          "q": "Which browser engines and operating systems does Playwright support?",
+          "a": "Engines: Chromium, WebKit, and Firefox.\nOperating systems: Windows, Linux, and macOS, locally or in CI, headless or headed."
+        },
+        {
+          "id": "pwi2",
+          "section": "1 What is Playwright",
+          "q": "Which languages does Playwright officially support?",
+          "a": "TypeScript, JavaScript, Python, .NET, and Java."
+        },
+        {
+          "id": "pwi3",
+          "section": "1 What is Playwright",
+          "q": "What two Playwright features remove most causes of flaky tests?",
+          "a": "Built-in auto-waiting and web-first assertions."
+        },
+        {
+          "id": "pwi4",
+          "section": "1 What is Playwright",
+          "q": "How does Playwright test mobile web pages?",
+          "a": "It emulates Chrome for Android and Mobile Safari, using the same engines as desktop."
+        },
+        {
+          "id": "pwi5",
+          "section": "1 What is Playwright",
+          "q": "How does Playwright make authentication efficient?",
+          "a": "Log in once, save the state, and reuse it across tests."
+        },
+        {
+          "id": "pwi6",
+          "section": "1 What is Playwright",
+          "q": "Playwright is both a library and a test runner. What's the difference?",
+          "a": "Library: drives a browser from any script.\nTest runner: `@playwright/test`, which provides `test()` and `expect()`."
+        },
+        {
+          "id": "pwi7",
+          "section": "2 Installing Playwright",
+          "q": "What command sets up a new Playwright project, and what does it ask you?",
+          "a": "It asks for TypeScript or JavaScript, a tests folder, and whether to add CI workflow files. It also downloads the browser binaries.",
+          "code": "npm init playwright@latest"
+        },
+        {
+          "id": "pwi8",
+          "section": "2 Installing Playwright",
+          "q": "What does the Playwright setup command create?",
+          "a": "`playwright.config.ts`: central test settings (browsers, timeouts, retries).\n`package.json` + lock file: project dependencies.\n`tests/`: a minimal starter test.\nBrowser binaries: Chromium, Firefox, and WebKit."
+        },
+        {
+          "id": "pwi9",
+          "section": "2 Installing Playwright",
+          "q": "You cloned a Playwright project and the browsers are missing. How do you get them?",
+          "a": "Browser binaries are downloaded separately from the npm package. Fetch them without re-running the setup:",
+          "code": "npx playwright install"
+        },
+        {
+          "id": "pwi10",
+          "section": "3 Browser Management",
+          "q": "What is a \"project\" in `playwright.config.ts`?",
+          "a": "A named configuration with its own browser, device emulation, or custom settings. Playwright runs the same tests in every project."
+        },
+        {
+          "id": "pwi11",
+          "section": "3 Browser Management",
+          "q": "How do you configure tests to run in desktop Chromium and on an emulated iPhone?",
+          "a": "Add one entry per configuration to `projects`, using presets from `devices`.",
+          "code": "import { defineConfig, devices } from '@playwright/test';\n\nexport default defineConfig({\n  projects: [\n    { name: 'chromium', use: devices['Desktop Chrome'] },\n    { name: 'Mobile Safari', use: devices['iPhone 12'] },\n  ],\n});"
+        },
+        {
+          "id": "pwi12",
+          "section": "3 Browser Management",
+          "q": "You have 4 tests and 5 projects. How many test runs is that?",
+          "a": "20. Every test runs in every project."
+        },
+        {
+          "id": "pwi13",
+          "section": "3.1 Using a Local Browser",
+          "q": "How do you make Playwright use a locally installed browser?",
+          "a": "Set `executablePath` in a project's `use` configuration.",
+          "code": "{\n  name: 'local-chrome',\n  use: {\n    launchOptions: { executablePath: '/path/to/chrome' },\n  },\n}",
+          "disclaimer": "The study guide puts `executablePath` directly in `use`, which is a type error in Playwright 1.66. It belongs inside `launchOptions`, as in the code above."
+        },
+        {
+          "id": "pwi14",
+          "section": "3.1 Using a Local Browser",
+          "q": "Why prefer Playwright-managed browsers over a local one?",
+          "a": "They're version-locked to the Playwright release, so results are reproducible across machines. Use a local browser only for a concrete reason, like a custom build or pinned version."
+        },
+        {
+          "id": "pwi15",
+          "section": "4 Your First Test",
+          "q": "What is the basic pattern of a Playwright test?",
+          "a": "Perform actions, then make assertions. Playwright waits for elements to be ready, so you don't need manual waits.",
+          "code": "import { test, expect } from '@playwright/test';\n\ntest('has title', async ({ page }) => {\n  await page.goto('https://playwright.dev/');\n  await expect(page).toHaveTitle(/Playwright/);\n});"
+        },
+        {
+          "id": "pwi16",
+          "section": "4 Your First Test",
+          "q": "Write a test step that clicks the \"Get started\" link and checks that the \"Installation\" heading is visible.",
+          "a": "Locate both by role and accessible name.",
+          "code": "await page.getByRole('link', { name: 'Get started' }).click();\nawait expect(\n  page.getByRole('heading', { name: 'Installation' })\n).toBeVisible();"
+        },
+        {
+          "id": "pwi17",
+          "section": "4 Your First Test",
+          "q": "What are the six steps in a Playwright test's lifecycle?",
+          "a": "1. Launch browser (once per worker)\n2. New context (isolated profile)\n3. New page (a tab in the context)\n4. Perform action\n5. Assert state\n6. Teardown (automatic)"
+        },
+        {
+          "id": "pwi18",
+          "section": "4 Your First Test",
+          "q": "Is Playwright isolation per test or per file, and what does it protect?",
+          "a": "Per test, by default. Every `test()` gets a fresh browser context, so cookies, localStorage, and logged-in sessions never carry over."
+        },
+        {
+          "id": "pwi19",
+          "section": "Class example: example.spec.ts",
+          "q": "What two arguments does the class example pass to `test()`?",
+          "a": "The test name as a string, and an async callback holding the code to run."
+        },
+        {
+          "id": "pwi20",
+          "section": "Class example: example.spec.ts",
+          "q": "Why do you `await` page interactions, but not `expect(5 + 5).toEqual(10)`?",
+          "a": "Page interactions and web assertions are async. A plain value check runs immediately."
+        },
+        {
+          "id": "pwi21",
+          "section": "Class example: example.spec.ts",
+          "q": "Why don't you get stale elements in Playwright like you can in Selenium?",
+          "a": "You hold a Locator, not a reference to an element. Playwright finds the element again every time you perform an action."
+        },
+        {
+          "id": "pwi22",
+          "section": "Class example: example.spec.ts",
+          "q": "How do you give a single click its own timeout?",
+          "a": "Pass `timeout` in milliseconds.",
+          "code": "await page.getByRole('link', { name: 'Get started' }).click({ timeout: 3000 });"
+        },
+        {
+          "id": "pwi23",
+          "section": "Class example: playwright.config.ts",
+          "q": "What does `actionTimeout` do, and what is it similar to in Selenium?",
+          "a": "It's the longest an action like a click will wait for its element to be ready. It's similar to Selenium's implicit wait."
+        },
+        {
+          "id": "pwi24",
+          "section": "Class example: playwright.config.ts",
+          "q": "How do you watch the browser while tests run?",
+          "a": "Set `headless: false` in the project's `use`, or run with `--debug`, which turns headless off automatically.",
+          "code": "npx playwright test --debug"
+        },
+        {
+          "id": "pwi25",
+          "section": "Class example: playwright.config.ts",
+          "q": "What do `testDir`, `fullyParallel`, and `forbidOnly` set?",
+          "a": "`testDir`: the folder searched for test files such as `.spec.` files.\n`fullyParallel`: runs tests within a file in parallel too.\n`forbidOnly`: fails the run if a `test.only` was left in the code."
+        },
+        {
+          "id": "pwi26",
+          "section": "Class example: playwright.config.ts",
+          "q": "What does `retries: process.env.CI ? 2 : 0` mean?",
+          "a": "Retry a failed test up to 2 times in CI, and never retry locally."
+        }
+      ]
+    },
+    {
+      "id": "pwd",
+      "name": "Playwright DOM Automation",
+      "color": "#b8432f",
+      "week": 8,
+      "cards": [
+        {
+          "id": "pwd0",
+          "section": "1 Locators: The getBy* Family",
+          "q": "What is a locator in Playwright?",
+          "a": "Playwright's way to find elements, then act on them or assert about them."
+        },
+        {
+          "id": "pwd1",
+          "section": "1 Locators: The getBy* Family",
+          "q": "What are the five `getBy*` methods in the guide, and what does each match?",
+          "a": "`getByRole`: ARIA role + accessible name.\n`getByText`: visible text.\n`getByLabel`: associated form label.\n`getByPlaceholder`: placeholder attribute.\n`getByTestId`: `data-testid` attribute."
+        },
+        {
+          "id": "pwd2",
+          "section": "1 Locators: The getBy* Family",
+          "q": "How do you click a button named \"Submit\" by its role?",
+          "a": "Pass the role, then the accessible name.",
+          "code": "await page.getByRole('button', { name: 'Submit' }).click();"
+        },
+        {
+          "id": "pwd3",
+          "section": "1 Locators: The getBy* Family",
+          "q": "Which three locator types should you prefer, and why?",
+          "a": "Role, label, and test ID. They survive markup changes that would break text-based or position-based selectors."
+        },
+        {
+          "id": "pwd4",
+          "section": "1 Locators: The getBy* Family",
+          "q": "Which locator stays stable even when an element's text or structure changes?",
+          "a": "`getByTestId()`, because it matches the `data-testid` attribute."
+        },
+        {
+          "id": "pwd5",
+          "section": "2 CSS & XPath Selectors",
+          "q": "How do you use a CSS or XPath selector in Playwright?",
+          "a": "Pass it to `page.locator()`.",
+          "code": "await page.locator('#main-header').click();\nawait page.locator('input[type=\"email\"]').fill('user@example.com');\nawait page.locator('//button[text()=\"OK\"]').click();"
+        },
+        {
+          "id": "pwd6",
+          "section": "2 CSS & XPath Selectors",
+          "q": "When should you use `locator()` instead of `getBy*`?",
+          "a": "When `getBy*` doesn't fit: attribute matching, descendant traversal, or legacy markup."
+        },
+        {
+          "id": "pwd7",
+          "section": "2 CSS & XPath Selectors",
+          "q": "Compare `getBy*` locators with CSS/XPath on stability, accessibility, and power.",
+          "a": "Stability: `getBy*` survives class and id changes; CSS/XPath is brittle.\nAccessibility: `getBy*` matches roles and names; CSS/XPath has no role awareness.\nPower: `getBy*` covers common strategies; CSS/XPath gives the full selector language."
+        },
+        {
+          "id": "pwd8",
+          "section": "2 CSS & XPath Selectors",
+          "q": "Why avoid deeply nested CSS or XPath selectors?",
+          "a": "They depend on the exact DOM hierarchy, so the smallest layout change breaks them."
+        },
+        {
+          "id": "pwd9",
+          "section": "3 Chaining, Scoping & Filtering",
+          "q": "How do you search for an element only inside one section of a page?",
+          "a": "Save a locator for the section, then call locator methods on it. This is scoping.",
+          "code": "const sidebar = page.getByTestId('sidebar');\nawait sidebar.getByRole('link', { name: 'Settings' }).click();"
+        },
+        {
+          "id": "pwd10",
+          "section": "3 Chaining, Scoping & Filtering",
+          "q": "How do you click the edit button in the table row containing \"John Doe\"?",
+          "a": "Filter the rows by text, then locate the button inside the match.",
+          "code": "await page.locator('tr')\n  .filter({ hasText: 'John Doe' })\n  .locator('button.edit')\n  .click();"
+        },
+        {
+          "id": "pwd11",
+          "section": "3 Chaining, Scoping & Filtering",
+          "q": "Which methods pick a match by position?",
+          "a": "`.first()`, `.nth(index)`, and `.last()`."
+        },
+        {
+          "id": "pwd12",
+          "section": "3 Chaining, Scoping & Filtering",
+          "q": "Which item does `.nth(2)` select?",
+          "a": "The third. `.nth()` is zero-based, unlike XPath positions, which start at 1."
+        },
+        {
+          "id": "pwd13",
+          "section": "4 Element Interaction",
+          "q": "What does Playwright do before it performs an action on an element?",
+          "a": "It auto-waits for the element to be actionable."
+        },
+        {
+          "id": "pwd14",
+          "section": "4 Element Interaction",
+          "q": "Which method handles checkboxes, dropdowns, tooltips, and drag and drop?",
+          "a": "Checkboxes: `.check()` / `.uncheck()`\nDropdowns (`<select>`): `.selectOption()`\nTooltips and menus: `.hover()`\nDrag and drop: `.dragTo()`",
+          "code": "await page.getByLabel('Accept Terms').check();\nawait page.getByLabel('Country').selectOption('US');\nawait page.getByText('More Info').hover();\nawait page.locator('#item').dragTo(page.locator('#dropzone'));"
+        },
+        {
+          "id": "pwd15",
+          "section": "4 Element Interaction",
+          "q": "`fill()` or `pressSequentially()`: what's the difference?",
+          "a": "`fill()`: clears the field and sets the value in one step. Fast; use it for plain input.\n`pressSequentially()`: fires key events for each character. Use it when the app reacts to every keystroke, like autocomplete or character counters."
+        },
+        {
+          "id": "pwd16",
+          "section": "4 Element Interaction",
+          "q": "What replaced the deprecated `type()` method?",
+          "a": "`fill()` for plain input, and `pressSequentially()` to simulate keystrokes."
+        },
+        {
+          "id": "pwd17",
+          "section": "4 Element Interaction",
+          "q": "How do you press Enter or a keyboard shortcut?",
+          "a": "Use `.press()` with the key name, joining combinations with `+`.",
+          "code": "await page.getByLabel('Search').press('Enter');\nawait page.locator('body').press('Control+A');"
+        },
+        {
+          "id": "pwd18",
+          "section": "5 Web-First Assertions",
+          "q": "What does \"web-first assertion\" mean?",
+          "a": "The assertion automatically retries until the expected condition holds or the timeout expires. You state the end state instead of sleeping or polling."
+        },
+        {
+          "id": "pwd19",
+          "section": "5.1 Common Assertions",
+          "q": "`toHaveText()` or `toContainText()`: what's the difference?",
+          "a": "With a string, `toHaveText()` needs the full text to match; `toContainText()` matches a substring.",
+          "code": "await expect(page.getByRole('heading')).toHaveText('Dashboard');\nawait expect(page.getByLabel('Error')).toContainText('Invalid');"
+        },
+        {
+          "id": "pwd20",
+          "section": "5.1 Common Assertions",
+          "q": "How do you assert a page's title and URL?",
+          "a": "Pass `page` itself to `expect`. Both accept a string or a regular expression.",
+          "code": "await expect(page).toHaveTitle(/Playwright/);\nawait expect(page).toHaveURL('https://playwright.dev/');"
+        },
+        {
+          "id": "pwd21",
+          "section": "5.1 Common Assertions",
+          "q": "Which assertion checks an input's value, an attribute, and the number of matches?",
+          "a": "Input value: `toHaveValue()`\nAttribute: `toHaveAttribute(name, value)`\nNumber of matches: `toHaveCount()`",
+          "code": "await expect(page.getByLabel('Email')).toHaveValue('user@example.com');\nawait expect(page.getByLabel('Email')).toHaveAttribute('type', 'email');\nawait expect(page.locator('.notification')).toHaveCount(3);"
+        },
+        {
+          "id": "pwd22",
+          "section": "5.1 Common Assertions",
+          "q": "What do `toBeChecked()`, `toBeEnabled()`, and `toBeEditable()` check?",
+          "a": "The state of a control: whether it's checked, enabled, or can be edited."
+        },
+        {
+          "id": "pwd23",
+          "section": "5.2 Auto-Retrying vs Non-Retrying",
+          "q": "Which assertions retry, and which don't?",
+          "a": "Retry until timeout: page state, like visibility, text, value, URL, and count.\nRun once, immediately: plain value checks, like `toEqual()`, `toContain()`, and `toBeTruthy()`."
+        },
+        {
+          "id": "pwd24",
+          "section": "5.2 Auto-Retrying vs Non-Retrying",
+          "q": "Why does a non-retrying matcher on page state cause flaky tests?",
+          "a": "It checks once, immediately. The page may not have updated yet, so the result depends on timing."
+        },
+        {
+          "id": "pwd25",
+          "section": "5.3 Generic Matchers",
+          "q": "How do you assert that an element is absent or hidden?",
+          "a": "Chain `.not` before the matcher.",
+          "code": "await expect(page.getByText('Loading')).not.toBeVisible();"
+        }
+      ]
+    },
+    {
+      "id": "pwf",
+      "name": "Playwright Fixtures",
+      "color": "#7d4e9e",
+      "week": 8,
+      "cards": [
+        {
+          "id": "pwf0",
+          "section": "1 What Are Fixtures?",
+          "q": "What is a fixture?",
+          "a": "A reusable building block that gives a test its context or resources, like a page, test data, or authentication. It sets up before the test and cleans up afterward."
+        },
+        {
+          "id": "pwf1",
+          "section": "1 What Are Fixtures?",
+          "q": "Without the `page` fixture, what would every test have to do itself?",
+          "a": "Launch the browser, create a context, open a page, and close the browser at the end.",
+          "code": "const browser = await chromium.launch();\nconst context = await browser.newContext();\nconst page = await context.newPage();\n// ... test body ...\nawait browser.close();"
+        },
+        {
+          "id": "pwf2",
+          "section": "2 Built-in Fixtures",
+          "q": "What do the `page`, `context`, `browser`, and `request` fixtures provide?",
+          "a": "`page`: a new tab for each test.\n`context`: the browser context, like a fresh user profile.\n`browser`: the browser instance.\n`request`: an `APIRequestContext` for HTTP requests."
+        },
+        {
+          "id": "pwf3",
+          "section": "2 Built-in Fixtures",
+          "q": "How do you use a built-in fixture in a test?",
+          "a": "Destructure it from the test function's argument.",
+          "code": "test('uses fixtures', async ({ page, request }) => {\n  // both are ready to use\n});"
+        },
+        {
+          "id": "pwf4",
+          "section": "2 Built-in Fixtures",
+          "q": "How are `page`, `context`, and `browser` related?",
+          "a": "`page` is built on `context`, which is built on `browser`. Ask for `page` and Playwright sets up the whole chain."
+        },
+        {
+          "id": "pwf5",
+          "section": "3 Custom Fixtures",
+          "q": "How do you create a custom fixture?",
+          "a": "Extend the base `test` with `test.extend()`, usually in its own file, and export the result.",
+          "code": "// fixtures.ts\nimport { test as base } from '@playwright/test';\n\nexport interface MyUser { name: string; role: string; }\n\nexport const test = base.extend<{ myUser: MyUser }>({\n  myUser: async ({}, use) => {\n    const user: MyUser = { name: 'Alice', role: 'admin' };\n    await use(user);\n  },\n});"
+        },
+        {
+          "id": "pwf6",
+          "section": "3 Custom Fixtures",
+          "q": "A spec file uses a custom fixture from `fixtures.ts`. Where must it import `test` from?",
+          "a": "From `fixtures.ts`, not `@playwright/test`. The base `test` doesn't know about the custom fixture.",
+          "code": "import { expect } from '@playwright/test';\nimport { test } from './fixtures';\n\ntest('uses custom fixture', async ({ myUser }) => {\n  expect(myUser.name).toBe('Alice');\n});"
+        },
+        {
+          "id": "pwf7",
+          "section": "3 Custom Fixtures",
+          "q": "What does `await use(value)` do inside a fixture?",
+          "a": "It hands the value to the test and waits for the test to finish. Code before it is setup; code after it is teardown."
+        },
+        {
+          "id": "pwf8",
+          "section": "3 Custom Fixtures",
+          "q": "If a test fails midway, does its fixture's teardown still run?",
+          "a": "Yes. Setup and cleanup are paired, even when the test fails."
+        },
+        {
+          "id": "pwf9",
+          "section": "3 Custom Fixtures",
+          "q": "Name some things worth making into a custom fixture.",
+          "a": "Test users or auth tokens, mock servers or API clients, database connections or seeded data, custom browser contexts, and temporary files."
+        },
+        {
+          "id": "pwf10",
+          "section": "4 Fixture Best Practices",
+          "q": "Can you override a built-in fixture?",
+          "a": "Yes. For example, a `page` that is already logged in or configured."
+        },
+        {
+          "id": "pwf11",
+          "section": "4 Fixture Best Practices",
+          "q": "When should you extract a custom fixture?",
+          "a": "When you catch yourself repeating the same setup in several tests. Start with the built-ins."
+        },
+        {
+          "id": "pwf12",
+          "section": "4 Fixture Best Practices",
+          "q": "Why is authentication a natural fixture?",
+          "a": "Playwright can save login state and reuse it. A fixture can load that state so every test starts signed in."
+        }
+      ]
+    },
+    {
+      "id": "pwa",
+      "name": "Playwright API & Mocking",
+      "color": "#1f6f9f",
+      "week": 8,
+      "cards": [
+        {
+          "id": "pwa0",
+          "section": "1 APIRequestContext",
+          "q": "How do you make an HTTP request directly from a Playwright test?",
+          "a": "Use the `request` fixture.",
+          "code": "test('GET a user', async ({ request }) => {\n  const response = await request.get('https://api.example.com/users/1');\n  expect(response.ok()).toBeTruthy();\n});"
+        },
+        {
+          "id": "pwa1",
+          "section": "1 APIRequestContext",
+          "q": "Why use API requests in a UI test suite?",
+          "a": "For setup, teardown, and backend checks. Creating or cleaning up data over HTTP is far faster than doing it through the UI."
+        },
+        {
+          "id": "pwa2",
+          "section": "2 Request Options",
+          "q": "What do the `data`, `form`, `headers`, and `params` request options send?",
+          "a": "`data`: a JSON payload.\n`form`: form-encoded data.\n`headers`: custom headers, like auth tokens.\n`params`: query parameters."
+        },
+        {
+          "id": "pwa3",
+          "section": "2 Request Options",
+          "q": "How do you send a POST with a JSON body and an auth header?",
+          "a": "Use `data` and `headers`.",
+          "code": "const response = await request.post('https://api.example.com/login', {\n  data: { username: 'user', password: 'pass' },\n  headers: { Authorization: 'Bearer token' },\n});"
+        },
+        {
+          "id": "pwa4",
+          "section": "2 Request Options",
+          "q": "How do you send `?q=playwright&page=2` without building the URL by hand?",
+          "a": "Use `params`.",
+          "code": "await request.get('https://api.example.com/search', {\n  params: { q: 'playwright', page: 2 },\n});"
+        },
+        {
+          "id": "pwa5",
+          "section": "3 Reading Responses",
+          "q": "How do you read a response's status, JSON body, raw text, and headers?",
+          "a": "`status()` and `headers()` return directly. `json()` and `text()` are async, so `await` them.",
+          "code": "response.status();\nresponse.headers();\nawait response.json();\nawait response.text();"
+        },
+        {
+          "id": "pwa6",
+          "section": "3 Reading Responses",
+          "q": "`response.ok()` or `response.status()`: when do you use each?",
+          "a": "`ok()`: a quick check that is `true` for any 2xx status.\n`status()`: when you need a specific code, like 404."
+        },
+        {
+          "id": "pwa7",
+          "section": "4 Intercepting Requests",
+          "q": "What does `page.route()` do?",
+          "a": "It intercepts the page's network requests that match a pattern and runs your handler. Requests that don't match go to the network as usual."
+        },
+        {
+          "id": "pwa8",
+          "section": "4 Intercepting Requests",
+          "q": "What do `route.fulfill()`, `route.continue()`, and `route.abort()` do?",
+          "a": "`fulfill()`: responds with a mocked status and body.\n`continue()`: lets the original request go through.\n`abort()`: fails the request, for example to test offline behavior."
+        },
+        {
+          "id": "pwa9",
+          "section": "5 Mocking & Conditional Mocking",
+          "q": "What is mocking an API response, and why do it?",
+          "a": "Replacing the real response with data you control, so you can test the UI without a live backend."
+        },
+        {
+          "id": "pwa10",
+          "section": "5 Mocking & Conditional Mocking",
+          "q": "Write a route that mocks `/api/todos` with one todo.",
+          "a": "Fulfill with a status, content type, and JSON string.",
+          "code": "await page.route('**/api/todos', async route => {\n  await route.fulfill({\n    status: 200,\n    contentType: 'application/json',\n    body: JSON.stringify([{ id: 1, title: 'Learn Playwright' }]),\n  });\n});\nawait page.goto('https://example.com');"
+        },
+        {
+          "id": "pwa11",
+          "section": "5 Mocking & Conditional Mocking",
+          "q": "Should you call `page.route()` before or after `page.goto()`?",
+          "a": "Before. Otherwise the page may send its requests before the route exists."
+        },
+        {
+          "id": "pwa12",
+          "section": "5 Mocking & Conditional Mocking",
+          "q": "What is conditional mocking?",
+          "a": "The handler inspects each request, then mocks it with `fulfill()` or passes it through with `continue()`.",
+          "code": "await page.route('**/api/todos*', async route => {\n  if (route.request().url().includes('user=test')) {\n    await route.fulfill({ json: [{ id: 99, title: 'Test User Todo' }] });\n  } else {\n    await route.continue();\n  }\n});",
+          "disclaimer": "The study guide uses the pattern `**/api/todos` here. A glob must match the whole URL, query string included, so that pattern never matches `/api/todos?user=test`. The trailing `*` above fixes it."
+        },
+        {
+          "id": "pwa13",
+          "section": "6 Glob Patterns in page.route",
+          "q": "In a route pattern, what's the difference between `*` and `**`?",
+          "a": "`*` matches any characters except `/`.\n`**` matches any characters including `/`."
+        },
+        {
+          "id": "pwa14",
+          "section": "6 Glob Patterns in page.route",
+          "q": "What do `**/*.png` and `**/file{1,2}.txt` match?",
+          "a": "`**/*.png`: any `.png` at any depth.\n`**/file{1,2}.txt`: `file1.txt` or `file2.txt` at any depth. `{a,b}` means either one."
+        },
+        {
+          "id": "pwa15",
+          "section": "6 Glob Patterns in page.route",
+          "q": "Does `**/api/**` match a URL ending in `/api`?",
+          "a": "No. It needs something after `/api/`."
+        },
+        {
+          "id": "pwa16",
+          "section": "6 Glob Patterns in page.route",
+          "q": "Are `?` and `[abc]` wildcards in Playwright globs?",
+          "a": "No, they match literally. Use `*` or `{a,b}`, or a RegExp when you need character classes."
+        },
+        {
+          "id": "pwa17",
+          "section": "6 Glob Patterns in page.route",
+          "q": "Two routes match the same URL. Which handler runs?",
+          "a": "The last one registered. Register the most specific route last if it should win."
+        }
+      ]
+    },
+    {
+      "id": "pwc",
+      "name": "Playwright Codegen & Debugging",
+      "color": "#a8640f",
+      "week": 8,
+      "cards": [
+        {
+          "id": "pwc0",
+          "section": "1 Codegen",
+          "q": "What is Codegen, and how do you start it?",
+          "a": "Playwright's code generator. It opens a browser, records what you do, and writes the matching test script.",
+          "code": "npx playwright codegen https://example.com"
+        },
+        {
+          "id": "pwc1",
+          "section": "1 Codegen",
+          "q": "What does Codegen do well?",
+          "a": "Fast prototyping, robust locators (`getByRole`, `getByText`, `getByLabel`), recording common actions, and output in several languages."
+        },
+        {
+          "id": "pwc2",
+          "section": "2 Codegen Limitations",
+          "q": "Why isn't Codegen output a finished test?",
+          "a": "It records what you did, not what the app should guarantee."
+        },
+        {
+          "id": "pwc3",
+          "section": "2 Codegen Limitations",
+          "q": "What does Codegen struggle with?",
+          "a": "Complex logic, meaningful assertions, test structure (functions and fixtures), retries and timeouts, extra recorded steps, and dynamic content."
+        },
+        {
+          "id": "pwc4",
+          "section": "2 Codegen Limitations",
+          "q": "What three things should you do to a Codegen script?",
+          "a": "Add meaningful assertions, remove redundant steps, and apply fixtures and reusable patterns."
+        },
+        {
+          "id": "pwc5",
+          "section": "2 Codegen Limitations",
+          "q": "Why might a Codegen selector stop matching?",
+          "a": "It was created for the page exactly as it was during recording. Dynamic content or parallel tests can change that state."
+        },
+        {
+          "id": "pwc6",
+          "section": "3 Traces & the Trace Viewer",
+          "q": "What is a trace?",
+          "a": "A full record of a test run (actions, network events, console logs, and DOM snapshots) that you open in the Trace Viewer."
+        },
+        {
+          "id": "pwc7",
+          "section": "3 Traces & the Trace Viewer",
+          "q": "What can you inspect in the Trace Viewer?",
+          "a": "Action timeline, DOM snapshots before and after each action, network requests, console logs and errors, screenshots, and the elements each action targeted."
+        },
+        {
+          "id": "pwc8",
+          "section": "3 Traces & the Trace Viewer",
+          "q": "How do you collect a trace only when a failed test is retried?",
+          "a": "Set `trace` to `on-first-retry` in `playwright.config.ts`.",
+          "code": "use: {\n  trace: 'on-first-retry',\n}",
+          "note": "This needs `retries` to be at least 1. With 0 retries, no trace is recorded."
+        },
+        {
+          "id": "pwc9",
+          "section": "3 Traces & the Trace Viewer",
+          "q": "Why is `on-first-retry` a good trace setting for CI?",
+          "a": "You get a trace when a test fails and retries, without storing one for every passing run.",
+          "disclaimer": "The study guide says the trace captures the failure itself. It records the first retry, not the original failed run, so if the retry passes you see a passing run. `retain-on-failure` keeps the trace of a run that failed."
+        },
+        {
+          "id": "pwc10",
+          "section": "4 When to Use Traces",
+          "q": "When are traces worth using?",
+          "a": "For flaky tests, complex workflows (several pages, frames, or network calls), CI runs you can't watch, and sharing failure details with your team."
+        },
+        {
+          "id": "pwc11",
+          "section": "4 When to Use Traces",
+          "q": "When should you avoid or limit traces?",
+          "a": "For large suites where tracing slows the run, simple smoke tests, limited storage, and failures that are easy to reproduce locally."
+        }
+      ]
+    }
+  ]
+}

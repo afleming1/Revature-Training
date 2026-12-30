@@ -1,0 +1,623 @@
+{
+  "decks": [
+    {
+      "id": "tsi",
+      "name": "TS Intro",
+      "color": "#3178c6",
+      "week": 8,
+      "cards": [
+        {
+          "id": "tsi0",
+          "section": "2 What Is TypeScript?",
+          "q": "What is TypeScript?",
+          "a": "An open-source language from Microsoft that adds static typing to JavaScript."
+        },
+        {
+          "id": "tsi1",
+          "section": "2 What Is TypeScript?",
+          "q": "What does it mean that TypeScript is a syntactic superset of JavaScript?",
+          "a": "Any valid JavaScript code is also valid TypeScript code."
+        },
+        {
+          "id": "tsi2",
+          "section": "2 What Is TypeScript?",
+          "q": "What is transpilation, and why does TypeScript need it?",
+          "a": "Converting TypeScript into plain JavaScript. Browsers can't run TypeScript directly."
+        },
+        {
+          "id": "tsi3",
+          "section": "2 What Is TypeScript?",
+          "q": "What are the four steps from TypeScript code to a running program?",
+          "a": "1. Write `.ts` files with type annotations.\n2. `tsc` checks for type errors.\n3. `tsc` emits `.js` files.\n4. The JavaScript runs in a browser or Node.js."
+        },
+        {
+          "id": "tsi4",
+          "section": "2 What Is TypeScript?",
+          "q": "Does `tsc` still write JavaScript when there are type errors?",
+          "a": "Yes, by default. Set `noEmitOnError: true` to stop it."
+        },
+        {
+          "id": "tsi5",
+          "section": "2 What Is TypeScript?",
+          "q": "Does TypeScript change how your code runs?",
+          "a": "No. It's a development-time tool; types are checked before the code runs."
+        },
+        {
+          "id": "tsi6",
+          "section": "3 JavaScript vs. TypeScript",
+          "q": "Static or dynamic typing: which does each language use, and when are types checked?",
+          "a": "JavaScript: dynamic, checked at runtime.\nTypeScript: static, checked at compile time."
+        },
+        {
+          "id": "tsi7",
+          "section": "3 JavaScript vs. TypeScript",
+          "q": "Besides catching errors earlier, what does TypeScript improve for developers?",
+          "a": "Autocompletion, because the editor knows which properties exist, and safer refactoring, because the compiler tracks references."
+        },
+        {
+          "id": "tsi8",
+          "section": "3 JavaScript vs. TypeScript",
+          "q": "`greet(user)` reads `user.name`. What happens with `greet(null)` in JavaScript, and in TypeScript with `user: User`?",
+          "a": "JavaScript: a `TypeError` at runtime.\nTypeScript: a compile-time error, because `null` isn't assignable to `User`."
+        },
+        {
+          "id": "tsi9",
+          "section": "4 When Should I Use TypeScript?",
+          "q": "When is TypeScript worth using?",
+          "a": "Large applications, teams, complex logic or APIs, and long-term projects."
+        },
+        {
+          "id": "tsi10",
+          "section": "4 When Should I Use TypeScript?",
+          "q": "When might plain JavaScript be the better choice?",
+          "a": "Small scripts or prototypes, extremely simple projects, and when you're still learning programming fundamentals."
+        },
+        {
+          "id": "tsi11",
+          "section": "4 When Should I Use TypeScript?",
+          "q": "How can you move a JavaScript project to TypeScript gradually?",
+          "a": "Set `allowJs: true` and convert it file by file."
+        }
+      ]
+    },
+    {
+      "id": "tsb",
+      "name": "TS Basics",
+      "color": "#235a97",
+      "week": 8,
+      "cards": [
+        {
+          "id": "tsb0",
+          "section": "2.2 The Compiler & Configuration",
+          "q": "What's the difference between `tsc` and `tsconfig.json`?",
+          "a": "`tsc`: the command-line compiler that turns `.ts` into `.js`.\n`tsconfig.json`: the project's settings for how `tsc` should behave."
+        },
+        {
+          "id": "tsb1",
+          "section": "3.1 Simple or Variable Types",
+          "q": "How do you annotate a string, a number, a boolean, and an array of numbers?",
+          "a": "Put a colon and the type after the variable name.",
+          "code": "let name: string = \"Hermes\";\nlet age: number = 25;\nlet isReady: boolean = true;\nlet scores: number[] = [10, 20, 30];"
+        },
+        {
+          "id": "tsb2",
+          "section": "3.1 Simple or Variable Types",
+          "q": "Does TypeScript have separate integer and float types?",
+          "a": "No. `number` covers both."
+        },
+        {
+          "id": "tsb3",
+          "section": "3.2 Special Types",
+          "q": "`any` or `unknown`: what's the difference?",
+          "a": "`any`: turns type checking off, so mistakes surface at runtime.\n`unknown`: the safe version. You must check the type before using the value."
+        },
+        {
+          "id": "tsb4",
+          "section": "3.2 Special Types",
+          "q": "How do you use a value of type `unknown`?",
+          "a": "Narrow it first, for example with `typeof`.",
+          "code": "let x: unknown = 5;\n// x.foo(); // Error\n\nif (typeof x === \"number\") {\n  console.log(x.toFixed()); // OK\n}"
+        },
+        {
+          "id": "tsb5",
+          "section": "3.2 Special Types",
+          "q": "When is `any` acceptable?",
+          "a": "Only when migrating JavaScript or handling unknown external data. Otherwise avoid it."
+        },
+        {
+          "id": "tsb6",
+          "section": "3.2 Special Types",
+          "q": "What does `void` mean?",
+          "a": "The absence of a value. It's typically the return type of a function that returns nothing."
+        },
+        {
+          "id": "tsb7",
+          "section": "3.3 Union Types",
+          "q": "What is a union type, and how do you write one?",
+          "a": "A type that allows one of several types, separated by `|`.",
+          "code": "let id: string | number;\nid = \"abc123\"; // OK\nid = 42;       // OK\n// id = true;  // Error"
+        },
+        {
+          "id": "tsb8",
+          "section": "3.3 Union Types",
+          "q": "What can you do with a union value before narrowing it?",
+          "a": "Only operations that are valid for every member of the union."
+        },
+        {
+          "id": "tsb9",
+          "section": "3.3 Union Types",
+          "q": "What is narrowing?",
+          "a": "Using a check like `typeof` so TypeScript knows a more specific type in that branch.",
+          "code": "function format(input: string | number) {\n  if (typeof input === \"string\") {\n    return input.toUpperCase();\n  }\n  return input.toFixed(2);\n}"
+        },
+        {
+          "id": "tsb10",
+          "section": "4.1 Object Types",
+          "q": "How do you type an object inline?",
+          "a": "List its properties and their types in braces.",
+          "code": "let user: { name: string; id: number } = {\n  name: \"Alice\",\n  id: 1\n};"
+        },
+        {
+          "id": "tsb11",
+          "section": "4.2 Type Aliases",
+          "q": "What is a type alias?",
+          "a": "A reusable name for a type, declared with `type`.",
+          "code": "type User = {\n  name: string;\n  id: number;\n  email?: string;\n};"
+        },
+        {
+          "id": "tsb12",
+          "section": "4.2 Type Aliases",
+          "q": "What does `?` mean in `email?: string`?",
+          "a": "The property is optional."
+        },
+        {
+          "id": "tsb13",
+          "section": "4.3 Interfaces",
+          "q": "What is an interface?",
+          "a": "A named definition of an object's shape that other interfaces can extend."
+        },
+        {
+          "id": "tsb14",
+          "section": "4.3 Interfaces",
+          "q": "How does one interface build on another?",
+          "a": "With `extends`. The new interface has its own properties plus the inherited ones.",
+          "code": "interface Animal { name: string; }\n\ninterface Dog extends Animal { breed: string; }\n\nconst myDog: Dog = { name: \"Rex\", breed: \"Labrador\" };"
+        }
+      ]
+    },
+    {
+      "id": "tsco",
+      "name": "TS Compiler & Config",
+      "color": "#4b6584",
+      "week": 8,
+      "cards": [
+        {
+          "id": "tsco0",
+          "section": "2.1 Basic Execution",
+          "q": "What two jobs does `tsc` do?",
+          "a": "It checks your code's types and generates JavaScript."
+        },
+        {
+          "id": "tsco1",
+          "section": "2.1 Basic Execution",
+          "q": "What's the difference between `tsc filename.ts` and `tsc`?",
+          "a": "`tsc filename.ts`: compiles one file.\n`tsc`: uses `tsconfig.json` to compile the whole project.",
+          "disclaimer": "In TypeScript 7, `tsc filename.ts` stops with an error if the folder has a `tsconfig.json`. Add `--ignoreConfig` to compile the single file anyway."
+        },
+        {
+          "id": "tsco2",
+          "section": "3.1 Compiler Options",
+          "q": "What do `outDir` and `rootDir` set?",
+          "a": "`outDir`: where compiled JavaScript goes, like `./dist`.\n`rootDir`: where source files live, like `./src`."
+        },
+        {
+          "id": "tsco3",
+          "section": "3.1 Compiler Options",
+          "q": "What do `module`, `allowJs`, and `esModuleInterop` control?",
+          "a": "`module`: how imports and exports are output.\n`allowJs`: allows JavaScript files in the project.\n`esModuleInterop`: better support for importing CommonJS modules."
+        },
+        {
+          "id": "tsco4",
+          "section": "3.2 Strict Mode",
+          "q": "What does `strict: true` do?",
+          "a": "It's shorthand that turns on a group of strict type-checking flags. Keep it on for new projects."
+        },
+        {
+          "id": "tsco5",
+          "section": "3.2 Strict Mode",
+          "q": "What do `noImplicitAny` and `strictNullChecks` do?",
+          "a": "`noImplicitAny`: errors when a type can't be inferred and isn't declared.\n`strictNullChecks`: makes you handle `null` and `undefined` explicitly."
+        },
+        {
+          "id": "tsco6",
+          "section": "3.2 Strict Mode",
+          "q": "Which strict flag checks function parameters more accurately?",
+          "a": "`strictFunctionTypes`."
+        },
+        {
+          "id": "tsco7",
+          "section": "3.3 Target",
+          "q": "What does the `target` option set, and how do you choose it?",
+          "a": "The JavaScript version `tsc` outputs. Choose it based on the browsers or Node.js versions that will run the code."
+        },
+        {
+          "id": "tsco8",
+          "section": "3.3 Target",
+          "q": "With `target` set to `ES5`, what happens to an arrow function?",
+          "a": "It's converted to a regular function expression, so older environments can run it.",
+          "disclaimer": "TypeScript 7, the version in the week 8 project, removed the `ES3` and `ES5` targets. The oldest it accepts is `ES2015` (ES6)."
+        },
+        {
+          "id": "tsco9",
+          "section": "3.3 Target",
+          "q": "What does the `ESNext` target mean?",
+          "a": "The latest JavaScript features. Best for modern environments."
+        },
+        {
+          "id": "tsco10",
+          "section": "3.4 Example tsconfig.json",
+          "q": "What do `include` and `exclude` do in `tsconfig.json`?",
+          "a": "`include`: which files to compile.\n`exclude`: which files to leave out, like `node_modules`.",
+          "code": "\"include\": [\"src/**/*\"],\n\"exclude\": [\"node_modules\", \"**/*.spec.ts\"]"
+        },
+        {
+          "id": "tsco11",
+          "section": "3.4 Example tsconfig.json",
+          "q": "What does `skipLibCheck: true` do?",
+          "a": "It speeds up compilation by skipping type checks of library declaration files."
+        },
+        {
+          "id": "tsco12",
+          "section": "3.4 Example tsconfig.json",
+          "q": "What do `paths` and `baseUrl` do?",
+          "a": "`paths`: maps import shortcuts, like `@/*` to `src/*`.\n`baseUrl`: the base folder for non-relative imports.",
+          "disclaimer": "TypeScript 7 removed `baseUrl` and `moduleResolution: \"node\"`, so the study guide's example config fails there. `paths` still works, using relative targets like `./src/*`."
+        },
+        {
+          "id": "tsco13",
+          "section": "4 Usage & Workflow",
+          "q": "How do you generate a default `tsconfig.json`?",
+          "a": "Run the init command.",
+          "code": "tsc --init"
+        },
+        {
+          "id": "tsco14",
+          "section": "4 Usage & Workflow",
+          "q": "What is watch mode?",
+          "a": "`tsc` stays running and recompiles every time you save.",
+          "code": "tsc --watch   # or: tsc -w"
+        }
+      ]
+    },
+    {
+      "id": "tstwo",
+      "name": "TS Core Part 2",
+      "color": "#6b4fa0",
+      "week": 8,
+      "cards": [
+        {
+          "id": "tstwo0",
+          "section": "2.1 Casting (Type Assertions)",
+          "q": "What is a type assertion (casting)?",
+          "a": "A way to tell the compiler you know more about a value's type than it does. It's compile-time only and doesn't convert the value."
+        },
+        {
+          "id": "tstwo1",
+          "section": "2.1 Casting (Type Assertions)",
+          "q": "What are the two type assertion syntaxes?",
+          "a": "`value as Type`: recommended.\n`<Type>value`: older, and not allowed in `.tsx` files because it conflicts with JSX.",
+          "code": "let someValue: unknown = \"this is a string\";\nlet strLength: number = (someValue as string).length;"
+        },
+        {
+          "id": "tstwo2",
+          "section": "2.1 Casting (Type Assertions)",
+          "q": "You assert that a number is a `string`. What happens at runtime?",
+          "a": "TypeScript doesn't catch it. `.length` gives `undefined`, and `.toUpperCase()` throws."
+        },
+        {
+          "id": "tstwo3",
+          "section": "2.2 Classes",
+          "q": "What do `public`, `private`, and `protected` allow?",
+          "a": "`public` (default): access from anywhere.\n`private`: only inside the class.\n`protected`: inside the class and its subclasses."
+        },
+        {
+          "id": "tstwo4",
+          "section": "2.2 Classes",
+          "q": "How is TypeScript's default member access different from Java's?",
+          "a": "TypeScript members are `public` by default. Java members are package-private by default."
+        },
+        {
+          "id": "tstwo5",
+          "section": "2.2 Classes",
+          "q": "What does an access modifier on a constructor parameter do?",
+          "a": "It's shorthand: it declares the property and assigns the argument to it.",
+          "code": "class Employee {\n  constructor(\n    public name: string,\n    private salary: number,\n    protected department: string\n  ) {}\n}"
+        },
+        {
+          "id": "tstwo6",
+          "section": "2.2 Classes",
+          "q": "What does `readonly` do to a class property?",
+          "a": "It prevents the property from being changed after initialization."
+        },
+        {
+          "id": "tstwo7",
+          "section": "2.3 Basic Generics",
+          "q": "What are generics?",
+          "a": "\"Variables for types.\" They let one function, interface, or class work with many types and stay type-safe."
+        },
+        {
+          "id": "tstwo8",
+          "section": "2.3 Basic Generics",
+          "q": "Write a generic function that returns its argument unchanged.",
+          "a": "The type parameter `T` captures the argument's type.",
+          "code": "function identity<T>(arg: T): T {\n  return arg;\n}\n\nidentity<string>(\"Hello\"); // T set explicitly\nidentity(42);              // T inferred"
+        },
+        {
+          "id": "tstwo9",
+          "section": "2.3 Basic Generics",
+          "q": "Why use a generic instead of `any`?",
+          "a": "`any` loses the link between input and output. With `<T>`, passing in a `number` means TypeScript knows a `number` comes back."
+        },
+        {
+          "id": "tstwo10",
+          "section": "3.1 Utility Types",
+          "q": "What do `Partial<T>`, `Required<T>`, and `Readonly<T>` do?",
+          "a": "`Partial`: makes all properties optional.\n`Required`: makes all properties required.\n`Readonly`: makes all properties read-only."
+        },
+        {
+          "id": "tstwo11",
+          "section": "3.1 Utility Types",
+          "q": "`Pick<T, K>` or `Omit<T, K>`: what's the difference?",
+          "a": "`Pick`: keeps only the properties in `K`.\n`Omit`: removes the properties in `K`.",
+          "code": "type UserIdentifier = Pick<User, 'id' | 'email'>;\ntype PublicUserProfile = Omit<User, 'password'>;"
+        },
+        {
+          "id": "tstwo12",
+          "section": "3.1 Utility Types",
+          "q": "Which utility type suits an update where any field may be left out?",
+          "a": "`Partial<T>`, like `Partial<User>`."
+        },
+        {
+          "id": "tstwo13",
+          "section": "3.2 Keyof Operator",
+          "q": "What does `keyof` produce?",
+          "a": "A union of an object type's keys.",
+          "code": "interface Car { make: string; model: string; year: number; }\n\ntype CarKeys = keyof Car; // \"make\" | \"model\" | \"year\""
+        },
+        {
+          "id": "tstwo14",
+          "section": "3.2 Keyof Operator",
+          "q": "Why type a parameter as `keyof Car` instead of `string`?",
+          "a": "Only real property names of `Car` are accepted, so `\"color\"` is a compile-time error."
+        },
+        {
+          "id": "tstwo15",
+          "section": "3.3 Decorators",
+          "q": "What is a decorator?",
+          "a": "A function attached with `@` to a class, method, accessor, property, or parameter. It receives the thing it decorates."
+        },
+        {
+          "id": "tstwo16",
+          "section": "3.3 Decorators",
+          "q": "What do class, method, and property decorators do?",
+          "a": "Class: observes, modifies, or replaces a class definition.\nMethod: intercepts method calls, for example to log them.\nProperty: adds metadata to a property."
+        },
+        {
+          "id": "tstwo17",
+          "section": "3.3 Decorators",
+          "q": "What `tsconfig.json` setting do decorators need?",
+          "a": "`\"experimentalDecorators\": true`.",
+          "disclaimer": "Since TypeScript 5.0, standard decorators work without this flag. The flag is for the older style the guide uses, with `(target, propertyKey, descriptor)` arguments, and for parameter decorators."
+        },
+        {
+          "id": "tstwo18",
+          "section": "4.1 Functions",
+          "q": "How do you type a function's parameters and return value?",
+          "a": "Annotate each parameter, then put the return type after the parentheses.",
+          "code": "function multiply(a: number, b: number): number {\n  return a * b;\n}"
+        },
+        {
+          "id": "tstwo19",
+          "section": "4.1 Functions",
+          "q": "How do you write a type for a callback that takes a string and returns nothing?",
+          "a": "Use a function type expression.",
+          "code": "type Callback = (data: string) => void;"
+        },
+        {
+          "id": "tstwo20",
+          "section": "4.1 Functions",
+          "q": "Optional or default parameter: how do you write each?",
+          "a": "Optional: `?` after the name; it's `undefined` if left out.\nDefault: `= value`; used if the argument is left out.",
+          "code": "function greet(name: string, greeting?: string): string {\n  return `${greeting || \"Hello\"}, ${name}`;\n}\n\nfunction logMessage(message: string, level: string = \"INFO\"): void {\n  console.log(`[${level}] ${message}`);\n}"
+        },
+        {
+          "id": "tstwo21",
+          "section": "4.1 Functions",
+          "q": "What are function overloads?",
+          "a": "Several signatures for one function, followed by a single implementation that handles them all.",
+          "code": "function makeDate(timestamp: number): Date;\nfunction makeDate(m: number, d: number, y: number): Date;\nfunction makeDate(mOrTimestamp: number, d?: number, y?: number): Date {\n  if (d !== undefined && y !== undefined) {\n    return new Date(y, mOrTimestamp, d);\n  }\n  return new Date(mOrTimestamp);\n}"
+        },
+        {
+          "id": "tstwo22",
+          "section": "4.1 Functions",
+          "q": "How do TypeScript overloads differ from Java's?",
+          "a": "TypeScript has one implementation shared by all the signatures. In Java, each overload has its own body."
+        }
+      ]
+    },
+    {
+      "id": "tsthree",
+      "name": "TS Core Part 3",
+      "color": "#8c3f6d",
+      "week": 8,
+      "cards": [
+        {
+          "id": "tsthree0",
+          "section": "2 Const Assertions (as const)",
+          "q": "What is type widening?",
+          "a": "TypeScript gives a value a broader type because it might change. In `{ mode: \"development\" }`, `mode` gets the type `string`."
+        },
+        {
+          "id": "tsthree1",
+          "section": "2 Const Assertions (as const)",
+          "q": "What does `as const` do to an object or array?",
+          "a": "Properties keep their exact literal types and become `readonly`. Arrays become readonly tuples.",
+          "code": "const strictConfig = {\n  port: 8080,\n  mode: \"development\"\n} as const;\n// port is exactly 8080; mode is exactly \"development\""
+        },
+        {
+          "id": "tsthree2",
+          "section": "2 Const Assertions (as const)",
+          "q": "How do you make a union type from an array's values?",
+          "a": "Add `as const`, then index the array's type with `number`.",
+          "code": "const roles = [\"admin\", \"user\"] as const;\ntype Role = (typeof roles)[number]; // \"admin\" | \"user\""
+        },
+        {
+          "id": "tsthree3",
+          "section": "3.1 Common Guarding Mechanisms",
+          "q": "What is a type guard?",
+          "a": "A runtime check that narrows a variable's type within a branch."
+        },
+        {
+          "id": "tsthree4",
+          "section": "3.1 Common Guarding Mechanisms",
+          "q": "When do you use `typeof`, `instanceof`, and `in` as type guards?",
+          "a": "`typeof`: primitive types.\n`instanceof`: class instances.\n`in`: whether a property exists.",
+          "code": "if (typeof val === \"string\") { }\nif (err instanceof Error) { }\nif (\"id\" in user) { }"
+        },
+        {
+          "id": "tsthree5",
+          "section": "3.2 User-Defined Type Guards",
+          "q": "What is a type predicate?",
+          "a": "A return type of the form `parameterName is Type`. It turns a function into a user-defined type guard.",
+          "code": "function isFish(pet: Bird | Fish): pet is Fish {\n  return (pet as Fish).swim !== undefined;\n}"
+        },
+        {
+          "id": "tsthree6",
+          "section": "3.2 User-Defined Type Guards",
+          "q": "Why do type guards matter for API data?",
+          "a": "Types aren't checked at runtime. If the real data differs from what you assumed, the code can crash without a guard."
+        },
+        {
+          "id": "tsthree7",
+          "section": "4 Interface vs. Type",
+          "q": "What is declaration merging, and which supports it: `interface` or `type`?",
+          "a": "Declaring the same name again to add properties. Only `interface` supports it."
+        },
+        {
+          "id": "tsthree8",
+          "section": "4 Interface vs. Type",
+          "q": "What can `type` represent that `interface` can't?",
+          "a": "Unions, primitives, and mapped or conditional types. Use it for tuples too."
+        },
+        {
+          "id": "tsthree9",
+          "section": "4 Interface vs. Type",
+          "q": "How do `interface` and `type` each combine shapes?",
+          "a": "`interface`: the `extends` keyword.\n`type`: intersection with `&`."
+        },
+        {
+          "id": "tsthree10",
+          "section": "4 Interface vs. Type",
+          "q": "When should you use `interface`, and when `type`?",
+          "a": "`interface`: object or class shapes, and public APIs others may extend.\n`type`: unions, tuples, primitive aliases, and complex type transformations."
+        },
+        {
+          "id": "tsthree11",
+          "section": "5 TSX (TypeScript XML)",
+          "q": "What is TSX, and which file extension does it need?",
+          "a": "TypeScript's version of JSX: HTML-like syntax inside TypeScript, used with tools like React. The file must end in `.tsx`."
+        },
+        {
+          "id": "tsthree12",
+          "section": "5 TSX (TypeScript XML)",
+          "q": "Why can the generic arrow function `<T>(arg: T) => arg` fail in a `.tsx` file?",
+          "a": "The compiler can read `<T>` as an unclosed tag. A trailing comma fixes it.",
+          "code": "const element = <T,>(arg: T) => arg;"
+        },
+        {
+          "id": "tsthree13",
+          "section": "6 Readonly Interfaces",
+          "q": "How do you stop one interface property from being reassigned?",
+          "a": "Mark it `readonly`. Other properties stay mutable.",
+          "code": "interface Configuration {\n  readonly apiKey: string;\n  timeout: number;\n}"
+        },
+        {
+          "id": "tsthree14",
+          "section": "6 Readonly Interfaces",
+          "q": "Does `readonly` protect a property at runtime?",
+          "a": "No. It's removed when the code is compiled, so it only protects you during development."
+        }
+      ]
+    },
+    {
+      "id": "tse",
+      "name": "TS Enums",
+      "color": "#b0562b",
+      "week": 8,
+      "cards": [
+        {
+          "id": "tse0",
+          "section": "1 High-Level Overview",
+          "q": "What is an enum, and why use one?",
+          "a": "A set of named constants. Names like `UserRole.Admin` are clearer and safer than raw values like `0` or `\"admin\"`."
+        },
+        {
+          "id": "tse1",
+          "section": "1 High-Level Overview",
+          "q": "What does an enum compile to?",
+          "a": "A plain JavaScript object."
+        },
+        {
+          "id": "tse2",
+          "section": "2.1 Default Initialization",
+          "q": "In `enum Direction { Up, Down, Left, Right }`, what is `Direction.Left`?",
+          "a": "`2`. Numeric enums start at 0 and count up."
+        },
+        {
+          "id": "tse3",
+          "section": "2.2 Explicit Initialization",
+          "q": "In `enum StatusCode { BadRequest = 400, Unauthorized, NotFound = 404 }`, what is `Unauthorized`?",
+          "a": "`401`. A member without a value continues from the one before it."
+        },
+        {
+          "id": "tse4",
+          "section": "2.3 Reverse Mapping",
+          "q": "What is reverse mapping?",
+          "a": "Getting a member's name from its value.",
+          "code": "enum Color { Red = 1, Green, Blue }\n\nconsole.log(Color.Green); // 2\nconsole.log(Color[2]);    // \"Green\""
+        },
+        {
+          "id": "tse5",
+          "section": "2.3 Reverse Mapping",
+          "q": "Do string enums support reverse mapping?",
+          "a": "No. Only numeric enums do."
+        },
+        {
+          "id": "tse6",
+          "section": "3 String Enums",
+          "q": "What must every member of a string enum have?",
+          "a": "An explicit string value. There's no auto-increment.",
+          "code": "enum OrderStatus {\n  Pending = \"PENDING\",\n  Shipped = \"SHIPPED\",\n}"
+        },
+        {
+          "id": "tse7",
+          "section": "3 String Enums",
+          "q": "What are the advantages of string enums?",
+          "a": "Logs and API responses are readable, and values don't change if you reorder the members."
+        },
+        {
+          "id": "tse8",
+          "section": "4 Comparison: Numeric vs. String Enums",
+          "q": "Numeric or string enum: when do you use each?",
+          "a": "Numeric: internal state, bitwise flags, and performance-focused logic.\nString: API data, stored values, configuration, UI labels, and logs."
+        },
+        {
+          "id": "tse9",
+          "section": "4 Comparison: Numeric vs. String Enums",
+          "q": "What is the main trade-off between numeric and string enums?",
+          "a": "Numeric values are smaller to send but hard to read. String values are larger but clear."
+        }
+      ]
+    }
+  ]
+}
