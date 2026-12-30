@@ -42,7 +42,7 @@ export default defineConfig({
 
             // Set headless mode to false if you want the browser to actually open during the testing
             // Running your tests with the --debug flag will automatically set headless to false
-            use: { ...devices['Desktop Chrome'], headless: false },
+            use: { ...devices['Desktop Chrome'], headless: true },
         },
 
         /* {
