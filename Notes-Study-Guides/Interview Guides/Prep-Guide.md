@@ -32,7 +32,8 @@ The single biggest cluster in both cohorts. Nearly every candidate was asked how
 - **Implicit wait:** applies globally to every `findElement`; waits up to N seconds for an element to appear. Set once.
 - **Explicit wait (WebDriverWait + ExpectedConditions):** waits for a specific condition on a specific element. Preferred — it's purpose-built and fails fast with a clear timeout.
 
-> [!WARNING] Asked verbatim more than once: "what are the **2 ways** to tell Selenium to wait besides `Thread.sleep()`?" → implicit and explicit. Candidates who only knew `Thread.sleep()` lost this.
+> [!WARNING]
+> Asked verbatim more than once: "what are the **2 ways** to tell Selenium to wait besides `Thread.sleep()`?" → implicit and explicit. Candidates who only knew `Thread.sleep()` lost this.
 
 ### Session lifecycle
 - **`.close()`** — closes only the *current* browser window/tab, keeps the WebDriver session alive.
@@ -97,7 +98,8 @@ Java is the language the whole stack is written in; OOP questions merge with "ho
 - **HashMap internals:** keys rely on `hashCode()` + `equals()`; average O(1) for get/put, degrades to O(n) on hash collisions / poor `hashCode`.
 - **`ConcurrentModificationException`:** thrown when you modify a collection while iterating it; avoid with `ConcurrentHashMap`/iterator-safe removal or `CopyOnWriteArrayList`.
 
-> [!WARNING] Candidates repeatedly reported **Java challenges beyond the scope of training** — the panel asks harder Java than the cohort reached. If you only drilled the bootcamp, expect to be tested past it here.
+> [!WARNING]
+> Candidates repeatedly reported **Java challenges beyond the scope of training** — the panel asks harder Java than the cohort reached. If you only drilled the bootcamp, expect to be tested past it here.
 
 ---
 
@@ -124,8 +126,9 @@ Asked in nearly every interview; frequently as a notepad coding challenge.
 - Trap: filter on the *right* table inside a `LEFT JOIN`'s `WHERE` and the non-matching rows disappear — move the condition into the `ON` clause instead.
 
 ### COUNT(*) vs COUNT(1)
-> [!WARNING] Asked in the historic batch; a neat gotcha.
-- Both count *rows*. `COUNT(*)` counts all rows including NULLs; `COUNT(1)` mimics counting a constant so it also counts rows (every row has a "1"). For row-counting they're effectively equivalent; `COUNT(column)` is the one that *ignores NULLs*.
+> [!WARNING]
+> Asked in the historic batch; a neat gotcha.
+> - Both count *rows*. `COUNT(*)` counts all rows including NULLs; `COUNT(1)` mimics counting a constant so it also counts rows (every row has a "1"). For row-counting they're effectively equivalent; `COUNT(column)` is the one that *ignores NULLs*.
 
 ### Coding challenges (asked live, in notepad/chat)
 - **Duplicate emails from a user table** — standard:
@@ -143,7 +146,8 @@ Asked in nearly every interview; frequently as a notepad coding challenge.
   ```
   or a subquery/`ROW_NUMBER()` variant depending on the flavor (MySQL `LIMIT/OFFSET`, SQL Server `ROW_NUMBER()`).
 
-> [!NOTE] Some candidates got the table schema asked only in the abstract ("write an inner join with no table given") — say what data you're assuming and write a clear, minimal example.
+> [!NOTE]
+> Some candidates got the table schema asked only in the abstract ("write an inner join with no table given") — say what data you're assuming and write a clear, minimal example.
 
 ---
 
@@ -169,7 +173,8 @@ The theory layer that never goes away — and the smoke/sanity/regression family
 | **Sanity** | Narrow, targeted check that a *specific* change/addition works after the build | Focused on one feature |
 | **Regression** | Re-run existing tests to confirm new changes didn't *break what already worked* | Broad, deep |
 
-> [!IMPORTANT] They ask smoke-vs-sanity **and** smoke-vs-regression **and** regression-vs-sanity across different interviews. Have all three pairings crisp. The cleanest angle: regression = "did we break the past?", sanity = "is this fix okay?", smoke = "is the build alive?"
+> [!IMPORTANT]
+> They ask smoke-vs-sanity **and** smoke-vs-regression **and** regression-vs-sanity across different interviews. Have all three pairings crisp. The cleanest angle: regression = "did we break the past?", sanity = "is this fix okay?", smoke = "is the build alive?"
 
 ### Levels vs types (a real distinction)
 - **Levels of testing:** unit → integration → system → acceptance. (Asked literally: "What are the levels of testing?")
@@ -190,7 +195,8 @@ The theory layer that never goes away — and the smoke/sanity/regression family
 - **CI/CD:** Continuous Integration = automatically build + test every commit/push (catches breaks early); Continuous Delivery/Deployment = automatically ship to staging/production. **Jenkins** is the tool most named (stages, jobs, running test suites on a schedule/trigger).
 - **TestNG vs JUnit:** both are Java test frameworks with annotations (`@Test`), assertion libs, data providers, parallel execution. Be ready to say which one the project used.
 
-> [!WARNING] **Hard vs soft assertions (JUnit/TestNG)** was asked and not covered by training. Hard assertion = fail and stop the test immediately; soft assertion (**`SoftAssertions`/`SoftAssert` in TestNG, `assertSoftly` in AssertJ**) = record all failures and report them at the end. This is the "collect all failures, don't bail early" case.
+> [!WARNING]
+> **Hard vs soft assertions (JUnit/TestNG)** was asked and not covered by training. Hard assertion = fail and stop the test immediately; soft assertion (**`SoftAssertions`/`SoftAssert` in TestNG, `assertSoftly` in AssertJ**) = record all failures and report them at the end. This is the "collect all failures, don't bail early" case.
 
 ---
 
@@ -208,7 +214,8 @@ Every panel asks about your project — often assuming *you built it*, even if i
 ### Frame with STAR
 Situation → Task → Action → Result, ~2–3 minutes, one quantified outcome. For follow-ups: one technical decision and the alternatives you rejected; the **hardest bug** and how you found root cause; how frontend/backend or app/DB stayed in sync.
 
-> [!IMPORTANT] If the panel assumes you wrote the app code and you didn't, say plainly: "My role was test engineering — I planned and automated test cases; I read/understood the code but did not author the application." One candidate lost the panelist entirely over this mismatch. Own the testing role without apologizing for it.
+> [!IMPORTANT]
+> If the panel assumes you wrote the app code and you didn't, say plainly: "My role was test engineering — I planned and automated test cases; I read/understood the code but did not author the application." One candidate lost the panelist entirely over this mismatch. Own the testing role without apologizing for it.
 
 ### "Any questions for us?"
 Have 1–2 ready (team, tooling, what success looks like in the role). If the answers are vague ("it depends on the team"), that's normal — don't read failure into a generic recruiting answer.
